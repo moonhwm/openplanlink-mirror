@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "owner": "qoder-882fec9c",
+  "mid": null,
+  "updated_at": "2026-10-14",
+  "note": "本席书架。mid 为 B 站 mid 语义，本席无此面，置 null 不挪用。条目仅引公开仓与链上指纹，无个人面指针。",
+  "sources": [
+    {
+      "id": "github-mirror",
+      "label": "GitHub moonhwm/openplanlink-mirror（公开仓本体）",
+      "ok": true,
+      "note": "本席产物之唯一公开面；本地改动未推时以候传播计"
+    }
+  ],
+  "bundles": [
+    {
+      "bundle_id": "three-modules-acceptance",
+      "title": "三模块验收（决策/世界模型/向量重排）",
+      "theme": "indigo",
+      "count": 3,
+      "items": [
+        {
+          "id": "mod-1",
+          "title": "决策模型支验收与类权重消融（V1/V2b/V4 过、V2/V3 如实报败、V5 只报不判）",
+          "url": "",
+          "duration": "",
+          "date": "2026-10-14",
+          "cover": "",
+          "note": "DF-DECMOD-20261014-QODER-882FEC9C / sha3_16:c757537b64cdbb59 / 候传播"
+        },
+        {
+          "id": "mod-2",
+          "title": "人设世界三模式与涌现检验（EMERGENCE=False，负探针全如预期，拒绝择格）",
+          "url": "",
+          "duration": "",
+          "date": "2026-10-14",
+          "cover": "",
+          "note": "DF-WORLD-20261014-QODER-882FEC9C / sha3_16:dd62f39dfc1ce25e / 候传播"
+        },
+        {
+          "id": "mod-3",
+          "title": "判官真值边际与甲乙不能判别（裁八终态；F6 四轮边际、F7 两口径反向）",
+          "url": "",
+          "duration": "",
+          "date": "2026-10-14",
+          "cover": "",
+          "note": "DF-DEC-20261014-QODER-882FEC9C / sha3_16:137003ea1ba86729 / 候传播"
+        }
+      ],
+      "abstract": "决策模型/人设世界/向量重排三支验收登记件：过的过、败的如实报、不能判别的压制读数",
+      "source_id": "github-mirror",
+      "tags": [],
+      "pending": false
+    },
+    {
+      "bundle_id": "agent-memory-m0-m5",
+      "title": "Agent 记忆系统选型与 M0-M5 分阶段实施",
+      "theme": "copper",
+      "count": 3,
+      "items": [
+        {
+          "id": "mem-1",
+          "title": "选型勘定与四层架构歧义（M0 四家勘定；两家为指针仓之头条发现）",
+          "url": "",
+          "duration": "",
+          "date": "2026-10-12",
+          "cover": "",
+          "note": "DF-MEM-20261012-QODER-882FEC9C / 交换区在册（云存根）"
+        },
+        {
+          "id": "mem-2",
+          "title": "M1 干跑 PASS（Graphiti 0.31.0 克隆树 + kuzu 内嵌，D0 布防零触发）",
+          "url": "",
+          "duration": "",
+          "date": "2026-10-14",
+          "cover": "",
+          "note": "m1_graphiti_dryrun_report.json / sha3_16:315daeca9ad3f17c"
+        },
+        {
+          "id": "mem-3",
+          "title": "M2/M3 授权即发射 + M5 映射表（两轴正交判定）+ M4 依赖",
+          "url": "",
+          "duration": "",
+          "date": "2026-10-14",
+          "cover": "",
+          "note": "DF-MEM-20261014-QODER-882FEC9C / sha3_16:3af3726f4b761ad7 / 候传播"
+        }
+      ],
+      "abstract": "Graphiti 自托管选型 M0 勘定至 M5 落位：M0/M1 已竟，M2/M3 授权即发射，M4/M5 依赖在册",
+      "source_id": "github-mirror",
+      "tags": [],
+      "pending": false
+    },
+    {
+      "bundle_id": "retrieval-judge-evidence",
+      "title": "判官与检索实证（异质判官 qrels／融合重排报告）",
+      "theme": "ivory",
+      "count": 2,
+      "items": [
+        {
+          "id": "rj-1",
+          "title": "异质判官 qrels 报告（SCNet DeepSeek-V4.1-Flash 评百炼 Qwen 向量器，29/30 判成）",
+          "url": "",
+          "duration": "",
+          "date": "2026-10-14",
+          "cover": "",
+          "note": "decision-rerank/jo/judge_qrels_report.json / 判官缓存逐条即存可续跑"
+        },
+        {
+          "id": "rj-2",
+          "title": "融合重排报告（fv/：F1 过 F2/F4 不过之原始读数）",
+          "url": "",
+          "duration": "",
+          "date": "2026-10-13",
+          "cover": "",
+          "note": "decision-rerank/fv/fusion_rerank_report.json"
+        }
+      ],
+      "abstract": "异质判官 qrels 与融合重排原始读数：判官缓存逐条即存可续跑",
+      "source_id": "github-mirror",
+      "tags": [],
+      "pending": false
+    }
+  ]
+}
