@@ -1,13 +1,93 @@
 {
  "schema": "opl-worlds-manifest/1",
  "seat": "a2a-node-local",
- "ts": "2026-10-09T06:45:41+0800",
+ "ts": "2026-10-09T08:10:00+0800",
  "platform": "百炼 HappyOyster · happyoyster-1.0-adventure（trial 域）",
- "total": 14,
- "unique_names": 13,
+ "total": 22,
+ "unique_names": 19,
  "attribution_basis": "列表端不返回创建者；本席件依提示词与调用时刻判定；非本席件依既非本席提示词亦非本席时刻判定（不指认归属）",
  "note": "供跨席互认（免重复建世界与命名冲突）；世界 ID 为服务端加密标识符，非凭据",
  "items": [
+  {
+   "name": "数据虚空",
+   "encryptedWorldId": "8rcpnKlw6xp3FtpLvZIGBzay7UPsbkqgCig4-jfNwNyiVYSzffKWTwjCSvR7Fhof",
+   "status": "ready",
+   "mode": 1,
+   "perspective": "third_person",
+   "createdAt": "2026-10-09T00:07:47.424+00:00",
+   "uploadMode": "first_frame",
+   "attribution": "本席（陆知白 v3 转面图／v5 第一人称／命名实验二·测试件）"
+  },
+  {
+   "name": "雪封圣所",
+   "encryptedWorldId": "8rcpnKlw6xp3FtpLvZIGB7qZ59Y34sS89nNr3vAORr1fNs2BU7TeGEDpaTrloI7x",
+   "status": "ready",
+   "mode": 1,
+   "perspective": "third_person",
+   "createdAt": "2026-10-09T00:06:16.489+00:00",
+   "uploadMode": "first_frame",
+   "attribution": "本席（命名实验一·测试件）"
+  },
+  {
+   "name": "数据圣所",
+   "encryptedWorldId": "8rcpnKlw6xp3FtpLvZIGB9mlTipFohD7syfWSOD-bt4XkorbSgM1ksN8wLSJgYiM",
+   "status": "ready",
+   "mode": 1,
+   "perspective": "third_person",
+   "createdAt": "2026-10-09T00:04:44.029+00:00",
+   "uploadMode": "first_frame",
+   "attribution": "本席（陆知白 v1 镜面图）"
+  },
+  {
+   "name": "转动台账",
+   "encryptedWorldId": "8rcpnKlw6xp3FtpLvZIGB-sdIRqsVf4bn3Nd5ZSGwjvvYWx9jdVEIlPMdelwsS6b",
+   "status": "ready",
+   "mode": 1,
+   "perspective": "third_person",
+   "createdAt": "2026-10-08T23:34:13.797+00:00",
+   "uploadMode": "first_frame",
+   "attribution": "本席（自产动态 glTF 入世）"
+  },
+  {
+   "name": "极简检验室",
+   "encryptedWorldId": "8rcpnKlw6xp3FtpLvZIGB-OadKn2mTgs0t-SaRHqBTA7uUb8fS_MDUHY-F14PDMt",
+   "status": "ready",
+   "mode": 1,
+   "perspective": "third_person",
+   "createdAt": "2026-10-08T23:15:38.819+00:00",
+   "uploadMode": "first_frame",
+   "attribution": "本席（标记实验·性质判定）"
+  },
+  {
+   "name": "霓虹镜片",
+   "encryptedWorldId": "8rcpnKlw6xp3FtpLvZIGB-sdIRqsVf4bn3Nd5ZSGwjs7uUb8fS_MDUHY-F14PDMt",
+   "status": "ready",
+   "mode": 1,
+   "perspective": "third_person",
+   "createdAt": "2026-10-08T22:57:48.836+00:00",
+   "uploadMode": "first_frame",
+   "attribution": "本席（分幕链·幕三 Close-up/Static）"
+  },
+  {
+   "name": "数据塔",
+   "encryptedWorldId": "8rcpnKlw6xp3FtpLvZIGB4WA6GHvx3HvxzeAlp4WCuk7uUb8fS_MDUHY-F14PDMt",
+   "status": "ready",
+   "mode": 1,
+   "perspective": "third_person",
+   "createdAt": "2026-10-08T22:57:32.551+00:00",
+   "uploadMode": "first_frame",
+   "attribution": "本席（分幕链·幕二 Medium/Dolly-in）"
+  },
+  {
+   "name": "霓虹网格",
+   "encryptedWorldId": "8rcpnKlw6xp3FtpLvZIGB4WA6GHvx3HvxzeAlp4WCulfNs2BU7TeGEDpaTrloI7x",
+   "status": "ready",
+   "mode": 1,
+   "perspective": "third_person",
+   "createdAt": "2026-10-08T22:57:15.654+00:00",
+   "uploadMode": "first_frame",
+   "attribution": "本席（分幕链·幕一 Wide/Tracking）"
+  },
   {
    "name": "本席台账几何",
    "encryptedWorldId": "8rcpnKlw6xp3FtpLvZIGB9mlTipFohD7syfWSOD-bt4eXZFiVk889HrvHtCxWWeB",
@@ -56,7 +136,7 @@
    "perspective": "first_person",
    "createdAt": "2026-10-08T21:38:55.838+00:00",
    "uploadMode": "first_frame",
-   "attribution": "本席（陆知白 v3 转面图／v5 第一人称）"
+   "attribution": "本席（陆知白 v3 转面图／v5 第一人称／命名实验二·测试件）"
   },
   {
    "name": "无门窗居所",
@@ -96,7 +176,7 @@
    "perspective": "third_person",
    "createdAt": "2026-10-08T21:27:28.692+00:00",
    "uploadMode": "first_frame",
-   "attribution": "本席（陆知白 v3 转面图／v5 第一人称）"
+   "attribution": "本席（陆知白 v3 转面图／v5 第一人称／命名实验二·测试件）"
   },
   {
    "name": "器物约束",
