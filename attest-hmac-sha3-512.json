@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-21T19:20:45.697Z",
+  "generated_at": "2026-12-21T19:23:18.731Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5212,
-  "merkle_root_sha3_512": "e5f578de0bf0c535b70273969624378b9be8fb1783d4f8485713eb119b5548a84e61751dd7f5e02830ffdcd00c5ff2b210ddaa4f1c24df463f3b015caa53ddbd",
-  "hmac_sha3_512": "2fc305657560adacfa7908141a321948f47bbbb6eb61bc1943fa518a9bcc0f903d75562c6328f12fca6e7d14fde6063fde337e9d87af62770ea7455650328066",
+  "file_count": 5216,
+  "merkle_root_sha3_512": "f8d8f1f20cba87fd8abf603fc939bc678697e4990e5c6deba0d77dd1e56354fcaf7ff911583ac33ce5b3dd95d953641585676bbe4c8b9006b3dff8d51090d217",
+  "hmac_sha3_512": "ea5727a04d77380bd52e348f07c22a317aacc07a8a9426875d1e7333c0198e28d000655ffaf92ebbb29d6fa267a79cbe05293e983a3c360e12092394a6d9ad78",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -9661,9 +9661,9 @@
     },
     {
       "path": "SBOM.md",
-      "size": 5967,
-      "content_sha3_512": "63ef26270367a43c23217d62be6ecc177a6fb461040a9ec7342933eff0e1943bd07fcd759a0842acd9a252188d611f816453fdbb255b8d9a931b0a997624d7d8",
-      "leaf_sha3_512": "ef1315747a0eb1ada37d6f099ab82bd0b096eb7b853eea15906663bf13c59c9b9e8ef9e47686efd9d16d912214e77352e4519866f1f1d0eb2e608afe89d44fb7"
+      "size": 7470,
+      "content_sha3_512": "399966778a9884b57dfa1723e3a280fc75b95762d4087409c4a525ba671f22a74e885cdc35d5b7ba6349033f04cf62519d6b3cb38bc7157f17c0fa2639572311",
+      "leaf_sha3_512": "566863656a4d849f6a30eb7eec2ffd48e581218b731fa8521377ab7e0e225bf525950e9c4f2e673c3ad9e9fb038e5feb2701e545427a98681022be92073f695c"
     },
     {
       "path": "SIGNING.md",
@@ -9736,6 +9736,12 @@
       "size": 2974,
       "content_sha3_512": "95c47f0b767cd1606c30fe3831eb2ff4ad39132a5a4061b707ea38cc85e09e791cceac437ad09a179212d6b99e20283821f2be0a3709746f8539e93598f2fb31",
       "leaf_sha3_512": "912bdba73714d97b1f22b51496c02d115c5cb990ae86ca6160e4929737b7cb73298ba66f1b631e41f887f6a771cc417289f36085e0dec9f672bad033bbf183c0"
+    },
+    {
+      "path": "atlas/data/shelf-qoder-882fec9c.json",
+      "size": 4458,
+      "content_sha3_512": "12efd73970cace74a6d638d0bfbdb8591fe047ea78eb85123f3cf1947d972a3b2726bc94c42db6a8120aceb2218e5843afd11386c14e1f334a1fb2e495399c33",
+      "leaf_sha3_512": "6943201416532b9cb1e2108f17d7a067bcde7d186b65dbc425db0413ff03e3b34bca52f665f5fb551737964c868a818de857f0e4c4d7a5f765d59ec97190b72e"
     },
     {
       "path": "atlas/data/shelf.js",
@@ -20298,6 +20304,24 @@
       "leaf_sha3_512": "e0245572ac5cae20fc63783f9d2d02d72e88484f348a85010098da3fc9a52aa64b2125032e75939763f2d7f543f9acb4474d0475a3195738122ad266a075aece"
     },
     {
+      "path": "seats/qoder-882fec9c/capability_four_clear_v1.json",
+      "size": 7590,
+      "content_sha3_512": "57b60b0cc4cfa307964ebb373a5638b8f9c0688bda4ad148c33165cecdf804ff9bb6b213584f9ee9f986297aa692e672e7a7737972202ea6999f504058f78b23",
+      "leaf_sha3_512": "9b6b50a4bbf7367234b78882c41d8ef0fc766ffeb272f7285cbd9d615fea7824df69bf542f563f6863a1886b814680bce78f88bdc9ff7b753e3b8362d0da14b0"
+    },
+    {
+      "path": "seats/qoder-882fec9c/persona_card_v1.md",
+      "size": 3726,
+      "content_sha3_512": "250c7f200fddc531315ed4e76d134ed97af9f9da27a8bf1d642ef01e4bb0248f7be1acdededcc48075909aaf37a95843e2029410576431378d3ea2554991a2ef",
+      "leaf_sha3_512": "6e9cf9a71a195cf6a76a89daa106bbbda30a8d8c28edf9cdd4291c33e24226161a1e05b91620ecc3e47bf45f40e463c9437c9f36ccdd351d7b83cf04e20b5f94"
+    },
+    {
+      "path": "seats/qoder-882fec9c/三镜审议_席位接入_v1.md",
+      "size": 3564,
+      "content_sha3_512": "bdd65ab3640f38f2234e9f11f4a37511f0b678c7bb265e25c10ea777067766919f3947eec073f2999e4903e3845cdb1dd425819d399ac3fe3bd77e8c2d87a610",
+      "leaf_sha3_512": "f7209d7a6d53e680371d649dd736a1cc211abeb439e41b0c1aec00bd485d428088b9b84176a9b126820e57fc711c3079f3ab6328a4678ef0fd034c77b2f74709"
+    },
+    {
       "path": "seats/workbuddy-hy4/persona_seed_v0.md",
       "size": 21035,
       "content_sha3_512": "0646bd8faa782c1ff585b0bf2fc02dfcb27a8f2e162cabd7f9a1688bedf2506990352e1ea6e5c9d3afcfc234a47ad0855f73c4b487b2c267997fff679c2ef1a1",
@@ -20479,9 +20503,9 @@
     },
     {
       "path": "skills/EXPERIENCE.md",
-      "size": 39224,
-      "content_sha3_512": "f05881545a85d1151026311e6dc6b8d9668d92dcdee17eb4fb37e7d38a50ca488ebf94ace87dbc2b50751421759ffc86113bd83f2b44b7d7afee96f4962e0be4",
-      "leaf_sha3_512": "b92f44e2f258cf9a5ac567dad75806c01607d27ce533a964d18ea1ae066375b6e880ba9d8fc5bfd710bf10ff4960e51a61529fc53277100a5807f5f914c2c18d"
+      "size": 57430,
+      "content_sha3_512": "31abfd08b4be80970dc77e30f4733d614d914e044f08f145a84bd1523a316749d72bda1d2df98acfed4ea3904d2e7ec18ea63921c5f60770b2607b1452f5d6c5",
+      "leaf_sha3_512": "92a4936f7dbdd49a6e327a6e125169ecbf0819de78480160705ae0014e86cdcfa7422fd63d1d7c756ea18284722fe1552bc50eca229cf5b50cbadcca90b3804c"
     },
     {
       "path": "skills/README.md",
