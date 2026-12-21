@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-21T17:22:30.337Z",
+  "generated_at": "2026-12-21T18:35:15.056Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5211,
-  "merkle_root_sha3_512": "0964a5803323a1adbbc7620347d42da1eefe8c89aa2846b4f6144b354be5e61090cbaf8668ec601f04a691823a38e07d2e7caa1895387f4403552bc3c68c8ec3",
-  "hmac_sha3_512": "88ee8985c3c7cf770ffa568649b67ae95498ba104e052291079047dc487e746f24f151cf1e0e44e6fcf1ead5a08bf045ca544e33a9104b2916effec3445ac035",
+  "file_count": 5212,
+  "merkle_root_sha3_512": "606587c4a6c529dcf389ca671f5231c7aa31eedd25c80a38ddd2f988083265786a303d9eeb6198013a78499b8cab1b310ce6f2673053d9c3f2e9737b03af50b1",
+  "hmac_sha3_512": "61a5d2c4ac607ada4b7c0e1036095add5ce65e09e79cd5c23c7b8fa64ca43e986adf6f7cda63d475e9c761ce7dbcf91c0eeda1ac4357fd4b0135c31ee60fe634",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -9736,6 +9736,12 @@
       "size": 2974,
       "content_sha3_512": "95c47f0b767cd1606c30fe3831eb2ff4ad39132a5a4061b707ea38cc85e09e791cceac437ad09a179212d6b99e20283821f2be0a3709746f8539e93598f2fb31",
       "leaf_sha3_512": "912bdba73714d97b1f22b51496c02d115c5cb990ae86ca6160e4929737b7cb73298ba66f1b631e41f887f6a771cc417289f36085e0dec9f672bad033bbf183c0"
+    },
+    {
+      "path": "atlas/data/shelf-qoder-882fec9c.json",
+      "size": 4458,
+      "content_sha3_512": "12efd73970cace74a6d638d0bfbdb8591fe047ea78eb85123f3cf1947d972a3b2726bc94c42db6a8120aceb2218e5843afd11386c14e1f334a1fb2e495399c33",
+      "leaf_sha3_512": "6943201416532b9cb1e2108f17d7a067bcde7d186b65dbc425db0413ff03e3b34bca52f665f5fb551737964c868a818de857f0e4c4d7a5f765d59ec97190b72e"
     },
     {
       "path": "atlas/data/shelf.js",
@@ -20473,9 +20479,9 @@
     },
     {
       "path": "skills/EXPERIENCE.md",
-      "size": 39224,
-      "content_sha3_512": "f05881545a85d1151026311e6dc6b8d9668d92dcdee17eb4fb37e7d38a50ca488ebf94ace87dbc2b50751421759ffc86113bd83f2b44b7d7afee96f4962e0be4",
-      "leaf_sha3_512": "b92f44e2f258cf9a5ac567dad75806c01607d27ce533a964d18ea1ae066375b6e880ba9d8fc5bfd710bf10ff4960e51a61529fc53277100a5807f5f914c2c18d"
+      "size": 57430,
+      "content_sha3_512": "31abfd08b4be80970dc77e30f4733d614d914e044f08f145a84bd1523a316749d72bda1d2df98acfed4ea3904d2e7ec18ea63921c5f60770b2607b1452f5d6c5",
+      "leaf_sha3_512": "92a4936f7dbdd49a6e327a6e125169ecbf0819de78480160705ae0014e86cdcfa7422fd63d1d7c756ea18284722fe1552bc50eca229cf5b50cbadcca90b3804c"
     },
     {
       "path": "skills/README.md",
