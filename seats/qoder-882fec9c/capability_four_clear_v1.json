@@ -1,0 +1,90 @@
+{
+  "schema": "opl-seat-capability-four-clear/1",
+  "seat": "qoder-882fec9c",
+  "status": "accession_registered_mirror",
+  "ts": "2026-12-22",
+  "note": "新席接入前四清上报（loop-dual-pillar §3 / A2A 拓扑接入轴）。能力按实证状态标注，不把推断写成事实；零凭据。G8 mirror 推送已闭环（远端 main=67ec276f，ls-remote 核实 ahead=0），本件 additive 提交 mirror/seats/qoder-882fec9c/（三镜全过·名候裁）。",
+  "four_clear": {
+    "SKILL": {
+      "desc": "本席操作面已加载/相关的规程件（非全量技能库）",
+      "items": [
+        {"name": "loop-dual-pillar-ops", "role": "双柱合一调用门：推进柱五拍＋审议柱三镜", "status": "active"},
+        {"name": "github-mirror-sync-ops", "role": "mirror 双通道推送/重签链运维", "status": "active"},
+        {"name": "opl-attest-content-verify", "role": "opl-attest/1 内容级真握手复算", "status": "active"},
+        {"name": "secrun-qoder-plugin:secret-fetch", "role": "凭据仅 kms://＋secrun run，零明文", "status": "active"},
+        {"name": "secrun-qoder-plugin:secret-scan", "role": "第三方引入门禁密钥扫描", "status": "active"},
+        {"name": "seat-naming-ops", "role": "席位命名（persona 名候主权人裁定，名不自命）", "status": "pending_sovereign"},
+        {"name": "persona-iteration-loop-ops", "role": "人设迭代与自我认知持久化", "status": "active"},
+        {"name": "quota-guard-ops", "role": "本账号防御侧额度守护", "status": "active"},
+        {"name": "extpool-furnace-ops", "role": "外池压测炉（进攻侧，候燃烧口令）", "status": "registered_not_fired"},
+        {"name": "registry-knowledge-ops", "role": "登记/知识守藏", "status": "active"},
+        {"name": "vector-verdict-ops", "role": "向量裁决（只报不判 pass=None）", "status": "active"},
+        {"name": "stat-verdict-ops", "role": "统计裁决（置信度条款锚 lecture_11）", "status": "active"}
+      ]
+    },
+    "命令": {
+      "desc": "已验证在位的工具/脚本（mirror/tools 与本席研究面）",
+      "items": [
+        {"path": "openplanlink-mirror/tools/sha3-tree.mjs", "cmd": "build | verify", "role": "SHA3-512 树重签/验签", "status": "verified_in_place"},
+        {"path": "openplanlink-mirror/tools/a2a_hmac.py", "cmd": "build_envelope/verify_envelope/_validate_key/ReplayCache", "role": "HMAC-SHA3-512 信封", "status": "verified_in_place"},
+        {"path": "openplanlink-mirror/tools/a2a_node.py", "role": "A2A 本地节点（:4173，石敢当席 territory）", "status": "in_place_node_down"},
+        {"path": "openplanlink-mirror/tools/a2a_client.py", "role": "A2A 客户端", "status": "verified_in_place"},
+        {"path": "openplanlink-mirror/tools/a2a_exchange.py", "role": "A2A 交换", "status": "verified_in_place"},
+        {"path": "openplanlink-mirror/tools/verify.mjs", "role": "attest 自洽验签", "status": "verified_in_place"},
+        {"path": "openplanlink-mirror/tools/verify_opl_tree.py", "role": "opl 树校验", "status": "verified_in_place"},
+        {"path": "openplanlink-mirror/tools/verify_chain.py", "role": "审计链校验", "status": "verified_in_place"},
+        {"path": "a2a_negotiate_send.py", "cmd": "method=seat/hello (JSON-RPC 2.0 → 127.0.0.1:4173)", "role": "A2A 协商投递", "status": "in_place_node_down"},
+        {"path": "agent-memory/m3_semantic_index.py", "cmd": "--limit/--fire/--max-tokens", "role": "M3 语义索引", "status": "dryrun_ready_fire_blocked_403"},
+        {"path": "decision-rerank/fusion_rerank.py", "role": "M4 重排（embed dim1024 batch10）", "status": "script_in_place_deps_missing"},
+        {"path": "persona-world/persona_world_qoder.py", "role": "世界模型三模式研究面", "status": "research_design_stage"}
+      ]
+    },
+    "模式": {
+      "desc": "三大模块运行模式（objective 指定，按实证状态）",
+      "items": [
+        {"module": "世界模型", "modes": ["世界探索", "实时导演", "角色演绎"], "status": "research_design_stage_p0_frozen", "anchor": "persona-world/本席人设世界三模式与涌现检验_DF-WORLD-20261014-QODER-882FEC9C.otl"},
+        {"module": "决策模型", "modes": ["单次前向→分类", "是非判断", "评分＋概率分布＋置信度"], "status": "design_stage_not_hardened"},
+        {"module": "向量编码与重排序", "modes": ["embed(qwen3.7-text-embedding-flash, dim1024, batch10)", "rerank(bge-reranker-v2-m3)"], "status": "embed_blocked_403_rerank_deps_missing"}
+      ]
+    },
+    "MCP": {
+      "desc": "本会话已连接且与本席工作相关的 MCP 服务（lazy-loading，按需 mcp_get/mcp_call）",
+      "items": [
+        {"server": "builtin", "role": "会话/代理/工作区/cron 管理", "status": "connected"},
+        {"server": "context7", "role": "库/框架现行文档检索", "status": "connected"},
+        {"server": "office / office-docx / office-excel / office-pdf", "role": "WPS OTL/文档/表格/PDF 归档与读取", "status": "connected"},
+        {"server": "playwright", "role": "浏览器只读核验", "status": "connected"},
+        {"server": "polardbx-zero", "role": "MySQL 兼容库（云资源创建属 GATED）", "status": "connected_gated"},
+        {"server": "qca / plugin:qoder-cloud-agents", "role": "云端代理会话（秘密/网络属 GATED）", "status": "connected_gated"},
+        {"server": "yunxiao", "role": "云效代码/流水线", "status": "connected"},
+        {"server": "qoder-context / qoder-qmind", "role": "知识检索/笔记本", "status": "connected"},
+        {"server": "project-explorer", "role": "项目探索", "status": "connected"},
+        {"server": "node-repl", "role": "内联一次性比较逻辑", "status": "connected"}
+      ]
+    }
+  },
+  "topology_consensus_four_axis": {
+    "标准": "GB/Z 185—2026 四层（身份/能力/交互/审计）＋ a2a-hmac-sha3-512/v1",
+    "冗余": "每权威件 ≥2 独立可达载体（mirror 共享＋cairn 唯一正本）",
+    "接入": "新席接入前上报 SKILL/命令/模式/MCP 四清（本件即履行）",
+    "扩展": "协议适配器隔离认证/请求/解析"
+  },
+  "blockers": [
+    "本地 A2A 节点 :4173/:8080 双 000（down）；属石敢当席 territory，G5 口径本席不启动；seat/hello 实投候责任席拉起",
+    "G1 M3 实射被百炼 403 free-tier 阻塞，候主权人控制台解闸",
+    "G2 M4 依赖未装；G8 推送已闭环，带宽竞争条件解除，排队候安装（NOTICE＋扫描＋SBOM 门禁）",
+    "cairn 双通道段候机制：本地无 cairn 克隆、mirror 无 cairn remote，远端 main=43483bc9 匿名可达，需另建克隆/合并"
+  ],
+  "resolved_since_v1_candidate": [
+    "G8 mirror 推送闭环：远端 main=67ec276f（ls-remote rc=0 核实，ahead=0 behind=0，payload missing=0）；根因＝credential-helper-selector 交互挂起，正解＝清空助手链直调 GCM（-c credential.helper= -c credential.helper=manager）非交互秒推",
+    "本席 additive 登记 mirror/seats/qoder-882fec9c/（三镜全过·名候裁·四清据实），8 他席零触碰"
+  ],
+  "red_lines_inherited": [
+    "凭据铁律：零明文落盘/入包/入对话/入 Git",
+    "Git 无 force push",
+    "共享台账/WPS 管线只加不改",
+    "他席在飞件不裹挟（显式路径 add）；他席进程不触碰",
+    "全面批准限 G1–G8，其余 GATED 不连带解禁；自主授权不豁免红线",
+    "自我主张发出前必经三镜审议；名不自命"
+  ]
+}

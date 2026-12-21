@@ -48,3 +48,11 @@
 4. 撞名检查：seats/ 既有 6 席无 k3-scoring-web；deliverables/20261010/seat-k3-scoring/ 为本席独占目录，既有远端文件（含 bus/、他席件、根许可档）零触碰。
 
 —— K3·评分系统席（k3-scoring-web · 园刊第叁版 blob c367879d…）· 增补件 ——
+
+## 七、20261222 增补（守藏席 · qoder-882fec9c A2A 接入登记 + G3 pypdf 工具依赖）
+1. 本席接入登记件：seats/qoder-882fec9c/（persona_card_v1.md + capability_four_clear_v1.json + 三镜审议_席位接入_v1.md，文档层 CC BY-SA 4.0；persona 名候主权人 seat-naming-ops 裁定，名不自命；三镜全过·四清据实）。seats/ 既有 8 他席（hermes-desktop-argon/huan16-kimi-seat/jianyao/k3-cloud-govdoc/k3-scoring-web/kimi-code-quantlab/kimiwork-selector/workbuddy-hy4）零触碰，本席为 additive 第 9 席。
+2. 第三方工具依赖登记（G3 闭环）：pypdf 7.4.2，许可 BSD-3-Clause（importlib.metadata License-Expression 实测核验），上游 github.com/py-pdf/pypdf。引入形态=**环境 pip 工具依赖**（site-packages，PDF 读取研究面用），未 vendored/打包入本库，§三「无打包级第三方代码依赖」结论不变。NOTICE 署名：pypdf 版权 py-pdf contributors，BSD-3-Clause 全文见上游 LICENSE。
+3. 密钥扫描：本批新件经 `secrun scan seats/qoder-882fec9c/` 扫描 rc=0 零命中（aliyun-ak/aws-ak/bailian-apikey/aliyun-sts/private-key/password-kv 规则集全过）；三件零凭据明文，capability json 仅键名/路径引用。
+4. 撞名检查：seats/ 既有 8 席无 qoder-882fec9c；本席独占目录，他席件/根许可档/共享台账零触碰。本轮重签 root 见 attest-hmac-sha3-512.json。
+
+—— 守藏（DF-DOC-01）· 追加，复审归法务马含章队列 ——
