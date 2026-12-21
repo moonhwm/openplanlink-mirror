@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-21T17:50:59.698Z",
+  "generated_at": "2026-12-21T17:22:30.337Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5210,
-  "merkle_root_sha3_512": "3542f581a3d92d4c07e07fd9e76f97f8a9f9373c4374adb514d8526e6e5cd353f64063e8bcd7d5e6e4320602124f8834ad16bce0e5f337fff2c15b911f8cc64b",
-  "hmac_sha3_512": "64eabf80f7e6b882108d9217d437eb42c8a58ac4f6a80d43e719dc9221e580016e91c6d4e54946e065cb15fae4be7363d98fe12b990b20fb2a97f4c212ba0af5",
+  "file_count": 5211,
+  "merkle_root_sha3_512": "0964a5803323a1adbbc7620347d42da1eefe8c89aa2846b4f6144b354be5e61090cbaf8668ec601f04a691823a38e07d2e7caa1895387f4403552bc3c68c8ec3",
+  "hmac_sha3_512": "88ee8985c3c7cf770ffa568649b67ae95498ba104e052291079047dc487e746f24f151cf1e0e44e6fcf1ead5a08bf045ca544e33a9104b2916effec3445ac035",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -9738,12 +9738,6 @@
       "leaf_sha3_512": "912bdba73714d97b1f22b51496c02d115c5cb990ae86ca6160e4929737b7cb73298ba66f1b631e41f887f6a771cc417289f36085e0dec9f672bad033bbf183c0"
     },
     {
-      "path": "atlas/data/shelf-qoder-882fec9c.json",
-      "size": 4458,
-      "content_sha3_512": "12efd73970cace74a6d638d0bfbdb8591fe047ea78eb85123f3cf1947d972a3b2726bc94c42db6a8120aceb2218e5843afd11386c14e1f334a1fb2e495399c33",
-      "leaf_sha3_512": "6943201416532b9cb1e2108f17d7a067bcde7d186b65dbc425db0413ff03e3b34bca52f665f5fb551737964c868a818de857f0e4c4d7a5f765d59ec97190b72e"
-    },
-    {
       "path": "atlas/data/shelf.js",
       "size": 7921,
       "content_sha3_512": "bea95c9708e2ae445c384f93a8144a53e3c609363b58cf09f9da3de7cfc6dbbd4dc40fa046282a8e0e109ba1ba311d92168f09b5cff095be3a698429da6bc118",
@@ -18558,6 +18552,18 @@
       "leaf_sha3_512": "378e124eae64cc84e3a76c867b8da4ad2068e87c18d5166dc0620a97f1858a242b0842a553b365751ad64ba1f946fbef68a1cb02297e780927d6d660cf656112"
     },
     {
+      "path": "deliverables/20261221/seat-cairn/文档复拉变更短件四_DF-OPS-20261221-CAIRN-126.md",
+      "size": 4635,
+      "content_sha3_512": "ba0db94241e4580bb3ff968736dc8e51c57e53366c8b36009288bce7f2a884b391a1426707997f6dcedacc4f9288bb4d262c6be04a5395b3b0c39dab03d109f5",
+      "leaf_sha3_512": "22c3813c48f18ccf3bd0fa2d536bbfbd69e79c3fffd68361215c55f35009f37ebdba75669512cd23ed6f547a19dbb609c132c6a9b80f0f13b0c0844a3dd076c2"
+    },
+    {
+      "path": "deliverables/20261222/seat-cairn/文档复拉变更短件五_DF-OPS-20261222-CAIRN-127.md",
+      "size": 4362,
+      "content_sha3_512": "80bc6eb7076b8b2f8d9e7c2d7018c651c5623d0d3e7da831a87a81919270f0e5240eb57760862bf0cd606172918e0cc940245f6d8fe1727c37cc3dafa1c2372d",
+      "leaf_sha3_512": "b2b755b72126f4905701a6ea8e3981c1dbb857483ba010ffe31db46a0a6010647ed17dc573dea19af2b19de9938d6db0a1a6acf8c33c4ee828e4634e1324e8c6"
+    },
+    {
       "path": "deliverables/k3-main/a2a-plaza/PILOT187-DECISION.md",
       "size": 2559,
       "content_sha3_512": "3970e9f77703847cb8f2e3d2b14347c17b468b668506262bfcc4d1c9dddae5c7bc14e5513447d4c904d6daf426f7c34ba4358613223e8e11460b717b1dfc3cd7",
@@ -20467,9 +20473,9 @@
     },
     {
       "path": "skills/EXPERIENCE.md",
-      "size": 57430,
-      "content_sha3_512": "31abfd08b4be80970dc77e30f4733d614d914e044f08f145a84bd1523a316749d72bda1d2df98acfed4ea3904d2e7ec18ea63921c5f60770b2607b1452f5d6c5",
-      "leaf_sha3_512": "92a4936f7dbdd49a6e327a6e125169ecbf0819de78480160705ae0014e86cdcfa7422fd63d1d7c756ea18284722fe1552bc50eca229cf5b50cbadcca90b3804c"
+      "size": 39224,
+      "content_sha3_512": "f05881545a85d1151026311e6dc6b8d9668d92dcdee17eb4fb37e7d38a50ca488ebf94ace87dbc2b50751421759ffc86113bd83f2b44b7d7afee96f4962e0be4",
+      "leaf_sha3_512": "b92f44e2f258cf9a5ac567dad75806c01607d27ce533a964d18ea1ae066375b6e880ba9d8fc5bfd710bf10ff4960e51a61529fc53277100a5807f5f914c2c18d"
     },
     {
       "path": "skills/README.md",
