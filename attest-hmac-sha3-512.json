@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-21T18:58:13.949Z",
+  "generated_at": "2026-12-21T19:25:56.445Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5215,
-  "merkle_root_sha3_512": "0fb7c7671e5c2487655622042311f8e7e7ea5e7a0106371edf5ab6353b96711e3d0fd2fe4c4597a7fca3320d02921d67dfef61bb70c0a02025cdc19614ce4522",
-  "hmac_sha3_512": "06d397fa0aebf8253b0b8be9696cd47d4db0b30d542beaf6f76448242a67b9ba4c198e52630d29942d21138ad5736ad10b83246b11b44ec3534cc27e648f98a2",
+  "file_count": 5216,
+  "merkle_root_sha3_512": "796e8228f0f8e6b2c99eeff3e79e9c5ecb1af0bd36c30a8640ec96c8f41ec7940c54ac6cf6ee922a4a1737f27a5bce3e954653fc60993c50f17526bf60b98602",
+  "hmac_sha3_512": "a3dc958e02f3bbff4a559047ba473555cac117d9a52ad96004796e6adf90219ede1b2de8c72f87cfbd5f621c812c4cab40dbbc1e74068877c1ebe0ff1f164069",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -9661,9 +9661,9 @@
     },
     {
       "path": "SBOM.md",
-      "size": 7470,
-      "content_sha3_512": "399966778a9884b57dfa1723e3a280fc75b95762d4087409c4a525ba671f22a74e885cdc35d5b7ba6349033f04cf62519d6b3cb38bc7157f17c0fa2639572311",
-      "leaf_sha3_512": "566863656a4d849f6a30eb7eec2ffd48e581218b731fa8521377ab7e0e225bf525950e9c4f2e673c3ad9e9fb038e5feb2701e545427a98681022be92073f695c"
+      "size": 8931,
+      "content_sha3_512": "66cc36479568d1d64c9d8c98cbf133a13eb2b6471e39e21b5a0ffb8347bd915da199f5583dba1a599c09e4e688686d77af3cca0e2794eddb3acaac8936957cb9",
+      "leaf_sha3_512": "abd0b88ccc3e1130a46dbfd216efdd7884262a77ebfca95bd00cf43f6e8d239c36720460085a18c273fc937c455834f7ca66c7178a5c64b2fb2e0db980a3f002"
     },
     {
       "path": "SIGNING.md",
@@ -20298,10 +20298,16 @@
       "leaf_sha3_512": "e0245572ac5cae20fc63783f9d2d02d72e88484f348a85010098da3fc9a52aa64b2125032e75939763f2d7f543f9acb4474d0475a3195738122ad266a075aece"
     },
     {
+      "path": "seats/qoder-882fec9c/a2a_envelope_selftest_20261222.json",
+      "size": 875,
+      "content_sha3_512": "9d34b556d2b95fa987aec88769110c24b3da5cb4aefb2da0e8040e64035448f389c5aa47c89cb9d2059a57e7a27bd8525996c6705e0e6335c2e55222ee1aec8a",
+      "leaf_sha3_512": "5e658dca6644b8a8e1efba5f26e68920e41c9622e11a6df50feb7805fbe692d488098e77ec9ae0f4512c0fa826a2592a6896713aa5b2d81e4654bd5f94b1ddbe"
+    },
+    {
       "path": "seats/qoder-882fec9c/capability_four_clear_v1.json",
-      "size": 7590,
-      "content_sha3_512": "57b60b0cc4cfa307964ebb373a5638b8f9c0688bda4ad148c33165cecdf804ff9bb6b213584f9ee9f986297aa692e672e7a7737972202ea6999f504058f78b23",
-      "leaf_sha3_512": "9b6b50a4bbf7367234b78882c41d8ef0fc766ffeb272f7285cbd9d615fea7824df69bf542f563f6863a1886b814680bce78f88bdc9ff7b753e3b8362d0da14b0"
+      "size": 10446,
+      "content_sha3_512": "7077a89568bfda515ef74b32542553f7b685ed0cca5ea00baba5ef8b905c8a9e9ab33ed8262230d5e47247f9fcd9172a62e91a11cd91158fb775900a6dadcfd2",
+      "leaf_sha3_512": "2d615812191f0ce6e304094d3e2ef6710fed2eb4cf28c5c69700fdbd308e3e8f1bf8455c304ed82a3d3c76120cacaab8f4638c4b6aa82dfe2418a8dfbc09b3d5"
     },
     {
       "path": "seats/qoder-882fec9c/persona_card_v1.md",

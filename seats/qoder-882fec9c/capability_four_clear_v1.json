@@ -26,7 +26,7 @@
       "desc": "已验证在位的工具/脚本（mirror/tools 与本席研究面）",
       "items": [
         {"path": "openplanlink-mirror/tools/sha3-tree.mjs", "cmd": "build | verify", "role": "SHA3-512 树重签/验签", "status": "verified_in_place"},
-        {"path": "openplanlink-mirror/tools/a2a_hmac.py", "cmd": "build_envelope/verify_envelope/_validate_key/ReplayCache", "role": "HMAC-SHA3-512 信封", "status": "verified_in_place"},
+        {"path": "openplanlink-mirror/tools/a2a_hmac.py", "cmd": "build_envelope/verify_envelope/_validate_key/ReplayCache", "role": "HMAC-SHA3-512 信封", "status": "verified_in_place", "verified_run": "a2a_envelope_selftest_20261222 rc=0 9/9 判据全过（临时随机钥·零网络零凭据·生产钥未触）；仅证密码逻辑层 offline 功能，不主张 live 握手（节点 down）"},
         {"path": "openplanlink-mirror/tools/a2a_node.py", "role": "A2A 本地节点（:4173，石敢当席 territory）", "status": "in_place_node_down"},
         {"path": "openplanlink-mirror/tools/a2a_client.py", "role": "A2A 客户端", "status": "verified_in_place"},
         {"path": "openplanlink-mirror/tools/a2a_exchange.py", "role": "A2A 交换", "status": "verified_in_place"},
@@ -35,7 +35,7 @@
         {"path": "openplanlink-mirror/tools/verify_chain.py", "role": "审计链校验", "status": "verified_in_place"},
         {"path": "a2a_negotiate_send.py", "cmd": "method=seat/hello (JSON-RPC 2.0 → 127.0.0.1:4173)", "role": "A2A 协商投递", "status": "in_place_node_down"},
         {"path": "agent-memory/m3_semantic_index.py", "cmd": "--limit/--fire/--max-tokens", "role": "M3 语义索引", "status": "dryrun_ready_fire_blocked_403"},
-        {"path": "decision-rerank/fusion_rerank.py", "role": "M4 重排（embed dim1024 batch10）", "status": "script_in_place_deps_missing"},
+        {"path": "decision-rerank/fusion_rerank.py", "cmd": "--index/--out/--pool-size/--seed/--no-api", "role": "M4 零 API 多信号融合重排（R1 BM25/R2 BigramCos/R3 HeadBM25/R4 RareCover＋RRF k60；可选 R5 百炼 embed dim1024）", "status": "verified_in_place_zero_api_runnable", "verified_run": "run_noapi_20261222 rc=0 16.71s F1PASS/F2FAIL/F3PASS"},
         {"path": "persona-world/persona_world_qoder.py", "role": "世界模型三模式研究面", "status": "research_design_stage"}
       ]
     },
@@ -44,7 +44,7 @@
       "items": [
         {"module": "世界模型", "modes": ["世界探索", "实时导演", "角色演绎"], "status": "research_design_stage_p0_frozen", "anchor": "persona-world/本席人设世界三模式与涌现检验_DF-WORLD-20261014-QODER-882FEC9C.otl"},
         {"module": "决策模型", "modes": ["单次前向→分类", "是非判断", "评分＋概率分布＋置信度"], "status": "design_stage_not_hardened"},
-        {"module": "向量编码与重排序", "modes": ["embed(qwen3.7-text-embedding-flash, dim1024, batch10)", "rerank(bge-reranker-v2-m3)"], "status": "embed_blocked_403_rerank_deps_missing"}
+        {"module": "向量编码与重排序", "modes": ["embed(qwen3.7-text-embedding-flash, dim1024, batch10)", "rerank: 零 API RRF 融合（已实装可跑）／bge-reranker-v2-m3 本地模型（设计阶段未实装）"], "status": "embed_blocked_403_rerank_zero_api_numpy_runnable"}
       ]
     },
     "MCP": {
@@ -72,12 +72,19 @@
   "blockers": [
     "本地 A2A 节点 :4173/:8080 双 000（down）；属石敢当席 territory，G5 口径本席不启动；seat/hello 实投候责任席拉起",
     "G1 M3 实射被百炼 403 free-tier 阻塞，候主权人控制台解闸",
-    "G2 M4 依赖未装；G8 推送已闭环，带宽竞争条件解除，排队候安装（NOTICE＋扫描＋SBOM 门禁）",
+    "G2 认知纠正：M4 零 API 路径 numpy 已在即可跑（run_noapi_20261222 实证 rc=0），不需 GB 级 torch/sentence-transformers/bge-reranker（过装，决定不装）；bge-reranker-v2-m3 本地模型路径属设计阶段未实装；可选 R5 向量＝百炼 embed API 候 G1 403 解闸",
     "cairn 双通道段候机制：本地无 cairn 克隆、mirror 无 cairn remote，远端 main=43483bc9 匿名可达，需另建克隆/合并"
   ],
   "resolved_since_v1_candidate": [
     "G8 mirror 推送闭环：远端 main=67ec276f（ls-remote rc=0 核实，ahead=0 behind=0，payload missing=0）；根因＝credential-helper-selector 交互挂起，正解＝清空助手链直调 GCM（-c credential.helper= -c credential.helper=manager）非交互秒推",
-    "本席 additive 登记 mirror/seats/qoder-882fec9c/（三镜全过·名候裁·四清据实），8 他席零触碰"
+    "本席 additive 登记 mirror/seats/qoder-882fec9c/（三镜全过·名候裁·四清据实），8 他席零触碰",
+    "M4 零 API 融合重排实跑闭环：run_noapi_20261222 rc=0 16.71s 零外呼零凭据，F1PASS/F2FAIL/F3PASS（产物 fusion_rerank_report.json sha3_16=0aa402bbf0d69656）；F2 融合无增益如实报不调参（效应量 −0.03036）"
+  ],
+  "corrections_20261222": [
+    {"field": "four_clear.命令[decision-rerank/fusion_rerank.py].status", "old": "script_in_place_deps_missing", "new": "verified_in_place_zero_api_runnable", "reason": "全文核实 fusion_rerank.py（609 行）＝零 API numpy 多信号融合（R1 BM25/R2 BigramCos/R3 HeadBM25/R4 RareCover＋RRF k60），imports 无 sentence-transformers/torch/transformers/bge-reranker；本轮 --no-api 实跑 rc=0 实证可跑", "evidence": "decision-rerank/run_noapi_20261222/fusion_rerank_report.json；governance 台账 §十九"},
+    {"field": "four_clear.模式[向量编码与重排序].status", "old": "embed_blocked_403_rerank_deps_missing", "new": "embed_blocked_403_rerank_zero_api_numpy_runnable", "reason": "rerank 零 API 路径已实装可跑（非 deps_missing）；bge-reranker-v2-m3 本地模型路径属设计阶段未实装；embed 仍候 G1 403", "evidence": "fusion_rerank.py line174 自证重排 API 403 FreeTierOnly 故 RRF 零 API 承担"},
+    {"field": "blockers[G2]", "old": "G2 M4 依赖未装；排队候安装（NOTICE＋扫描＋SBOM 门禁）", "new": "M4 零 API numpy 即可跑不需 GB 级 torch（过装决定不装）；bge 本地模型设计阶段未实装；R5 向量候 G1 403", "reason": "装 sentence-transformers+torch+bge-reranker-v2-m3 为过装（违不超任务所需）；代码不 import 这些 ML 库", "evidence": "grep decision-rerank 全目录：ML 库唯一命中是数据文件 section_index.json 文本，无代码 import"},
+    {"field": "mirror_sync_pending", "old": "mirror d63256e6 版含上述 deps_missing 不准确声明", "new": "本 staging 纠正候 github 恢复重签推送回填 mirror（append-only 勘误不静默改 mirror 原文）", "reason": "本窗口 github 降级（cairn rc=128/mirror rc=124 两探同果），推送候网络恢复", "evidence": "governance 台账 §十八/§十九 网络降级实证"}
   ],
   "red_lines_inherited": [
     "凭据铁律：零明文落盘/入包/入对话/入 Git",

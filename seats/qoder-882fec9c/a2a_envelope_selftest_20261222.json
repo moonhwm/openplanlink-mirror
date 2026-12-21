@@ -1,0 +1,23 @@
+{
+  "schema": "opl-a2a-envelope-selftest/1",
+  "generated_at_utc": "2026-12-21T19:20:01Z",
+  "seat": "qoder-882fec9c",
+  "module": "openplanlink-mirror/tools/a2a_hmac.py",
+  "version": "a2a-hmac-sha3-512/v1",
+  "key_source": "ephemeral_random_64B_in_process; NOT production key; zero ~/.a2a-hmac-key.bin access",
+  "network": "none",
+  "credentials_printed": "none",
+  "verdicts": {
+    "V1_roundtrip_ok": true,
+    "V2_replay_rejected": true,
+    "V3_body_tamper_rejected": true,
+    "V4_tag_tamper_rejected": true,
+    "V5_wrong_key_rejected": true,
+    "V6_swap_rejected": true,
+    "V7_window_rejected": true,
+    "V8_keyid_rejected": true,
+    "V9_malformed_rejected": true
+  },
+  "all_pass": true,
+  "scope_note": "验证信封密码逻辑层 offline 功能；不主张 live 握手（:4173 节点 down 属石敢当 territory，本席不启动）；生产钥未触。"
+}

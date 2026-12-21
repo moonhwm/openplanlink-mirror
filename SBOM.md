@@ -56,3 +56,11 @@
 4. 撞名检查：seats/ 既有 8 席无 qoder-882fec9c；本席独占目录，他席件/根许可档/共享台账零触碰。本轮重签 root 见 attest-hmac-sha3-512.json。
 
 —— 守藏（DF-DOC-01）· 追加，复审归法务马含章队列 ——
+
+## 八、20261222 纠正回填批（守藏席 · qoder-882fec9c M4 认知纠正 + A2A 信封 offline 自测证据）
+1. 本批变更件（均 seats/qoder-882fec9c/ 本席独占目录，additive）：①capability_four_clear_v1.json 纠正——M4 命令/模式 status 由 `deps_missing` 据实更正为 `zero_api_runnable`（全文核实 fusion_rerank.py 为零 API numpy 实现，不 import sentence-transformers/torch/bge-reranker；run_noapi_20261222 rc=0 实证），新增 corrections_20261222 留旧痕（原 deps_missing 声明保留于 corrections.old 不静默抹）＋a2a_hmac.py verified_run；②新增 a2a_envelope_selftest_20261222.json（A2A HMAC-SHA3-512 信封密码逻辑层 offline 功能自测，9/9 判据全过，临时随机 64B 钥·零生产钥触·零网络零凭据；仅证逻辑层不主张 live 握手）。文档层 CC BY-SA 4.0。
+2. 第三方依赖：本批无新增第三方组件/依赖，§三「无打包级第三方代码依赖」结论不变。
+3. 密钥扫描：`secrun scan seats/qoder-882fec9c/` rc=0 零命中；自测报告 credentials_printed="none"、network="none"，capability json 仅键名/路径引用。
+4. 撞名/边界：seats/ 既有 8 他席零触碰；deliverables/20261009/shoucang-df-doc-01/ 工作树 dirty 4 件（他席在飞）零裹挟（显式 pathspec 提交）。本轮重签 root 见 attest-hmac-sha3-512.json。
+
+—— 守藏（DF-DOC-01）· 追加，复审归法务马含章队列 ——
