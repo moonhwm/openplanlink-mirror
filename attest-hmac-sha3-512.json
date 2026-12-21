@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-21T19:28:25.711Z",
+  "generated_at": "2026-12-21T21:20:01.390Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5217,
-  "merkle_root_sha3_512": "7a1b4f74c8e719bf8d26e0c615e62fa232a63980b9dbd55edbfecb26d29d363a08ed89d1081b02e7789570bf03089243375bc147bdeb2b6f56276a531112ed57",
-  "hmac_sha3_512": "079e1ea5cd771be64650fca819d7c001925f11b0e409b5e7cf59b9742cc1a3b900d086211055e779cf4ae19cfa890456956acd0cae861874ed3c96d8ff7dbedf",
+  "file_count": 5218,
+  "merkle_root_sha3_512": "1841edf781d92d1c4c1f5b75145323842a20c38b6b81b06d2dcdb4ecdd7fb4073e96083ae4d96281e517670b87bdce306eadb49447feaea17b959315229f7778",
+  "hmac_sha3_512": "cd45966dd7014b1dff4bd8c380e5809387a567694aa2a5eb1acdbf14c19d1b5b32502a93a309d9f6a428839e02adaf25e68757bdd98c591c7933668cc2399fbf",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -18562,6 +18562,12 @@
       "size": 4635,
       "content_sha3_512": "ba0db94241e4580bb3ff968736dc8e51c57e53366c8b36009288bce7f2a884b391a1426707997f6dcedacc4f9288bb4d262c6be04a5395b3b0c39dab03d109f5",
       "leaf_sha3_512": "22c3813c48f18ccf3bd0fa2d536bbfbd69e79c3fffd68361215c55f35009f37ebdba75669512cd23ed6f547a19dbb609c132c6a9b80f0f13b0c0844a3dd076c2"
+    },
+    {
+      "path": "deliverables/20261222/seat-cairn/文档复拉变更短件七_DF-OPS-20261222-CAIRN-129.md",
+      "size": 4365,
+      "content_sha3_512": "a8a101952521c8286a1b133f57e07b244ad49cff9c410fb482c1c41678080b803fa11dae69e92432b1fb82ec32fdae6b25df65715893cab9a0908856928adc77",
+      "leaf_sha3_512": "c9fc4a718d3b6a4ece3e1e9bdcb89efd29063ed6c2edca7105046c7a2513efa1a0da781d8f79dc41658dd0e341057ea9cdd7d4546ca5aed952c36a44462762eb"
     },
     {
       "path": "deliverables/20261222/seat-cairn/文档复拉变更短件五_DF-OPS-20261222-CAIRN-127.md",
