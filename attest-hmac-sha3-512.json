@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-10-14T05:11:54.687Z",
+  "generated_at": "2026-12-21T13:40:01.118Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5003,
-  "merkle_root_sha3_512": "02cc45c8e7e33c4f11fba7cc5b03e7dcaad199dfccf959dea8890d0d6a862b56769e14eaedfcfe80da45ce3f2c08aa1e6506bca38d07e05195307d2fbaf7d0b1",
-  "hmac_sha3_512": "00dd885e17291b37438123e04539a53d2d9902154bf9b2fe5c03b90a348239b02bb659cd7943217746a760832b35e215acf3c0efc4b2564395a20209c20afb3e",
+  "file_count": 5005,
+  "merkle_root_sha3_512": "134b470418629c4d51ee63accc6f10170a0ce5819258553a74b0e38c1778ddfcbb0f1c9b71c4441896822efd233d7af1e89502252afe82d221d11f667900a33e",
+  "hmac_sha3_512": "c1b36b9c080a69553afbfd150b85d3ad9a8c86166d5f421743d7d4fafdf6104c7aa5d2cabc5f9bf1e4f4019a6c4394d8a7fb5eed978e9a46f7e8ab30613917cd",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -18538,6 +18538,18 @@
       "size": 8812,
       "content_sha3_512": "16f2a80079d4849d7cac674151834bc29aab538d7de33f3872c24b82405b1e116cd3a8a0e170ad280ddb198208d3f8717b80581c1f358b8685b7d8585ca3e404",
       "leaf_sha3_512": "2b41938b294be38ab1700df2139260d2babb0039cef3cac38cdd40d9d9803483e2500be15e4a4e04e1fbbc29225842b99c8bb54ed2d2b6cc107269f73f340c7d"
+    },
+    {
+      "path": "deliverables/20261221/seat-cairn/今夜总账与候裁清单_署签版_DF-OPS-20261221-CAIRN-123s.md",
+      "size": 4906,
+      "content_sha3_512": "06b94dd8b7b29e6ac5c75896732fe9684befc14fc72b6d0c913d9144ba0b8deecc3e42c4716d2ac2afe1bdf94f2d02bd394fc4669e55a93f8237e50caf70a576",
+      "leaf_sha3_512": "2664bbf3566558f4ac3bf1909ca763e40d7a92a8f1f12b232cda505418664ebc62aa65983a3529de024b486854e04ad256fd7771c847027829ac13f68fb9146d"
+    },
+    {
+      "path": "deliverables/20261221/seat-cairn/文档复拉变更短件三_DF-OPS-20261221-CAIRN-124.md",
+      "size": 2892,
+      "content_sha3_512": "f661ca601ddc20d358024ac421deb3d027c860e2380cd32507562cf5d7a1c593b651371efabaaefc5e3ef54b680992baeb91b7795455b890e81bc64ba345bdcf",
+      "leaf_sha3_512": "378e124eae64cc84e3a76c867b8da4ad2068e87c18d5166dc0620a97f1858a242b0842a553b365751ad64ba1f946fbef68a1cb02297e780927d6d660cf656112"
     },
     {
       "path": "deliverables/k3-main/a2a-plaza/PILOT187-DECISION.md",
