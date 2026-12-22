@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T07:05:38.065Z",
+  "generated_at": "2026-12-22T07:13:36.226Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5236,
-  "merkle_root_sha3_512": "39a897de9b9b5187d07fa195edf19a16bf88afdb955146e8830f507bfc2e4ac048626ddebe708697bc2b5fcabc15de4705ea07e8b25d1b585b1dfabd2935ce62",
-  "hmac_sha3_512": "312bc23fdcfc0077b858761a47fa32c57b9402d7ba5f514ce698373b29675c6104fc743a843be6cd67fb69d8aef234361072f8c158634afae252e2e2b253a798",
+  "file_count": 5237,
+  "merkle_root_sha3_512": "e3b672fa8f9f6292012856ba44dec5e0be32fac37c5d45f6f432ac9608d6241bde12eb01932bce56f9467becda2f7023bb9d8896472205a0755b7dcda90bc5a9",
+  "hmac_sha3_512": "999a4c8521bc9610f15fc2ff8d9d0f8f4fe4611cc3e6021f2d1d8667440a5e30e2bd588b990c277a1cea690b3912e00adc2d8cf397f92cf52e46aa44fafdaf9d",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -18682,6 +18682,12 @@
       "size": 4150,
       "content_sha3_512": "e32f61cd4f0aee4c82641c8234e605383782493ca6a81416a305c8a9c29b27941ea57d5c8204a20f697dc648d23451ba2477ab60bb303bee259330b2f8c676bb",
       "leaf_sha3_512": "6dd3848b4a991d9f850849adf83c60ea38a7f2cc755b8c5274dae5fc7bfe7ba7cd043ec1890af5223756da58cfcb9fbbc50fcc92e679f3a06590df73290973a6"
+    },
+    {
+      "path": "deliverables/20261222/seat-cairn/运行口径第三十一章候批增补_DF-OPS-20261222-CAIRN-145.md",
+      "size": 3648,
+      "content_sha3_512": "1abac6cde36ecaf2361f108410ee85ac77b98bd45dd4a238af04a28a08b35d0524b6c4cdfef6a021fbb5fc82cbdc46034a03a79c42f99bba5701355135e84368",
+      "leaf_sha3_512": "e2302c19f73f4411bdc989f5913bd493b6f404cc15312a4db129ce5d95ca5a497bb66e6c75aca03728682b4ba8e9d562f17b5c2ccf308e07e664e86c81107dd9"
     },
     {
       "path": "deliverables/20261222/seat-cairn/运行口径第三十章候批增补_DF-OPS-20261222-CAIRN-136.md",
