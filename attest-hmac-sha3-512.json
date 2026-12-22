@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T12:11:30.599Z",
+  "generated_at": "2026-12-22T12:14:46.645Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5254,
-  "merkle_root_sha3_512": "a5f65da1d16143a1bbdf43bb3c7e32372af7f147b084c063ab24ff6ca3c1c002e3017ab1d9c1cc096bd20e0e7a6c43a9748226af66182e7bfce46fd8215c55cb",
-  "hmac_sha3_512": "3c56e38b4d0cf12417002b0a6982fe47982f08692c541723b0164d675a28c751eb1a477bad93a178c917f85345651a89c331c119f9aed6b2f7847e698cd5cda2",
+  "file_count": 5255,
+  "merkle_root_sha3_512": "4bc494ac4e2b0894e012970c5158e1f2ae407acca4ab213f9e28c882848d508709347235853de097161fd428c4b63ec1da05d3ecfa30bc24828ee14b18947973",
+  "hmac_sha3_512": "cc7eae6a495f6e42364efc4da3596c0e0a906cd6cc5f4e43fc4504844fbdb65789c7206f0d8c47b0e5eadbe7eb6d37512f2872a3e3afa12c0ecc9e65f877ebdb",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -31048,6 +31048,12 @@
       "size": 3431,
       "content_sha3_512": "3b6ab5d664bfd3594e6a5a118abd2de19ef129bbe73bcf2db93221df4c7fd839db0b4254a5f158e18058c4548bdae262512256b6de42eef3a75561a2cbc79434",
       "leaf_sha3_512": "3aa3b4a24555cb97c3a88a70128dde3201eaea43cbc85214f2cae6ca28b5ec7152418c9e8c6ec19d6290a1232cf02c02ad583ca42c248854727a24f1aa0ae591"
+    },
+    {
+      "path": "tools/notify_digest.py",
+      "size": 1191,
+      "content_sha3_512": "0f7e0e482ac9e2c2737be98eed375ad2a00ab1b45021f0ab71c194cbdb7810176f727b08d3941a35b7050a200d0184945e855612366e12e92e46429ae22cf038",
+      "leaf_sha3_512": "0d19d536f48532a55103073d09d8ef81d66c238e4b0dcb61eca653c6cdce24b19eb03ce3f63e79dd13ed5c5143e1b259a56d2f3fd6f31547eae2fb7a477d01ca"
     },
     {
       "path": "tools/obj_check.py",
