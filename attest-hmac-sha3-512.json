@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T04:15:08.964Z",
+  "generated_at": "2026-12-22T05:51:37.027Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5223,
-  "merkle_root_sha3_512": "23841b7b9d231be7e0dcfc3ff3cf9e7d4853f7d36f43e49db3f7510e00064b12c4cf69b179caf0c9482fdef13398d72decf6d9fc063b6ce0b33156f9086b6cba",
-  "hmac_sha3_512": "bdbf1b6174b110110a4b9fc4a0e6d3ac7e44ed300cf002d45add5bdf95d519b6f30ae94b67591df7811e4476968ee66490890f189b60de366e92ae5c9013d380",
+  "file_count": 5224,
+  "merkle_root_sha3_512": "6ece0c0e0b04845e3577f010811a101ba8d678d7959875ae05d35b397e52ef639a85e31aad511ca20d63226177197eb5c79c2be328b755056e13e66f608bea01",
+  "hmac_sha3_512": "a86a1cefb922103eb5013528f85b7b56640e2f4538f242c58197bdd652bc25066f74da00b0227f6a89ee8e6ddf0bcd615bb7445d43acf2de3e82aa62fe57718c",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -18562,6 +18562,12 @@
       "size": 4635,
       "content_sha3_512": "ba0db94241e4580bb3ff968736dc8e51c57e53366c8b36009288bce7f2a884b391a1426707997f6dcedacc4f9288bb4d262c6be04a5395b3b0c39dab03d109f5",
       "leaf_sha3_512": "22c3813c48f18ccf3bd0fa2d536bbfbd69e79c3fffd68361215c55f35009f37ebdba75669512cd23ed6f547a19dbb609c132c6a9b80f0f13b0c0844a3dd076c2"
+    },
+    {
+      "path": "deliverables/20261222/seat-cairn/A2A建构实施路线图_DF-OPS-20261222-CAIRN-134.md",
+      "size": 4964,
+      "content_sha3_512": "310425188f32edb5f94aaf619c7c43c2f5b79b202259be395ef4ef1b323476f12afc90a15247a97afc1d323d9023b55624d4ae5d4d288f8067f108d4073a280a",
+      "leaf_sha3_512": "8c4f3ae0b7b89438afe2f0129497bc1d58a4af1d3885ee52cf97a446afa9462fb5b04990cf8a0aae6d370e08719f72a87b5f0c49318d8a8884413dc7052b4470"
     },
     {
       "path": "deliverables/20261222/seat-cairn/nine_audit_local_20261222_0835.json",
