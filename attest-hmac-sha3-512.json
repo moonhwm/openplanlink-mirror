@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T12:09:10.976Z",
+  "generated_at": "2026-12-22T12:11:30.599Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5253,
-  "merkle_root_sha3_512": "788cf0d50748f800c2293b3914a2293607867ed0a4e259faa93437de892b44cad8016af34cad3fba7d46ece1e5de2bfd9501b3957bd164448388a6115882d594",
-  "hmac_sha3_512": "febdbbeb2de3bc65d6aa3bf6ec48959e876ce1fb1d300f23e6880b03a219beb2367daea94c9575dc32c3fce47c7ad90405785c771fa2f3d7e1f8c9ac19a8ca25",
+  "file_count": 5254,
+  "merkle_root_sha3_512": "a5f65da1d16143a1bbdf43bb3c7e32372af7f147b084c063ab24ff6ca3c1c002e3017ab1d9c1cc096bd20e0e7a6c43a9748226af66182e7bfce46fd8215c55cb",
+  "hmac_sha3_512": "3c56e38b4d0cf12417002b0a6982fe47982f08692c541723b0164d675a28c751eb1a477bad93a178c917f85345651a89c331c119f9aed6b2f7847e698cd5cda2",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -30976,6 +30976,12 @@
       "size": 1424,
       "content_sha3_512": "fa9f69c5a81444ab67565d02858164aa44c305248deba104b7742e1a46c4b0ddd452c8d89b039cfd0bd58c040c15f3f13c1dc8b5384e7ab94f7a496b2f2bd8e5",
       "leaf_sha3_512": "04c644af9780e29a150f0d71c139c0d52e0416ee88e6e811dbdcbd4d661436e360794dcbb146338adeadb3a3103109c25caac53fc7141192f6beafa77f89d5fc"
+    },
+    {
+      "path": "tools/health_board.py",
+      "size": 1507,
+      "content_sha3_512": "0626d685890659ebd13d5e39bbc02de4efc1abc5e6cbf7bed463dd3cb4760a94ea1fd237a2717343423150db80e88686e2336381a5a406d5353fb16aeac4126d",
+      "leaf_sha3_512": "75ed39bbf64547608fbd64aa0f1607816641ce1803e02ca276b0b95517b63f61f02a7ac37af98859af79dd30257bc76b69c941b311c9071e738267709ef091fa"
     },
     {
       "path": "tools/heartbeat_daemon.py",
