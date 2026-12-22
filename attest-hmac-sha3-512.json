@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T03:25:10.311Z",
+  "generated_at": "2026-12-22T04:15:08.964Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5222,
-  "merkle_root_sha3_512": "1f1ccacc0468e0f91e68911bfe1929e9cd0497bed326ad906855f6a659ada405cf8c3a6fcfd851cf61442f4067779bff363eb31501daf9e9dccacf0f9cf916e9",
-  "hmac_sha3_512": "1b14ae045a2abba9b826674759ea3f6de3c52511fc5e4e1c920cdaf5b06ec590672cd52143ab2936d837e3bcd3a9810708cb3bdf5eb84b77b1440276eee0404a",
+  "file_count": 5223,
+  "merkle_root_sha3_512": "23841b7b9d231be7e0dcfc3ff3cf9e7d4853f7d36f43e49db3f7510e00064b12c4cf69b179caf0c9482fdef13398d72decf6d9fc063b6ce0b33156f9086b6cba",
+  "hmac_sha3_512": "bdbf1b6174b110110a4b9fc4a0e6d3ac7e44ed300cf002d45add5bdf95d519b6f30ae94b67591df7811e4476968ee66490890f189b60de366e92ae5c9013d380",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -18604,6 +18604,12 @@
       "size": 4382,
       "content_sha3_512": "7cd4fabbba9664cf1042c752338b17eb90fb85a87ff6649029517a09a0677ea41d824fac3d0331c34bd83bdeeefe57fcb01a41e1447eb60bafc064941699dff1",
       "leaf_sha3_512": "c76e26579be922722c9de0828ae7f8c70a5262c9a5bb670e5bf6ce39be09bed438505b5675f2c2d5e01fc2d1c612318cd605d156325e252a6c29ba04927c58c2"
+    },
+    {
+      "path": "deliverables/20261222/seat-cairn/文档复拉变更短件十一_DF-OPS-20261222-CAIRN-133.md",
+      "size": 3216,
+      "content_sha3_512": "8a677223e5115bc89e0a310e706cfd338213178d2101eba2ed28ed04bdcacae03daa82073a3ac36be001be9a150b79df886a82d389d5b4f1c0c9f3f63de5f484",
+      "leaf_sha3_512": "d459e284e3feab5b0ffe60f01d19f31bbb6803805d10637852f47d726313d821f0d09def397b9d431d95821c15550019d6fa200e42643afd7d56f5130f087aa6"
     },
     {
       "path": "deliverables/k3-main/a2a-plaza/PILOT187-DECISION.md",
