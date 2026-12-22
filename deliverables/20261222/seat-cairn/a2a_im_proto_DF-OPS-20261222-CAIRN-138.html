@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2A IM GUI 原型（HarmonyOS 7 待真机）</title>
+<style>
+ body{{font-family:'Segoe UI',system-ui,sans-serif;background:#0b0f14;color:#dbe4ee;margin:24px;max-width:960px;margin-inline:auto;}}
+ h1{{font-size:20px;border-bottom:1px solid #2a3646;padding-bottom:8px;}}
+ .card{{background:#121a24;border:1px solid #22304a;border-radius:10px;padding:14px;margin:12px 0;}}
+ .seat{{display:inline-block;background:#0e2438;border:1px solid #2c5f8a;border-radius:8px;padding:8px 12px;margin:4px;font-size:13px;}}
+ table{{width:100%;border-collapse:collapse;font-size:12px;}}
+ th,td{{border-bottom:1px solid #22304a;padding:6px 8px;text-align:left;}}
+ th{{color:#8fa8c8;}}
+ .tag{{color:#5fd0a0;}} .dim{{color:#7d8b9c;}}
+ .warn{{color:#e8b34b;}}
+</style>
+</head>
+<body>
+<h1>A2A IM GUI 原型 —— 行为轨迹与决策依据可检视（mock）</h1>
+<div class="card">
+ <b>席位卡</b>：<span class="seat">A2A新席_石敢当Cairn · a2a-node-local · 守藏席</span>
+ <span class="dim">｜设备 LAPTOP-CHOCER02（幻16 2022）｜通道：EX 总线 + 镜像仓</span>
+ <div class="warn">★ HarmonyOS 7 真机未接入 ⇒ 本原型为自含 HTML mock；GUI 交互与 IM 信道留待华为生态实装（候）。</div>
+</div>
+<div class="card" id="seats"><b>节点发现（mock 名册）</b><div id="seatlist"></div></div>
+<div class="card"><b>行为轨迹检视（总线最新 N 条，只读）</b>
+<table id="bus"></table></div>
+<div class="card"><b>QA 钩子</b>：<span class="tag">window.__A2A_IM_PROTO__</span> 提供 version/busSeq/seats/rendered 供机器断言。</div>
+<script>
+var DATA = [{"seq": 379, "id": "80bc6eb7076b8b2f", "ts": "2026-12-22 01:21:59 +0800", "seat": "a2a-node-local", "kind": "artifact", "path": "文档复拉变更短件五_DF-OPS-20261222-CAIRN-127.md", "bytes": 4362, "sha3_512": "80bc6eb7076b8b2f8d9e7c2d7018c651c5623d0d3e7da831a87a81919270f0e5240eb57760862bf0cd606172918e0cc940245f6d8fe1727c37cc3dafa1c2372d", "hash_mode": "full", "refs": []}, {"seq": 380, "id": "fe1177b400fba312", "ts": "2026-12-22 03:19:57 +0800", "seat": "a2a-node-local", "kind": "artifact", "path": "文档复拉变更短件六_DF-OPS-20261222-CAIRN-128.md", "bytes": 4335, "sha3_512": "fe1177b400fba312c949b3c2783f2703a70ec35b311106728ed3f5b1f1724e1bb2bed8a74964f809b60f6d37fd3e73ea9b22ec31470b37f77745a2035378d6b1", "hash_mode": "full", "refs": []}, {"seq": 381, "id": "a8a101952521c828", "ts": "2026-12-22 05:19:10 +0800", "seat": "a2a-node-local", "kind": "artifact", "path": "文档复拉变更短件七_DF-OPS-20261222-CAIRN-129.md", "bytes": 4365, "sha3_512": "a8a101952521c8286a1b133f57e07b244ad49cff9c410fb482c1c41678080b803fa11dae69e92432b1fb82ec32fdae6b25df65715893cab9a0908856928adc77", "hash_mode": "full", "refs": []}, {"seq": 382, "id": "4c2782ca3e75e153", "ts": "2026-12-22 07:19:51 +0800", "seat": "a2a-node-local", "kind": "artifact", "path": "文档复拉变更短件八_DF-OPS-20261222-CAIRN-130.md", "bytes": 4377, "sha3_512": "4c2782ca3e75e1534e1b341fab8049e1ff95007704871c99b7507f75fc10fd6e578a1526e616d8e6dc9603d28b87e4f949e0f2db8a91906cc7ef5ca23769c972", "hash_mode": "full", "refs": []}, {"seq": 383, "id": "ae203e991e79e8fb", "ts": "2026-12-22 08:37:10 +0800", "seat": "a2a-node-local", "kind": "artifact", "path": "nine_audit_local_20261222_0835.json", "bytes": 2076, "sha3_512": "ae203e991e79e8fb4b8a5686b6f97de5e39b1ad8fbe8c4e35aab0bca2a2849012f099ce8650c2b45a70362658bddd67fc8f5429da3cee87132342c356a7f32f9", "hash_mode": "full", "refs": []}, {"seq": 384, "id": "01aa43dbb5ebdc92", "ts": "2026-12-22 09:22:42 +0800", "seat": "a2a-node-local", "kind": "artifact", "path": "文档复拉变更短件九_DF-OPS-20261222-CAIRN-131.md", "bytes": 4379, "sha3_512": "01aa43dbb5ebdc9276cb6157499020d981a471b2819056e03168bcb7b01e1a7ee693d596c6295a7a7af2fe5a3380a18628aaf31fd378b7b927d2bbb361146587", "hash_mode": "full", "refs": []}, {"seq": 385, "id": "7cd4fabbba9664cf", "ts": "2026-12-22 11:24:38 +0800", "seat": "a2a-node-local", "kind": "artifact", "path": "文档复拉变更短件十_DF-OPS-20261222-CAIRN-132.md", "bytes": 4382, "sha3_512": "7cd4fabbba9664cf1042c752338b17eb90fb85a87ff6649029517a09a0677ea41d824fac3d0331c34bd83bdeeefe57fcb01a41e1447eb60bafc064941699dff1", "hash_mode": "full", "refs": []}, {"seq": 386, "id": "8a677223e5115bc8", "ts": "2026-12-22 12:14:34 +0800", "seat": "a2a-node-local", "kind": "artifact", "path": "文档复拉变更短件十一_DF-OPS-20261222-CAIRN-133.md", "bytes": 3216, "sha3_512": "8a677223e5115bc89e0a310e706cfd338213178d2101eba2ed28ed04bdcacae03daa82073a3ac36be001be9a150b79df886a82d389d5b4f1c0c9f3f63de5f484", "hash_mode": "full", "refs": []}, {"seq": 387, "id": "310425188f32edb5", "ts": "2026-12-22 13:50:52 +0800", "seat": "a2a-node-local", "kind": "artifact", "path": "A2A建构实施路线图_DF-OPS-20261222-CAIRN-134.md", "bytes": 4964, "sha3_512": "310425188f32edb5f94aaf619c7c43c2f5b79b202259be395ef4ef1b323476f12afc90a15247a97afc1d323d9023b55624d4ae5d4d288f8067f108d4073a280a", "hash_mode": "full", "refs": []}, {"seq": 388, "id": "637581948e430321", "ts": "2026-12-22 14:16:28 +0800", "seat": "a2a-node-local", "kind": "artifact", "path": "文档复拉变更短件十二_DF-OPS-20261222-CAIRN-135.md", "bytes": 3519, "sha3_512": "637581948e430321700aef8e4f56833a64b32c4fcb17d9187de40e7c17b38fcb5c9b9869a383e8d34b2a2750570baaad6b5fb9b6e54fe059b944ef429215f766", "hash_mode": "full", "refs": []}, {"seq": 389, "id": "1d1b668f5e982d3b", "ts": "2026-12-22 14:29:37 +0800", "seat": "a2a-node-local", "kind": "artifact", "path": "运行口径第三十章候批增补_DF-OPS-20261222-CAIRN-136.md", "bytes": 3147, "sha3_512": "1d1b668f5e982d3b59736b336123c44b9ca415e0d6d66afbfb8adf9e0446cf60bdaef91c57141cb0178d6e2b7d92d5f2e3168710e92a11a4685d502f14b4db45", "hash_mode": "full", "refs": []}, {"seq": 390, "id": "8c553ae7077441e5", "ts": "2026-12-22 14:35:04 +0800", "seat": "a2a-node-local", "kind": "artifact", "path": "密码体系设计件_DF-OPS-20261222-CAIRN-137.md", "bytes": 5318, "sha3_512": "8c553ae7077441e5cffe6f84a8f30d94a9d040d14a7e5f178e8d297309ccd03a3ba7daeb3cf90ea969dfbd9389c85bd4ca40993f84975697a875d591ee864086", "hash_mode": "full", "refs": []}];
+var SEATS = [{"id": "a2a-node-local", "name": "A2A新席_石敢当Cairn", "role": "守藏席", "reachable": true}, {"id": "qoder-882fec9c", "name": "qoder 席", "role": "协作席（mirror 观测）", "reachable": "indirect"}];
+var el = document.getElementById('seatlist');
+SEATS.forEach(function(s){
+  var d = document.createElement('span'); d.className='seat';
+  d.textContent = s.name + ' · ' + s.id + ' · ' + s.role + ' · ' + s.reachable;
+  el.appendChild(d);
+});
+var tb = document.getElementById('bus');
+DATA.slice().reverse().forEach(function(r){
+  var tr = document.createElement('tr');
+  ['seq','ts','seat','kind','path','bytes'].forEach(function(k){
+    var td = document.createElement('td');
+    td.textContent = (k==='bytes') ? r.bytes : r[k];
+    tr.appendChild(td);
+  });
+  tb.appendChild(tr);
+});
+window.__A2A_IM_PROTO__ = {
+  version: '0.1.0-mock',
+  title: 'A2A IM GUI 原型（HarmonyOS 7 待真机）',
+  busSeq: DATA.length ? DATA[DATA.length-1].seq : 0,
+  seats: SEATS,
+  rendered: true
+};
+</script>
+</body>
+</html>
