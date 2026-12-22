@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T06:49:44.266Z",
+  "generated_at": "2026-12-22T06:54:22.352Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5231,
-  "merkle_root_sha3_512": "2d5aa282872aa68a126ff65ce9cb304c9456112fa9580f71a9eda407d27b4281b04b90a23250f7e66ace735082feb292f093d5061a304a9f80dbb357661e79f9",
-  "hmac_sha3_512": "d28b911d0ad452c59bbcb6a4a7f8f473ad0576b9c60bed208e55c28637236915f7763519e6baf1b3a49976146e02bb205116b5e4e4a847cca11d85c153cfc44e",
+  "file_count": 5233,
+  "merkle_root_sha3_512": "ee33eb82e4699055c28414b2be8b34873194b1309aa207fff758e4abe6573c24b8034bb2faa26f80bd0d3adaadbdf6136ffd47ddd778f03ab0d23eaf22e4b740",
+  "hmac_sha3_512": "5ae882ab3c3f399ffe611081f472d714346f4168b690266302e3c43aa463854eff9031a8de2a701f2cc4be80afb0963a8e950c60c7f56c83c2781fa043668e67",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -18564,6 +18564,12 @@
       "leaf_sha3_512": "22c3813c48f18ccf3bd0fa2d536bbfbd69e79c3fffd68361215c55f35009f37ebdba75669512cd23ed6f547a19dbb609c132c6a9b80f0f13b0c0844a3dd076c2"
     },
     {
+      "path": "deliverables/20261222/seat-cairn/3D与媒体_DF-OPS-20261222-CAIRN-141.md",
+      "size": 3582,
+      "content_sha3_512": "5783d8240b8294a4e127e4f047e7957fa413622d56f50b4701567c9e314619335e15c341726462d47d8ccd8d05deae218c19e2358fb5f27237bb41f1815b1817",
+      "leaf_sha3_512": "9f2efb35c16964298be1a75998c911f1e22d4d36d2f0d7426dd0b8eb0b031387606cef2f843cf2e2830fdaa769f7b5da15aa13ca158187fb696a20f89dc3c7df"
+    },
+    {
       "path": "deliverables/20261222/seat-cairn/A2A建构实施路线图_DF-OPS-20261222-CAIRN-134.md",
       "size": 4964,
       "content_sha3_512": "310425188f32edb5f94aaf619c7c43c2f5b79b202259be395ef4ef1b323476f12afc90a15247a97afc1d323d9023b55624d4ae5d4d288f8067f108d4073a280a",
@@ -18580,6 +18586,12 @@
       "size": 2005,
       "content_sha3_512": "ae203e991e79e8fb4b8a5686b6f97de5e39b1ad8fbe8c4e35aab0bca2a2849012f099ce8650c2b45a70362658bddd67fc8f5429da3cee87132342c356a7f32f9",
       "leaf_sha3_512": "f11e8fdb7878d803d939f4f2ea3fc018e1256b5776f081209d56707c90631b0497004bc4cbc44732c15b41ec6510505d9d1fbfb468ad7dc4aab4f8c28f823cbc"
+    },
+    {
+      "path": "deliverables/20261222/seat-cairn/self_3d_placeholder_DF-OPS-20261222-CAIRN-141.obj",
+      "size": 1983,
+      "content_sha3_512": "9a947428c19854ca35e6d0060f98249fdbb14cbb3fbf2dc28785f6c498d96779883029623d92a07958d50a9eb08de895a53c9f89288359e08ef721eafce5fa4a",
+      "leaf_sha3_512": "d449f4870a5516424350dc178c117a4490b5c36d918b1c26efb118bef6b055cb182e459b07f40998790fc658ccce1fc9e33e2e1eee4a2a2db172d4956a730727"
     },
     {
       "path": "deliverables/20261222/seat-cairn/事件驱动与异常补偿口径映射_DF-OPS-20261222-CAIRN-138.md",
