@@ -1,6 +1,6 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T11:08:06.205Z",
+  "generated_at": "2026-12-22T11:15:57.458Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
@@ -8,8 +8,8 @@
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
   "file_count": 5241,
-  "merkle_root_sha3_512": "cacbbc657728381b939cb64ee247f0fc0e97196d1c2c09a720e99492beec5a2248102664c7cd1339fd0b07c0c81ffda47cd2fc7fac6b8e6ff1484e8448a3cb6c",
-  "hmac_sha3_512": "fad9de8d0af79569c1c5d096bb1d9321e40aa2182f9a08714bb2ca2400aac74e0370e066206cee5a2ae51a52dae5819df481c082bc9b9a88c181962f032bbbe1",
+  "merkle_root_sha3_512": "0669e9d8e43eb34161cb8645ef4aa34b46e14bf39bd27183e8fce804885bfc251db0371cee32525e17d67f4fbf14baf0121261a15c20c45e2d82b3c61c9aa3e5",
+  "hmac_sha3_512": "b97cbbc55095a555949750f208410c7086c9b9ab88d3e647e7f75cce9f9a3cbb67f91c248e800d0e7ef46cc953f20c57c0bf697114b4449abac453ca7ef79af9",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -31411,9 +31411,9 @@
     },
     {
       "path": "tools/totp.py",
-      "size": 2114,
-      "content_sha3_512": "951f5a333be23c99f5f6665938ffdf806e65845dd4d387cb409f024f72c0985b797f6687ef8bcbe95e69ff61ba05b35f54c44195bf4f28a5e84d03dcc6d48b02",
-      "leaf_sha3_512": "cc8930f89ddc6c217a0bcc2ba9b4ee77df027b6b7c5f689c6276a9331d4f9f3bb9668369198a5686116f3ffc0e7fda2a8ecb6fc5bb7a5e4fa8dfb5e694c964e5"
+      "size": 2433,
+      "content_sha3_512": "b01263f7082313e75676a0960a77d53f9709cea0d5f70ba219473c1e282693209767a19244d95fb639b47d58f4e1b2cfc8458544f14e8049103017dc3d182dde",
+      "leaf_sha3_512": "84f588d17ef82a9d15b2d9729e9af8d1c61a6f829f965cbf4e1100390f573d2cc1b9a932fa1399b0a94c80604f89631075cb5a1afe6ee3127b5cea3cef95dd9c"
     },
     {
       "path": "tools/umc.py",

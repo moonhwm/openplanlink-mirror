@@ -1,58 +1,90 @@
-#!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""totp.py —— RFC 6238 TOTP（时间同步一次性口令），纯标准库实现。
+"""totp.py - RFC 6238 TOTP soft token (stdlib only, L1). Secret via env OPL_TOTP_SECRET
+(base32 or raw ASCII seed), never persisted. Self-test uses RFC 6238 Appendix B vectors."""
+import argparse, base64, hashlib, hmac, os, struct, sys, time
 
-用途：为 A2A 节点认证流程引入 MFA 第二因子（HMAC 信封为第一因子，
-TOTP 为第二因子）。算法：RFC 4226 HOTP + RFC 6238 时间步。
-"""
-import base64
-import hmac
-import hashlib
-import struct
-import time
+DIGITS = 8
+STEP = 30
 
 
-def _hotp(key: bytes, counter: int, digits: int = 6) -> str:
-    """RFC 4226 HOTP。key 为共享密钥字节串。"""
-    msg = struct.pack(">Q", counter)
+def b32decode_flex(s):
+    s = s.strip().replace(' ', '').upper()
+    if all(c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567=' for c in s):
+        return base64.b32decode(s + '=' * ((8 - len(s) % 8) % 8))
+    return s.encode('utf-8')
+
+
+def hotp(key, counter, digits=DIGITS):
+    msg = struct.pack('>Q', counter)
     h = hmac.new(key, msg, hashlib.sha1).digest()
-    offset = h[-1] & 0x0F
-    code = (struct.unpack(">I", h[offset:offset + 4])[0] & 0x7FFFFFFF) % (10 ** digits)
+    off = h[-1] & 0x0F
+    code = (struct.unpack('>I', h[off:off + 4])[0] & 0x7FFFFFFF) % (10 ** digits)
     return str(code).zfill(digits)
 
 
-def totp(key: bytes, step: int = 30, digits: int = 6, t: int | None = None) -> str:
-    """RFC 6238 TOTP。t 为 Unix 秒，缺省取当前时间。"""
-    if t is None:
-        t = int(time.time())
-    return _hotp(key, t // step, digits)
+def totp(key, t=None, step=STEP, digits=DIGITS):
+    t = int(time.time()) if t is None else int(t)
+    return hotp(key, t // step, digits)
 
 
-def verify(key: bytes, code: str, step: int = 30, digits: int = 6,
-           window: int = 1, t: int | None = None) -> bool:
-    """校验 TOTP，允许 ±window 个时间步（防时钟漂移），常数时间比较。"""
-    if t is None:
-        t = int(time.time())
-    code = str(code).strip()
-    counter = t // step
-    for w in range(-window, window + 1):
-        if hmac.compare_digest(_hotp(key, counter + w, digits), code):
+def verify(key, code, t=None, step=STEP, digits=DIGITS, window=1):
+    t = int(time.time()) if t is None else int(t)
+    for dt in range(-window, window + 1):
+        if totp(key, t + dt * step, step, digits) == str(code):
             return True
     return False
 
 
-def gen_secret(nbytes: int = 20) -> str:
-    """生成 base32 随机密钥（供 TOTP 应用导入）。"""
-    import secrets
-    return base64.b32encode(secrets.token_bytes(nbytes)).decode("ascii")
+def self_test():
+    seed = b'12345678901234567890'
+    vecs = [(59, '94287082'), (1111111109, '07081804'), (1111111111, '14050471'),
+            (1234567890, '89005924'), (2000000000, '69279037'), (20000000000, '65353130')]
+    ok = True
+    for t, want in vecs:
+        got = totp(seed, t=t)
+        if got != want:
+            ok = False
+            print('FAIL t=%d got=%s want=%s' % (t, got, want))
+    print('self_test', 'OK' if ok else 'FAIL')
+    return ok
 
 
-if __name__ == "__main__":
-    # RFC 6238 Appendix B：secret=ASCII "12345678901234567890"，8 位，T=59 → 94287082
-    sec = b"12345678901234567890"
-    got = totp(sec, digits=8, t=59)
-    print("  RFC6238 测试向量 T=59 (8位) = %s ｜ 期望 94287082 ｜ %s" %
-          (got, "PASS" if got == "94287082" else "BAD"))
-    demo = gen_secret()
-    print("  示例密钥(base32) =", demo)
-    print("  当前 6 位口令 =", totp(base64.b32decode(demo)))
+def cmd_gen(a):
+    key = b32decode_flex(os.environ.get('OPL_TOTP_SECRET', ''))
+    if not key:
+        raise SystemExit('need OPL_TOTP_SECRET')
+    print(totp(key))
+    return 0
+
+
+def cmd_verify(a):
+    key = b32decode_flex(os.environ.get('OPL_TOTP_SECRET', ''))
+    if not key:
+        raise SystemExit('need OPL_TOTP_SECRET')
+    now = int(time.time())
+    ok = False
+    for dt in range(-1, 2):
+        if totp(key, now + dt * STEP) == a.code:
+            ok = True
+    print('verify', 'OK' if ok else 'FAIL')
+    return 0 if ok else 1
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--self-test', action='store_true')
+    sub = ap.add_subparsers(dest='cmd')
+    g = sub.add_parser('gen')
+    v = sub.add_parser('verify'); v.add_argument('--code', required=True)
+    a = ap.parse_args()
+    if a.self_test:
+        return 0 if self_test() else 1
+    if a.cmd == 'gen':
+        return cmd_gen(a)
+    if a.cmd == 'verify':
+        return cmd_verify(a)
+    return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
