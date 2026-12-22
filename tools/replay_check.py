@@ -66,6 +66,9 @@ def cmd_verify(a):
     curp = sha256_obj(rec['params'])
     checks['params_sha_ok'] = curp == rec['params_sha']
     ok = ok and checks['params_sha_ok']
+    curm = sha256_obj(rec['metrics'])
+    checks['metrics_sha_ok'] = curm == rec['metrics_sha']
+    ok = ok and checks['metrics_sha_ok']
     print(json.dumps({'ok': ok, 'version': v, 'checks': checks}, ensure_ascii=False))
     return 0 if ok else 1
 
