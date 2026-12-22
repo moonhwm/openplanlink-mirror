@@ -1,6 +1,6 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T12:02:05.756Z",
+  "generated_at": "2026-12-22T12:03:53.240Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
@@ -8,8 +8,8 @@
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
   "file_count": 5252,
-  "merkle_root_sha3_512": "35f26672b1df2c6bf14a24bdd4f3c618ea6e16f3ec1193e84475d33320f4ca6cb7f0a8d430e1dbaa4df37b11802af4044a5572ad6f7b905e23ddf6e554ad6912",
-  "hmac_sha3_512": "b93e95f3dfc9b59c41607ff368da9fbb1aef08b3699ca9c0b7964cbd37e30fd4fe0a9ff3c16d81e15e6013bef769ad102fcd5dd969e4d4de236bcf5094600913",
+  "merkle_root_sha3_512": "cdd3a96189f7c89b4d63cf1c48decc0adad455cd8ac45a3a8b76dfd9d5fe09dd3229cba0d009235d4e05552975438df99874e4782371e30f872eaccef14a6cf3",
+  "hmac_sha3_512": "80ead1a9bfcb64fdc37d269ae728d52e755e12f82842e6fed6317b7413dcfe1f2d40161db8ba773abf23abaea25a90bdbfba4f8b8ba4ba643f1cb7b02bdc437a",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -18577,9 +18577,9 @@
     },
     {
       "path": "deliverables/20261222/seat-cairn/a2a_im_proto_DF-OPS-20261222-CAIRN-138.html",
-      "size": 7337,
-      "content_sha3_512": "a6e223b09b738544172b2eab4b7e45db9838ed0cac790cc03c2c822b6587fe4565e26df960b19b02b2a5af66bc6f064b273821182eeafe4806a2983b4744ac1b",
-      "leaf_sha3_512": "3b027a3274ab162dbae0b5ce5f9a6af6a1b339d8405fe2e93a6e5f63505d1a3caa0dbf09dd8e02550c742a4736dded5a5bfae0d66705f07d63212d076bc52e2c"
+      "size": 7356,
+      "content_sha3_512": "99673661de00b98f4a73f321d703ad8683b08d6763bd0faa3dbf67c23a7c213b83e56463f7af47cf97bda79a3aceffa4cf5b8dcc16b66920c93033cda9e97c49",
+      "leaf_sha3_512": "f076aeeb2a967916be05356db9d7b52da4f752cc9d55e91cf3c1dba9a7d1137bfed2d6c146ff4e709f16bdf30c9f5a28beebd0bc26aa68f5d0e3efe92d69f611"
     },
     {
       "path": "deliverables/20261222/seat-cairn/nine_audit_local_20261222_0835.json",
