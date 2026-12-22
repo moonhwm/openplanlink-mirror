@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T11:46:12.434Z",
+  "generated_at": "2026-12-22T11:49:49.499Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5246,
-  "merkle_root_sha3_512": "cb095b1723aae6ec2f6e71d902e4b2c92415cf365d69a3586a4dde50adcba00af9e602687e0b4763ba4975bbf9181ff4b15925d80c71fbf3901699efa5ab3b76",
-  "hmac_sha3_512": "749f2c47faffab57f85a47d8c2c3ff55e885a2d3b26e235617bd5180f2bfa449948ead3db8d4c7b59724c8fc6849ef72d73016c5ab778a65167e6d196526b533",
+  "file_count": 5247,
+  "merkle_root_sha3_512": "45ce259f44b32ed47bf1a38d14ee1f45c78d894c43c555613d37d170fa8dd3e9f65d666b4e4c5c84d76d9cdf564b595fa30eaeb1c1451b29c30165f5ff75c471",
+  "hmac_sha3_512": "a11b7493d925720df73cda72dfe20a6a39f31959b5d42b9f1bb828186aa09aec79ca18f1066e49061b15ad4e15861df2bf8a3fef816044915c76848b354fff1a",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -30934,6 +30934,12 @@
       "size": 4600,
       "content_sha3_512": "3db29163ba75c6c211be6af609c0031fbac4a40c9ec66b31790f98026d6c8f9c3427ccf8ee315e582e1414db995e3fae2bfda756a3b8d66caba967d4d3444ac7",
       "leaf_sha3_512": "b0ae3e0826b3e3139c171a1870ff9aebcae022b98a32c138a16b707a22d5bd51809a298a759b318ecb9ecd5487405eccb00b90c64d89d38b9c859246e144a15e"
+    },
+    {
+      "path": "tools/daily_check.py",
+      "size": 3394,
+      "content_sha3_512": "cd449a00ffc28fc89730fbf328eb57343764e14f577a5b5b5133509af03a93b61bd637d4b1ccff662ceb8eac742462e26ace1a7b56ad6c137aaaf5729417cc5a",
+      "leaf_sha3_512": "cb158fcb79259e20ee2f08ae97bf1e6f8a7101e3a1e97f028e9c602d368802d7b4d663673b22ad60004e421ca77f0a18076355f3521b578229293ae24ec73fb7"
     },
     {
       "path": "tools/ds_runtime.py",
