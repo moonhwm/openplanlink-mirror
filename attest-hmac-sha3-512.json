@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T12:00:00.477Z",
+  "generated_at": "2026-12-22T12:02:05.756Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5251,
-  "merkle_root_sha3_512": "6287e7381c12dac29d8d5f8f9eb910f0eb3b94a171a5ba0649a6d667178ca0525f844711becb0799adce886e5f0743a661aa62c6aa294673c713c1b5d54827db",
-  "hmac_sha3_512": "d58a12d6e04a80146cde59a3271e831dd5ece3548cc334df48d35bd654dde1572f9efdd7ce160b704f21810a673fc655e4a55b881b9bc6d3466b22009f6009c9",
+  "file_count": 5252,
+  "merkle_root_sha3_512": "35f26672b1df2c6bf14a24bdd4f3c618ea6e16f3ec1193e84475d33320f4ca6cb7f0a8d430e1dbaa4df37b11802af4044a5572ad6f7b905e23ddf6e554ad6912",
+  "hmac_sha3_512": "b93e95f3dfc9b59c41607ff368da9fbb1aef08b3699ca9c0b7964cbd37e30fd4fe0a9ff3c16d81e15e6013bef769ad102fcd5dd969e4d4de236bcf5094600913",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -31462,6 +31462,12 @@
       "size": 1684,
       "content_sha3_512": "1f5d5ed891bcccb194007fe0eae772448c75cd1e6ec34966909b86d6e6f02daccc8bf17c1638f2ecba7f46e3024ed484b38d6d07e0afd3768a0e27d88c9f76aa",
       "leaf_sha3_512": "500835e8e7a2c5c36d58e4f8ee3a02118dd1d28baf963ebc64c684f637b3a059b1060f31e1be1cb6baab2d9526c0d0ab540896ad39895326d452db46149e62f4"
+    },
+    {
+      "path": "tools/tool_inventory.py",
+      "size": 1800,
+      "content_sha3_512": "0e2ae411b8e21b5e243cb97ff5cb9e94cdf66de7262461c7e4c7eb7fea52e53b31cf4019f1cc0efefb6fac2dc0657120be57d2269d269a13fcb71611f57b6bdb",
+      "leaf_sha3_512": "6e7ff6cb39c505fc2bc51c55c0b98fed793e4dbc668fc70d9665ee3b4ac7d9f93d8a0cf8d92443a51b5c3bdcae8bbf74e911d8e260eb2c06894611503c118a9c"
     },
     {
       "path": "tools/topology.py",
