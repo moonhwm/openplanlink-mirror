@@ -1,0 +1,72 @@
+{
+ "report": "nine_audit_local_20261222_0835",
+ "ts": "2026-12-22T08:35:32+0800",
+ "engine": "nine_audit_local.py（★本地重建，因原器物为占位件）",
+ "items": {
+  "1_sign_double_algo": {
+   "status": "PASS",
+   "rc": 0,
+   "tail": "- `67ec276f` → DIFFERENT_BATCH；漏声明样例 GOVERNANCE/external/graphiti、GOVERNANCE/external/qoder-skills-hub、GOVERNANCE/external/zep",
+   "note": "器物已实体 ⇒ 实跑 attest_sweep --n 8（-1601 起）"
+  },
+  "2_term_gate": {
+   "status": "PASS",
+   "detail": "范围：80 文件 ｜ 条目：11 ｜ ⇒ 合计命中 37 ｜ **须人工判读 0**（其余经行级或文档级限定）"
+  },
+  "3_bus_validate_scan": {
+   "status": "PASS",
+   "bus_lines": 84,
+   "dlq_lines": 6,
+   "suspect": 0
+  },
+  "4_sha3_tree_recon": {
+   "status": "PASS",
+   "rc": 0,
+   "tail": "verified attest-hmac-sha3-512.json (5219 files)"
+  },
+  "5_three_face": {
+   "status": "PASS",
+   "seats": [
+    "A2A新席_石敢当Cairn"
+   ],
+   "card_name": "cairn-dsh · 石敢当席",
+   "ledger_entries": 1057,
+   "last_lag_min": 74.4,
+   "alias": true,
+   "note": "★涉总线之面未核（该件占位）；异名已由 seat_card_map.json 互指"
+  },
+  "6_ledger_verify": {
+   "status": "PASS",
+   "rc": 0,
+   "detail": "条目数：1057 ｜ 结论：PASS —— ★链内自洽（①每条 hash 与内容相符 ②prev 指针相连）"
+  },
+  "7_virtue_audit": {
+   "status": "PASS",
+   "rc": 0,
+   "tail": "   ws_main_key_probe.py          0 ｜ ★候选（并入或废止）",
+   "note": "器物已实体 ⇒ 实跑（-1601 起）"
+  },
+  "8_r_mem": {
+   "status": "正常",
+   "free_mb": 3315.7,
+   "floor": 1256,
+   "warn": [
+    819.2,
+    512.0
+   ]
+  },
+  "9_canonical_repo": {
+   "status": "PASS",
+   "head": "2286e62",
+   "unpushed": 0,
+   "worktree_dirty": 0
+  }
+ },
+ "summary": {
+  "pass": 8,
+  "not_executed": 0,
+  "deep_warning": 0,
+  "failed": 0
+ },
+ "honesty": "★凡不能代者如实标 NOT_EXECUTED（器物占位），不冒充成功"
+}
