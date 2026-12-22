@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T07:02:21.350Z",
+  "generated_at": "2026-12-22T07:05:38.065Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5235,
-  "merkle_root_sha3_512": "0448c1cf3f3434a7d1e07f10a3d9e47cc91acbce4e78a1d4a7d5f093a798b6a095bdccb6e7aedadf2f60bdc0d233a417f9ad9926d119aada52fc007d7f4b7f58",
-  "hmac_sha3_512": "402e1a34c117292bb5d07cec1af56db29894e234b6e9074ee55f3e7f21e098f534ca2957b2a341e64b8a6f933e1a5d8099f384d796cd5b192aba9bb5df666883",
+  "file_count": 5236,
+  "merkle_root_sha3_512": "39a897de9b9b5187d07fa195edf19a16bf88afdb955146e8830f507bfc2e4ac048626ddebe708697bc2b5fcabc15de4705ea07e8b25d1b585b1dfabd2935ce62",
+  "hmac_sha3_512": "312bc23fdcfc0077b858761a47fa32c57b9402d7ba5f514ce698373b29675c6104fc743a843be6cd67fb69d8aef234361072f8c158634afae252e2e2b253a798",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -18598,6 +18598,12 @@
       "size": 4268,
       "content_sha3_512": "692ef8f776460dbc3e8fdc72d58f382a64848c6f85ac5f4566b532bdfaab35387e0a019bb3bd02eb667f7938e3c94083d3734109a1b6527db75763e9e2af207f",
       "leaf_sha3_512": "a409cf06192d4e3dff6bc436d60cfb13ad1afc378586f9ae9b53ee8d1440834e10ea40e41f1db67b2155ed2ef7644090ae678504184533abda4baa5d7bf43d72"
+    },
+    {
+      "path": "deliverables/20261222/seat-cairn/商业化与人的发展_DF-OPS-20261222-CAIRN-144.md",
+      "size": 4658,
+      "content_sha3_512": "9c28fee6d51c905db2c071d6c70e3ecb29441f5594dfe366adb65d04e52a0acb2f7de272b9dbedea1f6822687b4782e9f0088b17f497e2809e9e47d2b64c65c6",
+      "leaf_sha3_512": "4ae614720ee5bb8b240267c9ddd940ab35dff1b3b6e19f5ebc9f00b0d1dec893f89ddf869eec373a8fcf9f21c52da5b781bcc1a6df24d7b7516e74ce7ffa5868"
     },
     {
       "path": "deliverables/20261222/seat-cairn/密码体系设计件_DF-OPS-20261222-CAIRN-137.md",
