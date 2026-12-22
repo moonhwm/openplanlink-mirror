@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T11:04:19.391Z",
+  "generated_at": "2026-12-22T11:08:06.205Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5240,
-  "merkle_root_sha3_512": "ffbe3c0873cd739f69ccb48618ae4bf14a1bd6c7031aaf432de7a24d711d7bcebd7d86a958e4241a3fc2554d0168d458d000cb0cfd714adaf68056b836ea3866",
-  "hmac_sha3_512": "3e8e796eb9b1d0181e5b3cdc4634990aeffc7d0830300c57df625824f3152a228105a7e528b466806464048589098aaac527b758aecfd017c7762f130093efd6",
+  "file_count": 5241,
+  "merkle_root_sha3_512": "cacbbc657728381b939cb64ee247f0fc0e97196d1c2c09a720e99492beec5a2248102664c7cd1339fd0b07c0c81ffda47cd2fc7fac6b8e6ff1484e8448a3cb6c",
+  "hmac_sha3_512": "fad9de8d0af79569c1c5d096bb1d9321e40aa2182f9a08714bb2ca2400aac74e0370e066206cee5a2ae51a52dae5819df481c082bc9b9a88c181962f032bbbe1",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -30964,6 +30964,12 @@
       "size": 1247,
       "content_sha3_512": "9e32ae960a0e507b60e002015680b81bc6969d7ccd8977426f3d9774cb4a63ab45fd13a711e2d32f55fd0fe8a059eab1425fa13c86cf09304dccd86497c10187",
       "leaf_sha3_512": "8c49a56db5d5cbea1c1c8eeb506b85b5bfb8c20306a953aba8d91712dfa46f61fea5a0ccb826143c85cfded17318c5acccdd87cc5b4280dd21706b81a556b289"
+    },
+    {
+      "path": "tools/keyrotate.py",
+      "size": 3796,
+      "content_sha3_512": "7961d2e26a285ccb776e9b6bad9a2a7cee743052f37b60d0ad84366978393eae696d699bafa26bb874b514603a7573164588182f009bd0f158dca896c4fe8f53",
+      "leaf_sha3_512": "31aa69d59f1dcbf7f6e8e0f1545a4df477fd156f9cf6740e2a105c4975a85098f31e570bff7cd67dcafb455279eb19ad7e837b0cfb0342c0c49fe7e9d58c8954"
     },
     {
       "path": "tools/knowledge_digest.py",
