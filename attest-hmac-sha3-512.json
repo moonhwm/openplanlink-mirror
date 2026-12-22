@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T11:58:04.555Z",
+  "generated_at": "2026-12-22T12:00:00.477Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5250,
-  "merkle_root_sha3_512": "73bc83ea6da551cfff93df781ac58b9fa3e27a9332caf922626a1ef3e99520b8bc51f7983e3e478424549672023644fd405f5fbfe0fe7b8c309e4905ae47135b",
-  "hmac_sha3_512": "51e0ec3495a6bbe114ca7c5f5368fbee3dd9a7973722389701c7e41c127df6cdbe169fbc1085c72b0517d1123ec8a6d96c2554e7d58eec06bacd73a86340a498",
+  "file_count": 5251,
+  "merkle_root_sha3_512": "6287e7381c12dac29d8d5f8f9eb910f0eb3b94a171a5ba0649a6d667178ca0525f844711becb0799adce886e5f0743a661aa62c6aa294673c713c1b5d54827db",
+  "hmac_sha3_512": "d58a12d6e04a80146cde59a3271e831dd5ece3548cc334df48d35bd654dde1572f9efdd7ce160b704f21810a673fc655e4a55b881b9bc6d3466b22009f6009c9",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -30958,6 +30958,12 @@
       "size": 1630,
       "content_sha3_512": "cdf37d4af409884ae619655caf94850bf324d5a943a1d43016905fb7779db1cbfdd48f8fcad11138baf79a8f7c9903dad1c60c02e9e061b844b85b7a8ed0458c",
       "leaf_sha3_512": "c513d70e9b1d4783e9c98cf58b8d4d7c324cf4fe5e89250c48141a7fb0ab99ea21849cc8f5240e250e74eee6aff6f0a078054d475ed4c631b1850e198eb2fde9"
+    },
+    {
+      "path": "tools/env_seal.py",
+      "size": 2564,
+      "content_sha3_512": "57d62b928c0fbf2a99ad4860dcb7ec55594a1d95ad4b53d51d61cd86dad81c64e11d50597896a09335150cf5f1617caf58d77568b1d9da511de9e8c76a6d9f1d",
+      "leaf_sha3_512": "acd4f227d1c5b18b0d7fe8931c9e3562e82b169d416b06a074fb9fc55433689d533a4f7e18da2ad24af0965ee266c8a861ddb700d3fb25e8f42b176cfba59519"
     },
     {
       "path": "tools/event_driven.py",
