@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-22T11:54:50.106Z",
+  "generated_at": "2026-12-22T11:58:04.555Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5249,
-  "merkle_root_sha3_512": "ab2c1f2607f4df7a31a3f5a17f196edb84322709bb8ef7b45ae054b6aa5f2d75dc6873abc469960db01e63315d442339809b9834b7693e93a6f67a0153d279d9",
-  "hmac_sha3_512": "c459bc402efabfc1a391fdb9d456ddb2afd3a65de43f964a1cef3ee62698b0c292c85ffcaf0009da614cf462576230149e24f9373ad3b205d056868f736c3c32",
+  "file_count": 5250,
+  "merkle_root_sha3_512": "73bc83ea6da551cfff93df781ac58b9fa3e27a9332caf922626a1ef3e99520b8bc51f7983e3e478424549672023644fd405f5fbfe0fe7b8c309e4905ae47135b",
+  "hmac_sha3_512": "51e0ec3495a6bbe114ca7c5f5368fbee3dd9a7973722389701c7e41c127df6cdbe169fbc1085c72b0517d1123ec8a6d96c2554e7d58eec06bacd73a86340a498",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -31036,6 +31036,12 @@
       "size": 3431,
       "content_sha3_512": "3b6ab5d664bfd3594e6a5a118abd2de19ef129bbe73bcf2db93221df4c7fd839db0b4254a5f158e18058c4548bdae262512256b6de42eef3a75561a2cbc79434",
       "leaf_sha3_512": "3aa3b4a24555cb97c3a88a70128dde3201eaea43cbc85214f2cae6ca28b5ec7152418c9e8c6ec19d6290a1232cf02c02ad583ca42c248854727a24f1aa0ae591"
+    },
+    {
+      "path": "tools/obj_check.py",
+      "size": 1551,
+      "content_sha3_512": "3cdf11a8328be0aec5657b87dfe829c078137905f2fb144177169e611ba3eb71ffa2d3688122f6047100f1bed0d9057542cbaa705326e58b1281bb830bd1a05b",
+      "leaf_sha3_512": "dea658af92ae48cc218f8b1f81a8d7756063e5d4875c95975550be386229d624c548dbeacb8c86f409eb4bb8e49100349fd0f1f1546b41f15cc33f39d51d01f6"
     },
     {
       "path": "tools/open_access.py",
