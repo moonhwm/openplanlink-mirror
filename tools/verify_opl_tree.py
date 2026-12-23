@@ -100,6 +100,10 @@ def index_records(root):
         normalize_path(file_path)
         if stage != "0":
             fail(f"unmerged index entry: {file_path}")
+        if mode == "160000":
+            # 与 tools/sha3-tree.mjs 2026-10-14 规则对齐：跳过子模块/gitlink 指针。
+            # 它是外链引用而非本仓内容文件，不参与 SHA3-512 内容树证明。
+            continue
         if mode not in {"100644", "100755"}:
             fail(f"unsupported git mode {mode}: {file_path}")
         if not re.fullmatch(r"[0-9a-f]+", object_id):

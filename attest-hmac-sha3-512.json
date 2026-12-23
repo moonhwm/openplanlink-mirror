@@ -1,6 +1,6 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-23T17:31:51.610Z",
+  "generated_at": "2026-12-23T17:38:01.563Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
@@ -8,8 +8,8 @@
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
   "file_count": 5274,
-  "merkle_root_sha3_512": "95a92c94c0d4776f838f7a1cd9197a6ac9e4bdbb97d2c5a0bc5bc917d0bf4f6a63cb0f3adc2973e8cba98bd6f21b39694a7897ad5adfda4611e35c5461b5b424",
-  "hmac_sha3_512": "e4fb18feeb781613d76830ddc8da970714b9d1067cc3909708be46ac660d59d057d2196bbb666c5ca9115a58eda11331a0242da4fed7a9bf3c87a972e07a53df",
+  "merkle_root_sha3_512": "cf46a58dbabeccf60aaae4600acffb6131f82aee0899dfd525cfdc9dc99c20de467f5f2d6d25d70ff72b608ca98164c7441978aa6f7b22f2f627ee3539fb54ae",
+  "hmac_sha3_512": "d3c9b2de3ca7003218a926b8c347ea5ee7589eb84ae81d119b4c00aa6797dc49fc5b883511e1f4ed5009e60b916a682d244b92ceb1c0dddd72009938bb9f4cf6",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -31633,9 +31633,9 @@
     },
     {
       "path": "tools/verify_opl_tree.py",
-      "size": 11397,
-      "content_sha3_512": "26a75afd82047924c2a0bcd79513e44cacc30c2a04c2cb7e844ed489930b1b6d1da430d7224c3ef59a3d60db328760cb9593f407650a20f1766d3a854bb3eb1b",
-      "leaf_sha3_512": "d0f49f65b48d5f5ad16912ecc4e912f49d5a3d9e00891f354d387335c4212fac836167ab6242f65160caee33f60192470dd2b0ad1ee69bf24a93472edecb6111"
+      "size": 11642,
+      "content_sha3_512": "5330699450e5fc2938830f24b238b7e26c832dea13ff06f7dde31486dd177b8a76eb24925877d2707ddfdfb97d443838979e4f3abc93b475836aa512446f682d",
+      "leaf_sha3_512": "5d514b2e3c3919b473fcc5c09583f267108bb5847070a4722aa55e482353aa65a249eb23507a8aa9d28af9c970f1fa237c40ccfe792cf7549c559e760c3c9cc7"
     },
     {
       "path": "tools/verify_remote_card.mjs",
