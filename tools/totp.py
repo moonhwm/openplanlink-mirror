@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """totp.py - RFC 6238 TOTP soft token (stdlib only, L1). Secret via env OPL_TOTP_SECRET
 (base32 or raw ASCII seed), never persisted. Self-test uses RFC 6238 Appendix B vectors."""
-import argparse, base64, hashlib, hmac, os, struct, sys, time
+import argparse, base64, hashlib, hmac, os, secrets, struct, sys, time
 
-DIGITS = 8
+# 生产/A2A 节点接口契约为 6 位；RFC 6238 Appendix B 的 SHA1 向量为 8 位，自测显式传 8。
+DIGITS = 6
+RFC_VECTOR_DIGITS = 8
 STEP = 30
 
 
@@ -14,7 +16,7 @@ def b32decode_flex(s):
     return s.encode('utf-8')
 
 
-def hotp(key, counter, digits=DIGITS):
+def _hotp(key, counter, digits=DIGITS):
     msg = struct.pack('>Q', counter)
     h = hmac.new(key, msg, hashlib.sha1).digest()
     off = h[-1] & 0x0F
@@ -22,17 +24,27 @@ def hotp(key, counter, digits=DIGITS):
     return str(code).zfill(digits)
 
 
+# 新代码可继续使用 hotp 名称；SDD spec 与旧调用方使用 _hotp。
+hotp = _hotp
+
+
 def totp(key, t=None, step=STEP, digits=DIGITS):
     t = int(time.time()) if t is None else int(t)
-    return hotp(key, t // step, digits)
+    return _hotp(key, t // step, digits)
 
 
 def verify(key, code, t=None, step=STEP, digits=DIGITS, window=1):
     t = int(time.time()) if t is None else int(t)
+    code = str(code)
     for dt in range(-window, window + 1):
-        if totp(key, t + dt * step, step, digits) == str(code):
+        if hmac.compare_digest(totp(key, t + dt * step, step, digits), code):
             return True
     return False
+
+
+def gen_secret(nbytes=20):
+    """生成 base32 随机密钥（供 TOTP 应用导入）；不写盘、不打印。"""
+    return base64.b32encode(secrets.token_bytes(nbytes)).decode('ascii')
 
 
 def self_test():
@@ -41,10 +53,14 @@ def self_test():
             (1234567890, '89005924'), (2000000000, '69279037'), (20000000000, '65353130')]
     ok = True
     for t, want in vecs:
-        got = totp(seed, t=t)
+        got = totp(seed, t=t, digits=RFC_VECTOR_DIGITS)
         if got != want:
             ok = False
             print('FAIL t=%d got=%s want=%s' % (t, got, want))
+    production_code = totp(seed)
+    if len(production_code) != DIGITS or not verify(seed, production_code):
+        ok = False
+        print('FAIL production default digits/verify code=%s' % production_code)
     print('self_test', 'OK' if ok else 'FAIL')
     return ok
 
