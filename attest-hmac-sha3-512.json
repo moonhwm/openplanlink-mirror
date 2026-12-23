@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-23T11:54:55.422Z",
+  "generated_at": "2026-12-23T11:58:37.449Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5270,
-  "merkle_root_sha3_512": "28659882e9b22175ea0dae37bede5d3a8258589f1a66d425f08b07a1282408615230c311ae521412ac24ca774ba901e8ba3c85b6c8cc34923983ea85902f9538",
-  "hmac_sha3_512": "b6a4c5be7b3349adb67b8c8d64565a13a7f522571adc41ec8b49361ae7fb3732a1a1ec4b0271990d25306d8a8a8418bc6e5be0c173a70963d7b121b44b022d77",
+  "file_count": 5271,
+  "merkle_root_sha3_512": "6648d6d33de3275613af692f7ebe2a61918b1b1ce0453c3edb7ce93294a439406d33011448ed28882f9e4444feef311d8703bd69c8d4fb6110ceab491b38dce8",
+  "hmac_sha3_512": "abaa77bfd96a22ab1b51dea148a6444711b9c68c3b2cd437e392b6936aaef19c480c1e6cf26109b49b46a45fad88f32c7fd843f5794bd16b915511092941321d",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -18736,6 +18736,12 @@
       "size": 3147,
       "content_sha3_512": "1d1b668f5e982d3b59736b336123c44b9ca415e0d6d66afbfb8adf9e0446cf60bdaef91c57141cb0178d6e2b7d92d5f2e3168710e92a11a4685d502f14b4db45",
       "leaf_sha3_512": "d37b8a9906f66502bf10d1fe8bd1c5ec771fe81ecb85407f56050a7590cf7b03c31f8c4a4951b0f8b71a12fd60e83bfd554c875b838a78f9580144700591d1e4"
+    },
+    {
+      "path": "deliverables/20261223/seat-cairn/A2A开放能力目录_DF-OPS-20261223-CAIRN-163.md",
+      "size": 4014,
+      "content_sha3_512": "e26f36dc53b95bb8f958ace02f29779e1b5e3b1905268cfc3967747317ca0d69d8f18767bde2fe8d41a4afc607c37dbcc7dcb3fdd627e69d9deb006482f4c3cf",
+      "leaf_sha3_512": "65cd6cf31a342cf3df4c20947ac5227ead699b919fbd018adcebe5f036bc22e0676ab4219fae3b47294dc6a1f331369972acd66f7fb2fe797190ab0283c2ff29"
     },
     {
       "path": "deliverables/20261223/seat-cairn/R_mem振荡取证报告_DF-OPS-20261223-CAIRN-160.md",
