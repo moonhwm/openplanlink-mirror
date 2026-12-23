@@ -1,9 +1,9 @@
 # OpenPlanLink A2A · 交付状态（CD 自动生成）
 
-- 生成时刻（UTC）：2026-12-23T12:00:07.477Z
-- 提交：`035dea22e129ddbc2da726f8a6584ffea6d0ec6c`
+- 生成时刻（UTC）：2026-12-23T13:32:02.599Z
+- 提交：`60ec1aef3a37c6dc88193f52b22f0b6aa176c09f`
 - 文件数：**5262**
-- 默克尔根（SHA3-512）：`b27660f452e42e681d1a619704ac4bd8b5264b2589dba46c63b68b0572b661f88341d97b13aee787e4bfdb1d8bbe37cae760462a7edec481ea7c34c8237477e6`
+- 默克尔根（SHA3-512）：`07de48457a775322cbcb6631d33d01b63e318577f8f7df95c3d5bd5fec356383f3ba9787504cf5b35685bafd3a7e54f07f1780abc1071eae2f01aebece0d4d6d`
 - 根 MAC（HMAC-SHA3-512）：**未签名**（无密钥，仅结构完整性）
 - 密钥指纹前 16：—
 - 构建器：`tools/cd_attest.py`（契约见 `tools/SHA3_TREE.md`）
