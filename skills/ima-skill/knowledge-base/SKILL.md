@@ -68,11 +68,11 @@ echo "$PREFLIGHT"
 # pass=false → 终止，将 reason 展示给用户。NEVER ask "want to try?"
 
 # ── Step 2: Extract fields ──
-FILE_NAME=$(echo "$PREFLIGHT" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(d.file_name)")
-FILE_EXT=$(echo "$PREFLIGHT" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(d.file_ext)")
-FILE_SIZE=$(echo "$PREFLIGHT" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(String(d.file_size))")
-MEDIA_TYPE=$(echo "$PREFLIGHT" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(String(d.media_type))")
-CONTENT_TYPE=$(echo "$PREFLIGHT" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(d.content_type)")
+FILE_NAME=$(node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(d.file_name)" <<< "$PREFLIGHT")
+FILE_EXT=$(node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(d.file_ext)" <<< "$PREFLIGHT")
+FILE_SIZE=$(node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(String(d.file_size))" <<< "$PREFLIGHT")
+MEDIA_TYPE=$(node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(String(d.media_type))" <<< "$PREFLIGHT")
+CONTENT_TYPE=$(node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(d.content_type)" <<< "$PREFLIGHT")
 
 # ── Step 3: check_repeated_names（重名检查） ──
 # MANDATORY for ALL file uploads (media_type 1/3/4/5/7/9/13/14/15/20/21).

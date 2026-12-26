@@ -1,6 +1,6 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-26T00:47:38.011Z",
+  "generated_at": "2026-12-26T09:11:30.537Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
@@ -8,8 +8,8 @@
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
   "file_count": 5279,
-  "merkle_root_sha3_512": "47c88dae8de8c267a981d3d0b1145812842d3ca0920941a81e1c8a10857089ea7ad2064f4ca165d223b04561ce4beb393a9cd1b682603d54ad236d123c8fce1e",
-  "hmac_sha3_512": "77e2454d3acc727e0f197e83736d857a7020b21a9ebc8209836ddafcc7c19b771e9c15309644efc6a30f53bee308e86c32d9d4c3d48ae60f0679a8612e14070c",
+  "merkle_root_sha3_512": "5c2a668cabf1a9bf40ca28e53855770a6dac4bad45df7453935cce9dbfd2d03bc755fc01f8b656d81c359d85758efc9e9bae9c27503682bbd9c0847476542c7f",
+  "hmac_sha3_512": "4443082bef203648d3697bb22ee97b63e3309268ce111e2a8e80ced47ca6aa63bbacc4082f8d5d12f78eb12f63b85fd9e5335e316a8d89bfa4ec2b689ee1ce54",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -1237,9 +1237,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size": 342484,
-      "content_sha3_512": "6db5e3d150544cca9430006cf470b0f12058f849fd2c1f7a071994ec387b1ecf2221577b1b24e69ab53a6499c17bc936d55897eb6ac3ddc58daaed68da594ef6",
-      "leaf_sha3_512": "e1408d361a2cbf49d87de697fb78a94e78b6d3deeac9662f52d6ed8382678b7d376c10e865cc580a52dadaabfabba98b263773c88320f8f8152e80311bb4c8b4"
+      "size": 343330,
+      "content_sha3_512": "d0341142171095910b3597b31354591843f34d5a292bd55fb92486fc8acecc974c55376b30a94527da6d6929aa1afa7e6cfbbc2d8159c4813dfd35a5f5594bb6",
+      "leaf_sha3_512": "319d166b54e19ec3b336a58ae3942c6637492a0cfd6bf95670cd35f12107fb6af1d29f6c77520674b361e093b6827f62010c06f886daf06249ddd5bebeeae770"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -25651,9 +25651,9 @@
     },
     {
       "path": "skills/ima-skill/SKILL.md",
-      "size": 16082,
-      "content_sha3_512": "82d6d29b352376c9ea60f59081edfb756ce1f887e99890a49ba2bdccbacc88cf23f14e5975fd4fe3849efd26bf6308327cc72e3c8765e569b4bcf706f0ea847c",
-      "leaf_sha3_512": "9cb4e50aaae7f196c18a29573a44e17ac2237af056b5b1e9f2dd38e7c6af2e127485e76dfa65745812e158bf3f1e59de4b8f9cf87a125d8aa2e2a5b1f3234d52"
+      "size": 16342,
+      "content_sha3_512": "df1a570d32fa1816ece9b1c814e795995fa32b1a2b628b5f7578f9357005d4121873412fe83a76b35a67f432ffb75680b3df149afc6081f7be6c0a9220e25647",
+      "leaf_sha3_512": "1df528a6c1ad19b51f571eae5517f59f38ec056721cfe5e00db181b9b3f533c7c03418ae6436f9cb4b5c1c771a98b8152e6f896bde95f37b445535fb65f29311"
     },
     {
       "path": "skills/ima-skill/ima_api.cjs",
@@ -25663,9 +25663,9 @@
     },
     {
       "path": "skills/ima-skill/knowledge-base/SKILL.md",
-      "size": 18955,
-      "content_sha3_512": "d40a417802703913d4b9edebbce2ff1f02ae25247468aaafc407c8ff69bdbc0092cd3ebf47274b0a88e80c02b34691df8ab7996c05c5505eb78a096f4a0393a5",
-      "leaf_sha3_512": "9a77012a3e4cea1c2731412a249394bda1cc196824ef0120f36df7358b6fcd40d87728554327f732dc119732d964aec1eeb71a16a4ba9750f5a38339f544b026"
+      "size": 18940,
+      "content_sha3_512": "76884fe9c3d49e6256e223f821a1ce08d004a94d154e328075f3b53ae3de3c87ba188bddb988e7eaa3d82d61d13eb9388f9655e874aec81bb5ba82fb7e38496b",
+      "leaf_sha3_512": "99936600f2407eadfe96d0000062c107f66635d9ff38274c26e37c14b86e6a48c33f21eb45e67a5e459f0b71ccbf909aadc06dd1f567221eb0c118aa09afcfa6"
     },
     {
       "path": "skills/ima-skill/knowledge-base/references/api.md",
@@ -27115,9 +27115,9 @@
     },
     {
       "path": "skills/otl-format-ops/SKILL.md",
-      "size": 6479,
-      "content_sha3_512": "34720936aa4c4225fed936007de29e8d8d94cce7819c57d6baceefb8cbcd9ab22aecb6448e6a87247bba37bfe1103d3f89c4d8ee914635985bf671fa7948ab0a",
-      "leaf_sha3_512": "d7adf520a4419e76d3aca71205cc26ee093fbf89c6bf73380d4bc985fde4c52db2d30766869203cd5b12e4f3791dace54a37bed99ef0a02b6dfcce7de531c0b2"
+      "size": 6483,
+      "content_sha3_512": "315a4714567be737eea3c0a5faa00edf9e88d9639b4e0067bceac92595dbdade139c51db9d7d1c9bd16712aa2e37e4c0ef016d006b413ac908ac2a6a336731f2",
+      "leaf_sha3_512": "17ebe71be749fb49fe35a16e65ac0f2b7e25437683fad351474a071356e6778021280ae996674fbfd8dc30c9c632063cbb1cffbcf30bee76cd1b8edf4220008a"
     },
     {
       "path": "skills/otl-format-ops/assets/templates/general-doc.md",
@@ -27841,9 +27841,9 @@
     },
     {
       "path": "skills/quant-frontier-lab/SKILL.md",
-      "size": 7416,
-      "content_sha3_512": "c13f7cbba9311bef1714619cb91447a9a25939925249ef5cb7bb951ca8e86adba526ceabd8669a285adc2b4053ba5b13d0bd5cf118f34623ea1116827d5444a3",
-      "leaf_sha3_512": "b92a9cdf9feb51a314681af200d8bc7600dd883b941b26fa2b27f1d201d9039454f930e152c482916eec57da6685726164fb0c4f5a1ccf7d481ec21c4ae9da3e"
+      "size": 7622,
+      "content_sha3_512": "dc66db94fbe538dc47f76fb1bcb0d6bca9bdaadb548d84b8bd2d8845d52088dd212c2e448b024477f240ebe3337ca90dee32dc17e66709aadda4646832634214",
+      "leaf_sha3_512": "dcd746b7a7cef94d6e51de16a184f359b36046bc3f63f2e6bfce3f3b595d79639c108ff7efdee9fc71f6550ffb6d2a941b7eb58554ed261b17569fc63f0ac4d9"
     },
     {
       "path": "skills/quant-frontier-lab/references/limitations.md",
@@ -27859,9 +27859,9 @@
     },
     {
       "path": "skills/quant-frontier-lab/scripts/gale_shapley.py",
-      "size": 10001,
-      "content_sha3_512": "57e066d1dbfbf54a7a25566b94919f638d8869c582fb6144c6a9fe645975e9619d6fd6dc95304fb810651edac4d5cfb0c037b0ddf7643ba52d98be74cf1ca03c",
-      "leaf_sha3_512": "887cdf619665385b1e60808a45f830794d7684e07e3e67dcda047959b870c7d94ba13f625d8cd78413f18c8c200e242fad109f355f736a7ae6ed83261d4a6d10"
+      "size": 10022,
+      "content_sha3_512": "f05534a518915e59222d27632bf39833d8e04f5ae3b5dd56f95953488d76784575dc85dffda10b49283d174691f1369411665a5e0b1356898238ba62e264ebea",
+      "leaf_sha3_512": "66ef7efe678817cc7dde0d720a97189879be52c1661d688860377e9c378ddf424f2e7d6a190ae3f9ff54d76fe9a1b8cc5a2b7d3709ec48aa32d4a8c17afaf581"
     },
     {
       "path": "skills/quant-frontier-lab/scripts/meme_calibrator.py",
@@ -27871,21 +27871,21 @@
     },
     {
       "path": "skills/quant-frontier-lab/scripts/meta_toy.py",
-      "size": 12327,
-      "content_sha3_512": "e2a6c06e9a82c653a61a2714b4e01ceeca2d32a5c6ac9eddc7889f7a4aee01552ffea7de079cd8b3b5fcafb41b24e7bcc79b73defcc12bc7fd5520357f516193",
-      "leaf_sha3_512": "cca6566186603711471f36554fe3b4f458d23645fb233f3142cca5bfb2b8c163b73909770946bdcd766332b6a738e74a966afc4f500f5bb23c0f5051a4457928"
+      "size": 12348,
+      "content_sha3_512": "1b2a77bc0fae6f3f3dca72355c0b84cdf8ce1508d812ee981ed4708b754f204a5ea7dedd94cf81e17b3179f979c80db333c034601904f54d7cd2165f259ac612",
+      "leaf_sha3_512": "bf618b377fa76c0e24fa1f15daec037232f787805fa997b53eb84d39a2a0fbca1199cbe96d8ab3ea54014a71db5ffa41a0ba0cacb890a9ad3ac5ba7c7e97aa11"
     },
     {
       "path": "skills/quant-frontier-lab/scripts/psm_balance.py",
-      "size": 10562,
-      "content_sha3_512": "43722962a78d3a1a7f4d942359889601aac4dfbf990d8319df100de2d64dad0d4bec0ee2d48be567045726e2aafa499ea9ecbad2f079bd21efdba73936c56d04",
-      "leaf_sha3_512": "5648ac7ff0ba7c03bc47be616eac47bdae8717ddee22ff3fd3994b02003651a86322cae8dcf6c63fec2981c1959986f9e2fd79f8453ed049a52c5192fca95739"
+      "size": 10583,
+      "content_sha3_512": "c54ccc646c5afac7a573d324de716d2382cfda0bccdb054b4722de0239a347114749d77111d454e3b37783241d47b1949ea2039c70476d90d1378e6450ad7c3f",
+      "leaf_sha3_512": "9b7b33139316bd572744d190d5946ef96508e7053f2de9bff7f44f8ee6f002ba48d22aa400ef5a490dbd161787cc2b02753753d0fe4ec43b3889bbfefa0eb134"
     },
     {
       "path": "skills/quant-frontier-lab/scripts/sir_advanced.py",
-      "size": 10958,
-      "content_sha3_512": "205c1acbd18640b75e46f0335c66971f324a293ca0bfba0eb9d869754201d9d489c53ac27a53a6d0432da3400e922fb2bfbf775979a2f14c3658e2a6b6ab7ed7",
-      "leaf_sha3_512": "ac7c2005243548c85c5b3a2124627d0c29e180f8ef28f3ba5994b74857e6e5fee947feecc9cee3447ac27b45cd8c5dd967ebbab09b577d2b0586e37a0820c00d"
+      "size": 10979,
+      "content_sha3_512": "90c6010a19f091017bb71ee74b6ae5431b64aab2be3bbb2f9f27fe0f580c6dc91ee65554b9337dbe2252f68f1ef4ac766db5b8d3811784804a14724ebd0f7427",
+      "leaf_sha3_512": "bd2e8c9c3cd45ec63217763005bdd543fde4fb65f4a9f77a50deb9806b787e840ba085a5f09e2ff30752e09344018def4e3ad03011a9724909c56dfb639ed4cb"
     },
     {
       "path": "skills/quant-frontier-lab/scripts/spectral_immunity.py",
@@ -28009,9 +28009,9 @@
     },
     {
       "path": "skills/remotion-video-forge/SKILL.md",
-      "size": 4415,
-      "content_sha3_512": "ab6ee9081dc8975f9ac7f3d29d21e31a2cfab5f32b954bd6147502d3ae534321f42574961e5a444f7d404df774e9a7deef75dd856df823b0e6659036089b8bfa",
-      "leaf_sha3_512": "bc8fd9e629417db67ee167a4f867af70dff93057efda8ae2b111fc76dfed856774d8d94386cba6a7613157e7087daac1f12ae9d603d1325cc339cd59cd5909a2"
+      "size": 4417,
+      "content_sha3_512": "69f9047553f062310d0523b71a364817d69a75c1b3fb87900e1d6f8fcb02103cefb1c35426c2c0a12f2a62fa014d5e418d9626c347632788a7047944d7ad973f",
+      "leaf_sha3_512": "0a58062d650c70ed852a6c2c313c1b41b2532a4061439feca366e36fb4420ac08802388e1a32f075a73bab0ebcde8bcf2c2af25f712f9751e4344f138a59dddd"
     },
     {
       "path": "skills/remotion-video-forge/assets/remotion-min/package.json",

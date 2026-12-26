@@ -24,7 +24,7 @@ ever exposing plaintext credentials.
 
 ## Workflow
 
-1. **Scaffold** — run `scripts/new_video.sh <dir>` (copies `assets/remotion-min/`) or
+1. **Scaffold** — run `scripts/new_video.sh <dir>` (copies `assets/remotion-min/*`) or
    `npx create-video@latest` for the full official template. Node ≥ 16 required.
 2. **Design tokens** — read `references/design-and-capture.md`; pick a style / palette /
    font pair (uupm.cc catalog) and encode them in `src/style.ts` before composing.
@@ -68,4 +68,4 @@ ever exposing plaintext credentials.
 - `references/remotion.md` — Remotion core API, CLI, rendering, Lambda, fonts, pitfalls.
 - `references/gateway-302.md` — 302.ai gateway: auth, chat, images, Suno flow, pricing facts, honesty labels.
 - `references/design-and-capture.md` — uupm.cc design tokens applied to video scenes; ShareX capture fallback protocol.
-- `assets/remotion-min/` — minimal project template (Root.tsx + Video.tsx + style.ts) used by `new_video.sh`.
+- `assets/remotion-min/*` — minimal project template (Root.tsx + Video.tsx + style.ts) used by `new_video.sh`.

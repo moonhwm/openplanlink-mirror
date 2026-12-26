@@ -248,7 +248,7 @@ def load_cfg(stdin):
         cfg = json.load(stdin)
     except json.JSONDecodeError as e:
         print(f"输入错误：stdin 不是合法 JSON（{e}）。"
-              "用法：echo '{\"algo\":\"maml\",...}' | python3 meta_toy.py", file=sys.stderr)
+              "用法：python3 meta_toy.py < payload.json，内容形如 {\"algo\":\"maml\",...}", file=sys.stderr)
         sys.exit(2)
     if not isinstance(cfg, dict):
         print("输入错误：stdin JSON 必须是配置对象 {...}（所有字段均有默认值）",

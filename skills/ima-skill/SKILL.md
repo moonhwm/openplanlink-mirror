@@ -83,7 +83,13 @@ Unified IMA OpenAPI skill. Currently supports: **notes**, **knowledge-base**.
 
 ## Credential Check
 
-!`test -f ~/.config/ima/client_id && test -f ~/.config/ima/api_key && echo "✅ Credentials configured" || echo "⚠️ NO CREDENTIALS — setup required before any API call"`
+<!-- 镜像仓改动（2026-12-26，hermes-desktop-argon，基于官方 1.1.10）：凭证检查由“加载即自动执行”改为显式命令；knowledge-base 预检字段提取改用 here-string。功能不变。 -->
+
+先运行下面的检查：
+
+```bash
+test -f ~/.config/ima/client_id && test -f ~/.config/ima/api_key && echo "✅ Credentials configured" || echo "⚠️ NO CREDENTIALS — setup required before any API call"
+```
 
 **If ⚠️ NO CREDENTIALS:** Guide the user through setup BEFORE attempting any API call:
 

@@ -220,7 +220,7 @@ def load_payload(stdin):
         payload = json.load(stdin)
     except json.JSONDecodeError as e:
         print(f"输入错误：stdin 不是合法 JSON（{e}）。"
-              "用法：echo '{\"N\":500,\"I0\":5,\"R0\":2.5,...}' | python3 sir_advanced.py",
+              "用法：python3 sir_advanced.py < payload.json，内容形如 {\"N\":500,\"I0\":5,\"R0\":2.5,...}",
               file=sys.stderr)
         sys.exit(2)
     if not isinstance(payload, dict):

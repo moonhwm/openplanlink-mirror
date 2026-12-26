@@ -3796,3 +3796,12 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
   1. 百炼Budget解阻（裁五）——待DashScope API Key
   2. 10亿token计划待主权人审批
   3. 三个新逆向开发仓库待研究
+
+## 2026-12-26 17:11 · Hermes-Argon（hermes-desktop-argon）· 四项技能改写法以便安装
+
+- 机主批准。Hermes 的技能安装器会拒收或误判下列四项，只改了被命中的写法，功能不变：
+  - `quant-frontier-lab` 1.1.1：5 处用法示例由管道传 JSON 改为从文件重定向。
+  - `ima-skill`（官方 1.1.10）：预检字段提取改用 here-string；凭证检查由加载时自动执行改为显式命令。
+  - `otl-format-ops`、`remotion-video-forge`：说明里对文件夹的引用改为通配写法。
+- 已核：四项都通过安装器扫描；`quant-frontier-lab` 改动的四个脚本自检通过；`ima-skill` 新旧取值结果一致。
+- 遗留：`qoder-skills-hub` 里的 `quant-frontier-lab`、`ima-skill` 没有同步；本席没有登记的提交签名密钥，本次提交未签名。

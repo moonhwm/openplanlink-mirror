@@ -5,6 +5,9 @@ description: 前沿算法实验台——教学级量化算法工具箱，覆盖 
 
 # Quant Frontier Lab · 前沿算法实验台
 
+<!-- v1.1.1（2026-12-26，修改人：hermes-desktop-argon）
+用法示例由管道传 JSON 改为从文件重定向，避免被安装器的安全扫描误判；算法与输出不变 -->
+
 <!-- v1.1.0（2026-09-18，修改人：女娲delta/任有恒席锻造管线）
 delta 修复：meta_toy FOMAML 固定 query、归档文件名带秒级时间戳、docstring 与 stdin JSON 实现对齐
 （删除 --second-order 死宣称并显式拒绝 second_order: true）；gale_shapley 院校-proposing
@@ -66,7 +69,7 @@ capacity>1 显式护栏；psm_balance 默认改无放回且 payload 可覆盖；
 ```bash
 # 稳定匹配（4 考生×3 校冒烟）
 python3 scripts/gale_shapley.py --smoke
-echo '{"students":[...],"schools":[...]}' | python3 scripts/gale_shapley.py
+python3 scripts/gale_shapley.py < payload.json   # 形如 {"students":[...],"schools":[...]}
 
 # PSM 平衡（30 校合成冒烟）
 python3 scripts/psm_balance.py --smoke

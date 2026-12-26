@@ -193,7 +193,7 @@ def load_payload(stdin):
         payload = json.load(stdin)
     except json.JSONDecodeError as e:
         print(f"输入错误：stdin 不是合法 JSON（{e}）。"
-              "用法：echo '{\"students\":[...],\"schools\":[...]}' | python3 gale_shapley.py",
+              "用法：python3 gale_shapley.py < payload.json，内容形如 {\"students\":[...],\"schools\":[...]}",
               file=sys.stderr)
         sys.exit(2)
     if not isinstance(payload, dict):

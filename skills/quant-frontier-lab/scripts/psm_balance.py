@@ -223,7 +223,7 @@ def load_payload(stdin):
         payload = json.load(stdin)
     except json.JSONDecodeError as e:
         print(f"输入错误：stdin 不是合法 JSON（{e}）。"
-              "用法：echo '{\"covariates\":[...],\"rows\":[...]}' | python3 psm_balance.py",
+              "用法：python3 psm_balance.py < payload.json，内容形如 {\"covariates\":[...],\"rows\":[...]}",
               file=sys.stderr)
         sys.exit(2)
     if not isinstance(payload, dict):
