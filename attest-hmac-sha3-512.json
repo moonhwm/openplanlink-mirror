@@ -1,6 +1,6 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-25T13:38:33.313Z",
+  "generated_at": "2026-12-26T00:47:38.011Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
@@ -9,7 +9,7 @@
   "key_id": "opl-a2a-2026q4",
   "file_count": 5279,
   "merkle_root_sha3_512": "47c88dae8de8c267a981d3d0b1145812842d3ca0920941a81e1c8a10857089ea7ad2064f4ca165d223b04561ce4beb393a9cd1b682603d54ad236d123c8fce1e",
-  "hmac_sha3_512": "c0d32919eade6431d762c6ab4bfe3fbb74a07e4202e056b793dd909b2dff41a01f89229fb9b32f71e8159952844eadf5fcbef18b41cc5461388848b924d8a207",
+  "hmac_sha3_512": "77e2454d3acc727e0f197e83736d857a7020b21a9ebc8209836ddafcc7c19b771e9c15309644efc6a30f53bee308e86c32d9d4c3d48ae60f0679a8612e14070c",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
