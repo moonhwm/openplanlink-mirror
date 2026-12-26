@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-26T14:56:57.966Z",
+  "generated_at": "2026-12-26T15:32:51.834Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5280,
-  "merkle_root_sha3_512": "5f394b2316cfbdcc9cc72d198a5ae8f48046e7fc23c2677c7b795e7b9ade61bcfdbda55acfceaf3292aba8f7c5d67c1504117791e2f7df1113c8dfe57a4e3619",
-  "hmac_sha3_512": "28586fe4e5de848e8c1c2a10eae083bdf9f46e9dc9157cf4872ed2415aaa23a383c11783da5e85e2e7cceec52ddc3bd71914554cb94a4d4b5f78cde0bcd5309d",
+  "file_count": 5283,
+  "merkle_root_sha3_512": "f90673ca2a9c97c4d0b7f0173ff53f0df6b6a5ccf3a9d117954eb70caa2ad0d0d12bf1d1e29cc4ad3dae2bf84cbb80393bbda138103bfbb4824adc4f31b96fda",
+  "hmac_sha3_512": "6df9be688d3d6f794974933eca97451bde9e098bc59230db63f0555723747e8ad1e3c893ad5b3f35336631ac34f60d0cf8b3e4a0cb3b24476636d5d929349540",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -20046,6 +20046,12 @@
       "leaf_sha3_512": "6d7dc5d9158c5ddf9eea668cff5c44b1f73f795b0165b21126b44699a479fa0e93bff1e00a65d0fb7530b11e9a168ad50ec43dccffe361b80de78738c5bbe460"
     },
     {
+      "path": "docs/A2A_OPS_LEDGER_20261226_HY4-13.md",
+      "size": 20779,
+      "content_sha3_512": "a8ddf728c543f375db4733a963481ac6a3c15ec74568af49cf5b9b09a71f7a610146aaf9d20a5ad4aa013f845c75f3a17ba3164bf15bcf8eabcfc5333219f9a5",
+      "leaf_sha3_512": "f851233b8455f46252d044016d817164d8fd229580aa2f6119ede15a727890a0a67cf19c5f931cc37808d59ce5258bba729b40df98d4679925cebb20fa2d0f28"
+    },
+    {
       "path": "docs/TASK_WHITEPAPER_R1.md",
       "size": 23391,
       "content_sha3_512": "ca1906a466a8b0c31cd0b63b7ceeab203a888c2493cb37b60902ca4b7967228b80fee057b24b26d769c1bdd84c428710d47e8970731ea7bb408afa9c0cad9ae3",
@@ -31098,6 +31104,12 @@
       "leaf_sha3_512": "cb158fcb79259e20ee2f08ae97bf1e6f8a7101e3a1e97f028e9c602d368802d7b4d663673b22ad60004e421ca77f0a18076355f3521b578229293ae24ec73fb7"
     },
     {
+      "path": "tools/dlq_replay.py",
+      "size": 3923,
+      "content_sha3_512": "f97b8f459c6ff866d09babd008d72ad387d2a80785a3b55764d4c80f23303f047fb136c79411416f767b4d7a3f4be3da78082ecbc7be6d52ae9393141c3daf4c",
+      "leaf_sha3_512": "3d6e103edd2762bd003f8f439b6bac8ac41c9a2f31aaa69fded05a2519d59b20b7141d4b2c5c51d425c218cdd0cab3788d9d16c824a7151a06f12c56de23e8da"
+    },
+    {
       "path": "tools/ds_runtime.py",
       "size": 1630,
       "content_sha3_512": "cdf37d4af409884ae619655caf94850bf324d5a943a1d43016905fb7779db1cbfdd48f8fcad11138baf79a8f7c9903dad1c60c02e9e061b844b85b7a8ed0458c",
@@ -31408,6 +31420,12 @@
       "size": 361,
       "content_sha3_512": "9d8905bc9aaca299cb68a2e909281853fb36b525196a70b5d41d64f4de22bd3e4f2e20a39c3821c5a0fce5497651a62ff024f8a4c37f3a16dd816c750699fb32",
       "leaf_sha3_512": "15efe2ff55a1e5bae6d6b076d2bcb9d433355ead3c539a2c0afbc6d606e4b56755092c61f087b15de7f4ba879d61a226341b3a16b2fa8e4dbf79bcda60fd8d32"
+    },
+    {
+      "path": "tools/spec/spec-dlq_replay.md",
+      "size": 911,
+      "content_sha3_512": "b9ee52c3cd10514d4b7b4e70a789986720ba6cd0dadc2600285a29d7def497efde1a5d97ceda9aba6df79e705235d8d90d42b0b640f55b069db1639742e24b5f",
+      "leaf_sha3_512": "3ad72bb6f278b15c0a39a7c854387b46ada202edefd5fcc6fd64851daeafc025e00097fbf7d28dc201e734d0d93b6d3a00461d0c8bb6cfc6382140b3e308efdc"
     },
     {
       "path": "tools/spec/spec-event_driven.md",
