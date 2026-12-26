@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-26T09:11:30.537Z",
+  "generated_at": "2026-12-26T14:56:57.966Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5279,
-  "merkle_root_sha3_512": "5c2a668cabf1a9bf40ca28e53855770a6dac4bad45df7453935cce9dbfd2d03bc755fc01f8b656d81c359d85758efc9e9bae9c27503682bbd9c0847476542c7f",
-  "hmac_sha3_512": "4443082bef203648d3697bb22ee97b63e3309268ce111e2a8e80ced47ca6aa63bbacc4082f8d5d12f78eb12f63b85fd9e5335e316a8d89bfa4ec2b689ee1ce54",
+  "file_count": 5280,
+  "merkle_root_sha3_512": "5f394b2316cfbdcc9cc72d198a5ae8f48046e7fc23c2677c7b795e7b9ade61bcfdbda55acfceaf3292aba8f7c5d67c1504117791e2f7df1113c8dfe57a4e3619",
+  "hmac_sha3_512": "28586fe4e5de848e8c1c2a10eae083bdf9f46e9dc9157cf4872ed2415aaa23a383c11783da5e85e2e7cceec52ddc3bd71914554cb94a4d4b5f78cde0bcd5309d",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -18850,6 +18850,12 @@
       "size": 3444,
       "content_sha3_512": "0d58b1d9957a9fd77be3ebfb031820c9e03f58f9a8299977066036d673acaf34f5da4fdd533a357d3c7c1574cbf13d487d23c441531e1e66383d36412ee1338b",
       "leaf_sha3_512": "3b95ffa276cf71f546c93162015ff42ceb524ab69dc08ba6ccec73d50171c78a2f185a108976d4c9a495cec6e14691882df735446d17d4288ab098d7ff2b20e2"
+    },
+    {
+      "path": "deliverables/20261226/seat-cairn/mem/desktop_tidy_20261226.json",
+      "size": 333729,
+      "content_sha3_512": "8748c56147db10cd116d9485f081f3385b103c0d2ca05cd75c1dd16bdd186520baf404dbd00284186afd8587641448e73b8d80cf6cae6466d11afc12c346587c",
+      "leaf_sha3_512": "3723cd67a2306951e0fe0b6610ab1adeac3489ef3cbc51edaf51f28054bb2538425ab0ad992786bc6512b7d45786f3b06c03b113ebcf1862d176a8786ccbc6c8"
     },
     {
       "path": "deliverables/k3-main/a2a-plaza/PILOT187-DECISION.md",
