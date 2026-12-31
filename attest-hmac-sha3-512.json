@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-26T15:32:51.834Z",
+  "generated_at": "2026-12-31T06:03:00.338Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5283,
-  "merkle_root_sha3_512": "f90673ca2a9c97c4d0b7f0173ff53f0df6b6a5ccf3a9d117954eb70caa2ad0d0d12bf1d1e29cc4ad3dae2bf84cbb80393bbda138103bfbb4824adc4f31b96fda",
-  "hmac_sha3_512": "6df9be688d3d6f794974933eca97451bde9e098bc59230db63f0555723747e8ad1e3c893ad5b3f35336631ac34f60d0cf8b3e4a0cb3b24476636d5d929349540",
+  "file_count": 5287,
+  "merkle_root_sha3_512": "eedaec35b02e1feb7a06a64dde1ca0478becb5086b410b7e536b1fe19af36afd74815615975e5ec1576391f667968f6d4abe002f85836b6d536477ef01d90d97",
+  "hmac_sha3_512": "ddad7a9d0c55f66d76774ca9e90fa2e43ea0021b8ea52ae6f08b3724a60b6be7fd3a8d8f3f1ff35ca6e5edc90b537d3d95127b68234f651b69d975f2dce5500f",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -20046,10 +20046,22 @@
       "leaf_sha3_512": "6d7dc5d9158c5ddf9eea668cff5c44b1f73f795b0165b21126b44699a479fa0e93bff1e00a65d0fb7530b11e9a168ad50ec43dccffe361b80de78738c5bbe460"
     },
     {
+      "path": "docs/A2A_HY4_MAINT_20261231_HY4-28.md",
+      "size": 4458,
+      "content_sha3_512": "52d9acfe817a0ad5f85645aa718faad708de683cc3f38ae1f949e1a233cebe121c694f91fb48a74acf0cf9affaf6bfef69b2692cc1ec49938bcbdabbe089f17f",
+      "leaf_sha3_512": "aef7517dad6dec35de9517f319d90d3c86956c9a113c608ee95ddbceac2b44b0893f3feedc896ca0811b23d2b9bf707803d5e23ddcb2aa3938e8fe95ec83485b"
+    },
+    {
       "path": "docs/A2A_OPS_LEDGER_20261226_HY4-13.md",
       "size": 20779,
       "content_sha3_512": "a8ddf728c543f375db4733a963481ac6a3c15ec74568af49cf5b9b09a71f7a610146aaf9d20a5ad4aa013f845c75f3a17ba3164bf15bcf8eabcfc5333219f9a5",
       "leaf_sha3_512": "f851233b8455f46252d044016d817164d8fd229580aa2f6119ede15a727890a0a67cf19c5f931cc37808d59ce5258bba729b40df98d4679925cebb20fa2d0f28"
+    },
+    {
+      "path": "docs/A2A_OPS_LEDGER_20261231_HY4-15.md",
+      "size": 36731,
+      "content_sha3_512": "e87bf9ff6c7cfe89058d8210d44e0b08499660265da92b023c286094ef08ac5c750c63020e016be415fde981c678f205881a6d5d1fcbd114597124d0c2943545",
+      "leaf_sha3_512": "7d7adc77b8bf7125954daae8cc92162c537d8a8bca26b292484ddca20bc32ca54af0184e0c1f5b0131300006a12782324256ffc8f637fe579c6b2ab7c05fcf93"
     },
     {
       "path": "docs/TASK_WHITEPAPER_R1.md",
@@ -31332,6 +31344,12 @@
       "leaf_sha3_512": "24938a5693b0dd05011202fbb070c30f880e273b8c4c3e533f07a14858fff9aaab02bc0ab957e8aa5d9d86b1e61457b0a4d5a08139ee9f8590079710d305ae13"
     },
     {
+      "path": "tools/skill_matrix.py",
+      "size": 7851,
+      "content_sha3_512": "edc6938b51335bee7785650cd5269f983ec0ae56daa08359f9491d067fc4d4aba18cf65993b0f6479e0f79270eb4423c95573ee4a91675dd56f96be6752f7fd1",
+      "leaf_sha3_512": "60d4c6ac5ddb4dc72d5e8e6ad6620b26e7a502a9538c5f02f770d18e4ddfa7bac608b1ecf28d5496e1ac94f5080a2254d5ef9c640386a1d9901e2109fb67e33b"
+    },
+    {
       "path": "tools/slime_mold.py",
       "size": 3403,
       "content_sha3_512": "1760b8d143bc6297504187540a42bbf334c31eff89f4608635f87e1d48f855b8ec9f27b1a763f46cffac54dd67ea5dc74a5f4be5e325323b2f9748c270d0382b",
@@ -31522,6 +31540,12 @@
       "size": 323,
       "content_sha3_512": "6d38c37c37d733d884abb8a5a391fccfff069af86e110d9d01dd32209befed288858b66a1096dd649aa5410d4249bd7cc346957805c3ed2e8b95d1bb2ac84352",
       "leaf_sha3_512": "a8d17c5d44601e6e9e40d58f8a6572b1e1dc005d06a875aa38a652abf05d12f436c5a03470a46d96a2def3f92ab74186f3aa1a38b74c53378d445d73f58605a7"
+    },
+    {
+      "path": "tools/spec/spec-skill_matrix.md",
+      "size": 1651,
+      "content_sha3_512": "4a05b9cf7e528b7ee3ddf77d2a77a44333e8df8fea72e6ff28427bbad20bcbd3ddf70f07d96794d34142a2ef6830e180dd3d819466846bffdd7701f60a29f876",
+      "leaf_sha3_512": "956311ac58c82e83d8a99f024708aedb0d399e7e9fe30144a163ce1c31a4593ace3c40f087b8a25f150f8e8d81cb6f64e89412727567baff1585f6ef45a62843"
     },
     {
       "path": "tools/spec/spec-slime_mold.md",
