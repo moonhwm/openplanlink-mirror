@@ -1,0 +1,66 @@
+=== RUN 1: node test_panel.mjs ===
+
+[1. 公开只读层（无需令牌）]
+  PASS  GET /api/public/state 返回 200  [status=200]
+  PASS  响应含 state 与 chain 只读副本
+  PASS  初始链为空
+
+[2. 无令牌访问控制台层]
+  PASS  无令牌 POST /api/control/step 返回 401  [status=401]
+  PASS  错误码 token_required
+
+[3. 令牌签发端点引导口令]
+  PASS  缺少 X-Issuer-Secret 签发被拒 403  [status=403]
+
+[4. 正常令牌推进与审计链写入]
+  PASS  签发端点返回 200  [status=200]
+  PASS  签发返回 Bearer token
+  PASS  响应未回显 HMAC 密钥
+  PASS  有效令牌推进返回 200  [status=200]
+  PASS  返回 hash 为 64 位小写十六进制
+  PASS  推进 seq=1
+
+[5. 过期令牌]
+  PASS  过期令牌返回 401  [status=401]
+  PASS  错误码 token_expired
+
+[6. 篡改签名]
+  PASS  篡改签名返回 401  [status=401]
+  PASS  错误码 bad_signature
+
+[7. 重放 nonce 防重放]
+  PASS  重放令牌首次成功  [status=200]
+  PASS  重放令牌第二次返回 401  [status=401]
+  PASS  错误码 nonce_replayed
+
+[8. 审计链结构与公开回读]
+  PASS  公开层可见已写入条目  [len=2]
+  PASS  首条 prev_hash=GENESIS
+  PASS  字段序 seq,ts,type,actor,params,prev_hash,hash  [["seq","ts","type","actor","params","prev_hash","hash"]]
+  PASS  hash 为小写 64-hex
+
+[9. 独立复算 verify_chain.py]
+  PASS  正常链 verify 退出码 0  [exit=0]
+  PASS  正常链输出 PASS
+  PASS  篡改链 verify 退出码非 0  [exit=1]
+  PASS  篡改链输出 FAIL
+  PASS  篡改链报告断链位置
+
+[10. 同种子逐拍一致性]
+  PASS  同种子两实例前两拍 value 一致  [run1=[95,79] det=[95,79]]
+  PASS  确定性对账含两拍
+  PASS  公开层 seq 与审计链条数一致  [seq=2 len=2]
+
+========================================
+TOTAL  pass=31  fail=0
+========================================
+ALL TESTS PASSED
+TEST_EXIT=0
+
+=== RUN 2: python verify_chain.py ===
+CHAIN  C:\Users\欧阳宏俊\WorkBuddy\2026-09-24-01-52-13\GOVERNANCE\panel_prod_ref\data\chain.jsonl
+COUNT  2
+OK    entry #1 (seq=1) hash=4dfa255ab342d7cf2b082bb3f88f85acd24d302f9c12fd9f8b3839666a97d55e
+OK    entry #2 (seq=2) hash=c5ef3c02842a540eb9f70ca09094bc66054c3c9dda31f1256baa125c7491d91a
+PASS  chain verified: 2 entries, all hashes and links valid
+VERIFY_EXIT=0

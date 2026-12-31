@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenPlanLink Panel 标准 v1 · 生产化参考实现</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#121c2e; --panel2:#18243a; --line:#263753;
+    --txt:#e6edf7; --muted:#94a7c4; --accent:#5ea0ff; --ok:#3ed598;
+    --warn:#ffb84d; --bad:#ff6b6b; --low:#3ed598; --mid:#ffb84d; --high:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .note{background:#12243a;border:1px solid var(--line);border-left:3px solid var(--accent);
+        padding:10px 14px;border-radius:6px;color:var(--muted);font-size:12px;margin-bottom:20px}
+  .note b{color:var(--txt)}
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tab{padding:9px 16px;background:var(--panel);border:1px solid var(--line);border-radius:6px;
+       color:var(--muted);cursor:pointer;font-size:13px}
+  .tab.active{background:var(--panel2);color:var(--txt);border-color:var(--accent)}
+  .view{display:none}
+  .view.active{display:block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .card .k{color:var(--muted);font-size:12px;margin-bottom:6px}
+  .card .v{font-size:22px;font-weight:600;word-break:break-all}
+  .tier-LOW{color:var(--low)} .tier-MID{color:var(--warn)} .tier-HIGH{color:var(--high)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+  .panel h2{font-size:15px;margin:0 0 12px;color:var(--txt)}
+  .bar{height:14px;border-radius:7px;overflow:hidden;display:flex;margin:10px 0 4px}
+  .bar span{display:block;height:100%}
+  .bar .s1{background:var(--low);width:34%}
+  .bar .s2{background:var(--warn);width:33%}
+  .bar .s3{background:var(--high);width:33%}
+  .marker{height:8px;position:relative;margin-bottom:6px}
+  .marker i{position:absolute;top:0;width:2px;height:8px;background:#fff;transform:translateX(-1px)}
+  .scale{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--muted);font-weight:500}
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+  .scroll{overflow-x:auto}
+  button{background:var(--accent);color:#061529;border:0;border-radius:6px;padding:9px 16px;
+         font-weight:600;cursor:pointer;font-size:13px}
+  button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  textarea{width:100%;min-height:84px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+           border-radius:6px;padding:10px;font:12px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+  label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .msg{margin-top:12px;padding:10px 12px;border-radius:6px;font-size:12px;display:none}
+  .msg.ok{display:block;background:#10352a;border:1px solid var(--ok);color:var(--ok)}
+  .msg.err{display:block;background:#3a1620;border:1px solid var(--bad);color:var(--bad)}
+  .foot{color:var(--muted);font-size:11px;margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>OpenPlanLink · Panel 标准 v1 生产化参考实现</h1>
+  <div class="sub">公开只读层 + 令牌控制台层 · 确定性种子 · append-only 哈希链审计</div>
+  <div class="note">本页为<b>纯静态零 CDN</b>前端，<b>不内嵌任何密钥或 DEMO_KEY</b>。令牌由服务端用环境变量 <span class="mono">PANEL_HMAC_KEY</span> 签发，需通过控制台接口获取后粘贴到下方。</div>
+
+  <div class="tabs">
+    <div class="tab active" data-v="public">公开只读视图</div>
+    <div class="tab" data-v="control">令牌控制台视图</div>
+  </div>
+
+  <!-- 公开只读层 -->
+  <div class="view active" id="v-public">
+    <div class="grid">
+      <div class="card"><div class="k">种子 SEED</div><div class="v" id="p-seed" style="font-size:14px">—</div></div>
+      <div class="card"><div class="k">当前拍 SEQ</div><div class="v" id="p-seq">—</div></div>
+      <div class="card"><div class="k">当前值 VALUE</div><div class="v" id="p-value">—</div></div>
+      <div class="card"><div class="k">分档 TIER</div><div class="v" id="p-tier">—</div></div>
+    </div>
+
+    <div class="panel">
+      <h2>分档可视化（0–99）</h2>
+      <div class="bar"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+      <div class="marker"><i id="p-marker" style="left:0%"></i></div>
+      <div class="scale"><span>0 · LOW</span><span>34 · MID</span><span>67 · HIGH</span><span>99</span></div>
+    </div>
+
+    <div class="panel">
+      <h2>审计链（append-only，只读副本）</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>seq</th><th>ts</th><th>type</th><th>actor</th><th>params</th><th>prev_hash</th><th>hash</th></tr></thead>
+          <tbody id="p-chain"><tr><td colspan="7" class="mono">加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="row">
+        <button class="ghost" id="p-refresh">刷新</button>
+        <label style="margin:0;display:flex;gap:6px;align-items:center">
+          <input type="checkbox" id="p-auto"> 每 3 秒自动刷新
+        </label>
+        <span class="mono" id="p-count"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 令牌控制台层 -->
+  <div class="view" id="v-control">
+    <div class="panel">
+      <h2>推进一拍（POST /api/control/step）</h2>
+      <label>短期令牌（Bearer Token，由服务端签发后粘贴至此）</label>
+      <textarea id="c-token" placeholder="eyJleHAiOi4uLn0.xxxxxxxx"></textarea>
+      <div class="row">
+        <button id="c-step">推进一拍</button>
+        <button class="ghost" id="c-clear">清空</button>
+      </div>
+      <div class="msg" id="c-msg"></div>
+    </div>
+    <div class="panel">
+      <h2>最近一次推进结果</h2>
+      <pre class="mono" id="c-result" style="white-space:pre-wrap;margin:0">（尚无）</pre>
+    </div>
+  </div>
+
+  <div class="foot">
+    接口：GET /api/public/state · POST /api/auth/token · POST /api/control/step · GET /api/health。
+    审计链规范字段序：seq, ts, type, actor, params, prev_hash, hash；首条 prev_hash=GENESIS。
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var api = ''; // 与 API 同源
+  function $(id){ return document.getElementById(id); }
+
+  // 标签切换
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('active'); });
+      document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+      t.classList.add('active');
+      $('v-' + t.getAttribute('data-v')).classList.add('active');
+    });
+  });
+
+  function short(h){ return h && h.length > 14 ? h.slice(0,10) + '…' + h.slice(-4) : (h || '—'); }
+
+  function renderPublic(data){
+    if(!data || !data.ok) return;
+    var s = data.state || {};
+    $('p-seed').textContent = s.seed || '—';
+    $('p-seq').textContent = (s.seq != null) ? s.seq : '—';
+    $('p-value').textContent = (s.value != null) ? s.value : '—';
+    var tier = s.tier || '—';
+    var te = $('p-tier');
+    te.textContent = tier;
+    te.className = 'v tier-' + tier;
+    $('p-marker').style.left = (((s.value||0) / 99) * 100) + '%';
+    $('p-count').textContent = 'entries=' + (data.chain_length || 0);
+
+    var chain = data.chain || [];
+    var body = $('p-chain');
+    if(!chain.length){
+      body.innerHTML = '<tr><td colspan="7" class="mono">（尚无审计条目）</td></tr>';
+      return;
+    }
+    var rows = chain.map(function(e){
+      var params = JSON.stringify(e.params || {});
+      return '<tr>'
+        + '<td>' + e.seq + '</td>'
+        + '<td class="mono">' + (e.ts||'').replace('T',' ').replace('Z','') + '</td>'
+        + '<td>' + (e.type||'') + '</td>'
+        + '<td class="mono">' + (e.actor||'') + '</td>'
+        + '<td class="mono" title="' + params + '">' + short(params) + '</td>'
+        + '<td class="mono" title="' + (e.prev_hash||'') + '">' + short(e.prev_hash) + '</td>'
+        + '<td class="mono" title="' + (e.hash||'') + '">' + short(e.hash) + '</td>'
+        + '</tr>';
+    });
+    body.innerHTML = rows.join('');
+  }
+
+  function load(){
+    fetch(api + '/api/public/state', {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(renderPublic)
+      .catch(function(){ /* 服务未启动时静默 */ });
+  }
+
+  $('p-refresh').addEventListener('click', load);
+  $('p-auto').addEventListener('change', function(e){
+    if(window._timer) clearInterval(window._timer);
+    if(e.target.checked) window._timer = setInterval(load, 3000);
+  });
+
+  function showMsg(kind, text){
+    var m = $('c-msg');
+    m.className = 'msg ' + kind;
+    m.textContent = text;
+  }
+
+  $('c-clear').addEventListener('click', function(){
+    $('c-token').value = '';
+    $('c-result').textContent = '（尚无）';
+    $('c-msg').className = 'msg';
+  });
+
+  $('c-step').addEventListener('click', function(){
+    var token = $('c-token').value.trim();
+    if(!token){ showMsg('err', '请先粘贴服务端签发的短期令牌。'); return; }
+    $('c-step').disabled = true;
+    fetch(api + '/api/control/step', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer ' + token},
+      body:'{}'
+    }).then(function(r){
+      return r.json().then(function(d){ return {status:r.status, data:d}; });
+    }).then(function(res){
+      if(res.status === 200){
+        showMsg('ok', '推进成功：seq=' + res.data.step.seq + ' value=' + res.data.step.value + ' tier=' + res.data.step.tier);
+        $('c-result').textContent = JSON.stringify(res.data, null, 2);
+        load();
+      } else {
+        showMsg('err', 'HTTP ' + res.status + ' · ' + (res.data && res.data.error || 'unauthorized'));
+      }
+    }).catch(function(e){
+      showMsg('err', '请求失败：' + e.message);
+    }).finally(function(){
+      $('c-step').disabled = false;
+    });
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

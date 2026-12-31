@@ -1,0 +1,709 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "A2A_AgentCard_Field_Mapping_v0.3.0_to_v1.0.1",
+  "doc_id": "DF-ENG-20261231-WORKBUDDY-01",
+  "uid": "UID-HY4-20261231-02",
+  "created_at": {
+    "utc": "2026-12-31T06:03:26Z",
+    "beijing_utc_plus_8": "2026-12-31 14:03:26"
+  },
+  "source_observed": {
+    "repo": "openplanlink-mirror (local read-only git show origin/main)",
+    "origin_main_commit": "8503e60a6b78ea2b5fbc57754f37c89baabc55f6",
+    "path": "agent-card.json",
+    "byte_identical_paths": [
+      ".well-known/agent-card.json"
+    ],
+    "blob_bytes": 1210,
+    "line_endings": "LF",
+    "blob_sha256": "58144431ff68104bd124347281ae9bfaf8659f1628f8c240e741dab707d1100e",
+    "protocolVersion": "0.3.0",
+    "note": "只读快照事实记录；本映射不修改 mirror 正本，也不宣布 v0.3.0 作废（C-META-10 候裁）。"
+  },
+  "target_profiles": {
+    "official": "上游 A2A v1.0.1 specification/a2a.proto（tag v1.0.1，规范 §1.4 规定 proto 为权威定义）",
+    "w5": "本席 W5 本地规范 DF-ENG-20261222-WORKBUDDY-02 §五及 verify_identity.py（混用顶层 url/security 等 v0.3 形态与 JCS/JWS、x-a2a-* 扩展）"
+  },
+  "status_enum": [
+    "VERIFIED",
+    "NOT_FOUND",
+    "UNVERIFIABLE",
+    "REFUTED"
+  ],
+  "status_semantics": {
+    "VERIFIED": "源值存在，按规则转换后类型与目标约束满足，且该字段映射本身无需额外事实假设。",
+    "NOT_FOUND": "源路径在当前输入卡中不存在（对可选字段不直接构成失败；若派生目标必填则另由 required 校验报错）。",
+    "UNVERIFIABLE": "可产出候选值或执行降级，但目标语义等价性、线上端点实际协议支持或密码学真伪无法离线证实。",
+    "REFUTED": "源值或原样保留方式与目标规范硬约束冲突（字段已移除、枚举越界、类型不符、引用未定义 scheme、旧签名沿用等）。"
+  },
+  "profiles": {
+    "official": {
+      "required_card_fields": [
+        "name",
+        "description",
+        "version",
+        "supportedInterfaces",
+        "capabilities",
+        "defaultInputModes",
+        "defaultOutputModes",
+        "skills"
+      ],
+      "nonempty_array_fields": [
+        "supportedInterfaces",
+        "defaultInputModes",
+        "defaultOutputModes",
+        "skills"
+      ],
+      "allowed_card_fields": [
+        "name",
+        "description",
+        "supportedInterfaces",
+        "provider",
+        "version",
+        "documentationUrl",
+        "capabilities",
+        "securitySchemes",
+        "securityRequirements",
+        "defaultInputModes",
+        "defaultOutputModes",
+        "skills",
+        "signatures",
+        "iconUrl"
+      ],
+      "required_interface_fields": [
+        "url",
+        "protocolBinding",
+        "protocolVersion"
+      ],
+      "required_provider_fields": [
+        "url",
+        "organization"
+      ],
+      "required_skill_fields": [
+        "id",
+        "name",
+        "description",
+        "tags"
+      ],
+      "required_signature_fields": [
+        "protected",
+        "signature"
+      ],
+      "core_protocol_bindings": [
+        "JSONRPC",
+        "GRPC",
+        "HTTP+JSON"
+      ],
+      "allowed_capability_fields": [
+        "streaming",
+        "pushNotifications",
+        "extensions",
+        "extendedAgentCard"
+      ],
+      "security_scheme_oneof_keys": [
+        "apiKeySecurityScheme",
+        "httpAuthSecurityScheme",
+        "oauth2SecurityScheme",
+        "openIdConnectSecurityScheme",
+        "mtlsSecurityScheme"
+      ],
+      "security_scheme_wrapper_by_type": {
+        "apiKey": "apiKeySecurityScheme",
+        "http": "httpAuthSecurityScheme",
+        "oauth2": "oauth2SecurityScheme",
+        "openIdConnect": "openIdConnectSecurityScheme",
+        "mutualTLS": "mtlsSecurityScheme",
+        "mtls": "mtlsSecurityScheme"
+      },
+      "signable_core_excluded_fields": [
+        "signatures"
+      ]
+    },
+    "w5": {
+      "required_card_fields": [
+        "name",
+        "description",
+        "url",
+        "version",
+        "capabilities",
+        "securitySchemes",
+        "security",
+        "defaultInputModes",
+        "defaultOutputModes",
+        "skills"
+      ],
+      "nonempty_array_fields": [
+        "skills"
+      ],
+      "allowed_card_fields": [
+        "name",
+        "description",
+        "url",
+        "provider",
+        "version",
+        "documentationUrl",
+        "capabilities",
+        "securitySchemes",
+        "security",
+        "defaultInputModes",
+        "defaultOutputModes",
+        "skills",
+        "supportsAuthenticatedExtendedCard",
+        "signatures"
+      ],
+      "required_interface_fields": [],
+      "required_provider_fields": [
+        "url",
+        "organization"
+      ],
+      "required_skill_fields": [
+        "id",
+        "name",
+        "description",
+        "tags"
+      ],
+      "required_signature_fields": [
+        "protected",
+        "signature"
+      ],
+      "core_protocol_bindings": [
+        "JSONRPC",
+        "GRPC",
+        "HTTP+JSON"
+      ],
+      "allowed_capability_fields": [
+        "streaming",
+        "pushNotifications",
+        "stateTransitionHistory",
+        "extensions"
+      ],
+      "security_scheme_oneof_keys": [],
+      "security_scheme_wrapper_by_type": {},
+      "signable_core_excluded_fields": [
+        "signatures",
+        "x-a2a-integrity"
+      ]
+    }
+  },
+  "known_v0_3_root_fields": [
+    "protocolVersion",
+    "name",
+    "description",
+    "url",
+    "preferredTransport",
+    "additionalInterfaces",
+    "version",
+    "provider",
+    "documentationUrl",
+    "iconUrl",
+    "capabilities",
+    "defaultInputModes",
+    "defaultOutputModes",
+    "skills",
+    "supportsAuthenticatedExtendedCard",
+    "securitySchemes",
+    "security",
+    "signatures"
+  ],
+  "mappings": [
+    {
+      "rule_id": "M-01",
+      "source_path": "protocolVersion",
+      "operation": "protocol_version_policy",
+      "target_path": "supportedInterfaces[].protocolVersion",
+      "value_type": "string",
+      "cardinality": "0..1 -> 每接口 1",
+      "required_in_target": true,
+      "status": "UNVERIFIABLE",
+      "lossless": false,
+      "conversion_rule": "源顶层 protocolVersion 不再原样上置；接口 protocolVersion 取策略参数 interface_protocol_version（默认 '1.0'，proto 示例用 major.minor）。若源版本与目标版本 major.minor 一致可判 VERIFIED，否则判 UNVERIFIABLE。",
+      "clause": "a2a.proto v1.0.1: AgentCard 删除顶层 protocol_version；AgentInterface.protocol_version=4 REQUIRED（注释示例 '0.3'、'1.0'）",
+      "notes": "mirror 源值为 '0.3.0'。把候选接口写为 '1.0' 不等于端点已实现 v1.0；需线上 A2A-Version 协商探测与主权人裁定（C-META-10）。若二次转换已含 supportedInterfaces 且无顶层 protocolVersion，则保留原接口版本以保幂等。",
+      "profile_overrides": {
+        "w5": {
+          "operation": "drop",
+          "target_path": null
+        }
+      }
+    },
+    {
+      "rule_id": "M-02",
+      "source_path": "url",
+      "operation": "compose_interface_url",
+      "target_path": "supportedInterfaces[].url",
+      "value_type": "string(uri)",
+      "cardinality": "1 -> 1（首接口）",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "写入 supportedInterfaces[0].url；若源已有 supportedInterfaces 则优先保留既有接口列表并补齐/更新首项。",
+      "clause": "a2a.proto v1.0.1: AgentInterface.url=1 REQUIRED（生产须绝对 HTTPS URL）",
+      "notes": "URL 字符串逐字保留、不增删 query 参数；离线映射只验证字符串非空与 https/http 形态，不发起网络请求。mirror URL 无 query 参数。",
+      "profile_overrides": {
+        "w5": {
+          "operation": "copy",
+          "target_path": "url"
+        }
+      }
+    },
+    {
+      "rule_id": "M-03",
+      "source_path": "preferredTransport",
+      "operation": "interface_binding",
+      "target_path": "supportedInterfaces[].protocolBinding",
+      "value_type": "string(enum/open)",
+      "cardinality": "0..1 -> 每接口 1",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "映射到 supportedInterfaces[].protocolBinding；核心值 JSONRPC/GRPC/HTTP+JSON 直映射；非核心值须符合 URI scheme 形式，否则 REFUTED 且不判正例。源缺省且无既有接口绑定时回退 'JSONRPC' 并记 UNVERIFIABLE。",
+      "clause": "a2a.proto v1.0.1: AgentInterface.protocol_binding=2 REQUIRED（核心值 JSONRPC、GRPC、HTTP+JSON，开放字符串）",
+      "notes": "mirror 值为 'JSONRPC'，属核心值，映射无损。W5 示例卡不使用顶层 preferredTransport。",
+      "profile_overrides": {
+        "w5": {
+          "operation": "drop",
+          "target_path": null
+        }
+      }
+    },
+    {
+      "rule_id": "M-04",
+      "source_path": "additionalInterfaces",
+      "operation": "additional_interfaces",
+      "target_path": "supportedInterfaces[]",
+      "value_type": "array<AgentInterface(v0.3)>",
+      "cardinality": "0..n -> 并入同一有序数组",
+      "required_in_target": false,
+      "status": "NOT_FOUND",
+      "lossless": true,
+      "conversion_rule": "若存在则按顺序追加 {url, protocolBinding: item.transport 或源 preferredTransport 或 'JSONRPC', protocolVersion: 目标接口版本}，去重 (url, protocolBinding) 不重复追加；mirror 无此字段记 NOT_FOUND。",
+      "clause": "A2A v1.0 迁移附录: preferredTransport、additionalInterfaces 合并为 supportedInterfaces[]，首项首选",
+      "notes": "v0.3 additionalInterfaces 子项字段为 url + transport；转换为 protocolBinding。顺序属于契约。",
+      "profile_overrides": {
+        "w5": {
+          "operation": "drop",
+          "target_path": null
+        }
+      }
+    },
+    {
+      "rule_id": "M-05",
+      "source_path": "name",
+      "operation": "copy",
+      "target_path": "name",
+      "value_type": "string",
+      "cardinality": "1 -> 1",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "原值深拷贝，非空字符串校验。",
+      "clause": "a2a.proto v1.0.1: AgentCard.name=1 REQUIRED",
+      "notes": "mirror 值 'OpenPlanLink · 幻16 Bridge Node' 原样保留。"
+    },
+    {
+      "rule_id": "M-06",
+      "source_path": "description",
+      "operation": "copy",
+      "target_path": "description",
+      "value_type": "string",
+      "cardinality": "1 -> 1",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "原值深拷贝，非空字符串校验。",
+      "clause": "a2a.proto v1.0.1: AgentCard.description=2 REQUIRED",
+      "notes": "描述文本原样保留，其中英文说明 credential-free 仅是文本声明，不作为已验证鉴权事实。"
+    },
+    {
+      "rule_id": "M-07",
+      "source_path": "version",
+      "operation": "copy",
+      "target_path": "version",
+      "value_type": "string",
+      "cardinality": "1 -> 1",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "原值深拷贝（卡片/Agent 版本，不是协议版本）。",
+      "clause": "a2a.proto v1.0.1: AgentCard.version=5 REQUIRED",
+      "notes": "mirror 为 '1.0.0'；切勿与 protocolVersion '0.3.0' 混淆。"
+    },
+    {
+      "rule_id": "M-08",
+      "source_path": "provider",
+      "operation": "passthrough_object",
+      "target_path": "provider",
+      "value_type": "object",
+      "cardinality": "0..1 -> 0..1",
+      "required_in_target": false,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "对象深拷贝并校验 organization、url 两个 REQUIRED 子字段；缺失或类型错记 REFUTED。",
+      "clause": "a2a.proto v1.0.1: AgentProvider url=1 与 organization=2 均 REQUIRED",
+      "notes": "mirror provider 含 organization='workbuddy-hy4 / 砚 (hy4)' 与 provider url，两子字段齐备。"
+    },
+    {
+      "rule_id": "M-09",
+      "source_path": "documentationUrl",
+      "operation": "copy",
+      "target_path": "documentationUrl",
+      "value_type": "string(uri)",
+      "cardinality": "0..1 -> 0..1",
+      "required_in_target": false,
+      "status": "NOT_FOUND",
+      "lossless": true,
+      "conversion_rule": "存在则原样拷贝；缺失不补造。",
+      "clause": "a2a.proto v1.0.1: AgentCard.documentation_url=6 optional string",
+      "notes": "mirror 未声明 documentationUrl。"
+    },
+    {
+      "rule_id": "M-10",
+      "source_path": "iconUrl",
+      "operation": "copy",
+      "target_path": "iconUrl",
+      "value_type": "string(uri)",
+      "cardinality": "0..1 -> 0..1",
+      "required_in_target": false,
+      "status": "NOT_FOUND",
+      "lossless": true,
+      "conversion_rule": "存在则原样拷贝（v1.0.1 顶层字段号 14）。",
+      "clause": "a2a.proto v1.0.1: AgentCard.icon_url=14 optional string",
+      "notes": "注意 v0.3 字段号 14 原为 preferred_transport，gRPC 二进制线格式字段号已改义；JSON 层不受影响。",
+      "profile_overrides": {
+        "w5": {
+          "operation": "drop",
+          "target_path": null
+        }
+      }
+    },
+    {
+      "rule_id": "M-11",
+      "source_path": "supportsAuthenticatedExtendedCard",
+      "operation": "extended_agent_card",
+      "target_path": "capabilities.extendedAgentCard",
+      "value_type": "boolean",
+      "cardinality": "0..1 -> 0..1",
+      "required_in_target": false,
+      "status": "NOT_FOUND",
+      "lossless": true,
+      "conversion_rule": "布尔值迁入 capabilities.extendedAgentCard；源未声明时不强行补写（客户端语义等同 false）。",
+      "clause": "a2a.proto v1.0.1: AgentCapabilities.extended_agent_card=4；AgentCard 顶层已删除该字段",
+      "notes": "mirror 未声明该布尔值。若未来声明 true，须核实服务端是否真提供 GetExtendedAgentCard 并配置 securitySchemes。",
+      "profile_overrides": {
+        "w5": {
+          "operation": "copy",
+          "target_path": "supportsAuthenticatedExtendedCard"
+        }
+      }
+    },
+    {
+      "rule_id": "M-12",
+      "source_path": "capabilities",
+      "operation": "capabilities_container",
+      "target_path": "capabilities",
+      "value_type": "object",
+      "cardinality": "1 -> 1",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": false,
+      "conversion_rule": "建立目标 capabilities 对象，仅复制当前 profile allowed_capability_fields 中的键；非允许键由对应子规则登记丢弃与四态。",
+      "clause": "a2a.proto v1.0.1: AgentCapabilities 字段 1 streaming、2 push_notifications、3 extensions、4 extended_agent_card",
+      "notes": "容器本身可映射；stateTransitionHistory 子字段在 official profile 被剔除（见 M-15）。"
+    },
+    {
+      "rule_id": "M-13",
+      "source_path": "capabilities.streaming",
+      "operation": "capability_bool",
+      "target_path": "capabilities.streaming",
+      "value_type": "boolean",
+      "cardinality": "0..1 -> 0..1",
+      "required_in_target": false,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "布尔值原样保留（含显式 false 的存在性，影响 JCS 字节须保持 presence 一致）。",
+      "clause": "a2a.proto v1.0.1: optional bool streaming = 1（非 REQUIRED）",
+      "notes": "mirror 值为 false。显式 false 与省略在能力语义等价，但 JCS 序列化字节不同，重签时须固定 presence 风格。"
+    },
+    {
+      "rule_id": "M-14",
+      "source_path": "capabilities.pushNotifications",
+      "operation": "capability_bool",
+      "target_path": "capabilities.pushNotifications",
+      "value_type": "boolean",
+      "cardinality": "0..1 -> 0..1",
+      "required_in_target": false,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "布尔值原样保留。",
+      "clause": "a2a.proto v1.0.1: optional bool push_notifications = 2",
+      "notes": "mirror 值为 false。"
+    },
+    {
+      "rule_id": "M-15",
+      "source_path": "capabilities.stateTransitionHistory",
+      "operation": "drop_capability",
+      "target_path": null,
+      "value_type": "boolean",
+      "cardinality": "0..1 -> 0（原生移除）",
+      "required_in_target": false,
+      "status": "REFUTED",
+      "lossless": false,
+      "conversion_rule": "official profile：不在候选 capabilities 中保留该键；记录于 dropped_fields。w5 profile：按 allowed_capability_fields 原样保留。源为 false 时注明缺省等价、实际功能损失为零，但原生布尔声明在 v1.0.1 不可表达。",
+      "clause": "a2a.proto v1.0.1: AgentCapabilities 无 state_transition_history（v0.3 字段已移除，上游字段号仅 1–4）",
+      "notes": "mirror 显式声明 false。REFUTED 指『在 v1.0.1 原生卡中原样保留该字段』被规范证伪，不表示整卡作废；若需留痕可用 x-a2a-legacy-* 或台账旁证，但会改变签名核心。",
+      "profile_overrides": {
+        "w5": {
+          "operation": "capability_bool",
+          "target_path": "capabilities.stateTransitionHistory"
+        }
+      }
+    },
+    {
+      "rule_id": "M-16",
+      "source_path": "capabilities.extensions",
+      "operation": "passthrough_extensions_list",
+      "target_path": "capabilities.extensions",
+      "value_type": "array<AgentExtension>",
+      "cardinality": "0..n -> 0..n",
+      "required_in_target": false,
+      "status": "NOT_FOUND",
+      "lossless": true,
+      "conversion_rule": "存在则按数组深拷贝并检查每项为对象；proto 原生扩展声明机制，与顶层 x-* 自定义键区分。",
+      "clause": "a2a.proto v1.0.1: repeated AgentExtension extensions = 3（uri/description/required/params）",
+      "notes": "mirror 未声明 capabilities.extensions。params 内若含浮点数须注意严格 JCS 数字序列化。"
+    },
+    {
+      "rule_id": "M-17",
+      "source_path": "defaultInputModes",
+      "operation": "copy_nonempty_list",
+      "target_path": "defaultInputModes",
+      "value_type": "array<string>",
+      "cardinality": "1..n -> 1..n",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "字符串数组原样拷贝；official profile 要求非空，空数组或非字符串元素判 REFUTED。",
+      "clause": "a2a.proto v1.0.1: repeated string default_input_modes = 10 [(google.api.field_behavior) = REQUIRED]",
+      "notes": "mirror 为 ['text/plain']。"
+    },
+    {
+      "rule_id": "M-18",
+      "source_path": "defaultOutputModes",
+      "operation": "copy_nonempty_list",
+      "target_path": "defaultOutputModes",
+      "value_type": "array<string>",
+      "cardinality": "1..n -> 1..n",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "字符串数组原样拷贝；official profile 要求非空。",
+      "clause": "a2a.proto v1.0.1: repeated string default_output_modes = 11 [REQUIRED]",
+      "notes": "mirror 为 ['text/plain']。"
+    },
+    {
+      "rule_id": "M-19",
+      "source_path": "skills",
+      "operation": "skills",
+      "target_path": "skills",
+      "value_type": "array<AgentSkill>",
+      "cardinality": "1..n -> 1..n",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "深拷贝技能数组并转换各 skill 内 v0.3 security 为 securityRequirements（official profile）；保留 examples/inputModes/outputModes 与技能级 x-* 键。非空数组及四个必填子字段逐项校验。",
+      "clause": "a2a.proto v1.0.1: repeated AgentSkill skills = 12 [REQUIRED]；AgentSkill id=1/name=2/description=3/tags=4 REQUIRED",
+      "notes": "mirror 仅 1 项 bridge-echo，含 id/name/description/tags/examples/inputModes/outputModes，四项必填齐全。"
+    },
+    {
+      "rule_id": "M-20",
+      "source_path": "skills[].id",
+      "operation": "subfield_note",
+      "target_path": "skills[].id",
+      "value_type": "string",
+      "cardinality": "每技能 1",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "由 skills 规则统一拷贝并做子字段完整性/类型检查；本行用于字段级覆盖核对与四态汇总。",
+      "clause": "a2a.proto v1.0.1: AgentSkill 四个 REQUIRED 字段之一",
+      "notes": "统计所有技能项：全有且类型对为 VERIFIED，全无为 NOT_FOUND，部分缺失为 REFUTED。"
+    },
+    {
+      "rule_id": "M-21",
+      "source_path": "skills[].name",
+      "operation": "subfield_note",
+      "target_path": "skills[].name",
+      "value_type": "string",
+      "cardinality": "每技能 1",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "由 skills 规则统一拷贝并做子字段完整性/类型检查；本行用于字段级覆盖核对与四态汇总。",
+      "clause": "a2a.proto v1.0.1: AgentSkill 四个 REQUIRED 字段之一",
+      "notes": "统计所有技能项：全有且类型对为 VERIFIED，全无为 NOT_FOUND，部分缺失为 REFUTED。"
+    },
+    {
+      "rule_id": "M-22",
+      "source_path": "skills[].description",
+      "operation": "subfield_note",
+      "target_path": "skills[].description",
+      "value_type": "string",
+      "cardinality": "每技能 1",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "由 skills 规则统一拷贝并做子字段完整性/类型检查；本行用于字段级覆盖核对与四态汇总。",
+      "clause": "a2a.proto v1.0.1: AgentSkill 四个 REQUIRED 字段之一",
+      "notes": "统计所有技能项：全有且类型对为 VERIFIED，全无为 NOT_FOUND，部分缺失为 REFUTED。"
+    },
+    {
+      "rule_id": "M-23",
+      "source_path": "skills[].tags",
+      "operation": "subfield_note",
+      "target_path": "skills[].tags",
+      "value_type": "array<string>",
+      "cardinality": "每技能 1",
+      "required_in_target": true,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "由 skills 规则统一拷贝并做子字段完整性/类型检查；本行用于字段级覆盖核对与四态汇总。",
+      "clause": "a2a.proto v1.0.1: AgentSkill 四个 REQUIRED 字段之一",
+      "notes": "统计所有技能项：全有且类型对为 VERIFIED，全无为 NOT_FOUND，部分缺失为 REFUTED。"
+    },
+    {
+      "rule_id": "M-24",
+      "source_path": "skills[].examples",
+      "operation": "subfield_note",
+      "target_path": "skills[].examples",
+      "value_type": "array<string>",
+      "cardinality": "每技能 0..n",
+      "required_in_target": false,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "可选数组字段由 skills 规则原样拷贝；全无为 NOT_FOUND（可选项不报错），部分有部分无为 UNVERIFIABLE 并说明。",
+      "clause": "a2a.proto v1.0.1: AgentSkill examples=5 / input_modes=6 / output_modes=7 均非 REQUIRED",
+      "notes": "mirror 的 bridge-echo 三项均有声明。"
+    },
+    {
+      "rule_id": "M-25",
+      "source_path": "skills[].inputModes",
+      "operation": "subfield_note",
+      "target_path": "skills[].inputModes",
+      "value_type": "array<string>",
+      "cardinality": "每技能 0..n",
+      "required_in_target": false,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "可选数组字段由 skills 规则原样拷贝；全无为 NOT_FOUND（可选项不报错），部分有部分无为 UNVERIFIABLE 并说明。",
+      "clause": "a2a.proto v1.0.1: AgentSkill examples=5 / input_modes=6 / output_modes=7 均非 REQUIRED",
+      "notes": "mirror 的 bridge-echo 三项均有声明。"
+    },
+    {
+      "rule_id": "M-26",
+      "source_path": "skills[].outputModes",
+      "operation": "subfield_note",
+      "target_path": "skills[].outputModes",
+      "value_type": "array<string>",
+      "cardinality": "每技能 0..n",
+      "required_in_target": false,
+      "status": "VERIFIED",
+      "lossless": true,
+      "conversion_rule": "可选数组字段由 skills 规则原样拷贝；全无为 NOT_FOUND（可选项不报错），部分有部分无为 UNVERIFIABLE 并说明。",
+      "clause": "a2a.proto v1.0.1: AgentSkill examples=5 / input_modes=6 / output_modes=7 均非 REQUIRED",
+      "notes": "mirror 的 bridge-echo 三项均有声明。"
+    },
+    {
+      "rule_id": "M-27",
+      "source_path": "skills[].security",
+      "operation": "subfield_note",
+      "target_path": "skills[].securityRequirements",
+      "value_type": "array<SecurityRequirement(v0.3)>",
+      "cardinality": "每技能 0..n",
+      "required_in_target": false,
+      "status": "NOT_FOUND",
+      "lossless": true,
+      "conversion_rule": "由 skills 规则调用 security_requirements 同一包装逻辑转为 {schemes: {name: {list: [...]}}}；w5 profile 保留 skills[].security。",
+      "clause": "a2a.proto v1.0.1: AgentSkill security_requirements=8（v0.3 security=8 改名）",
+      "notes": "mirror 技能项未声明 security。",
+      "profile_overrides": {
+        "w5": {
+          "target_path": "skills[].security"
+        }
+      }
+    },
+    {
+      "rule_id": "M-28",
+      "source_path": "securitySchemes",
+      "operation": "security_schemes",
+      "target_path": "securitySchemes",
+      "value_type": "object<SecurityScheme(v0.3)>",
+      "cardinality": "0..n -> map",
+      "required_in_target": false,
+      "status": "NOT_FOUND",
+      "lossless": true,
+      "conversion_rule": "official profile：v0.3 扁平 {type: 'http', scheme: ...} 包装为 oneof {httpAuthSecurityScheme: {...}}；apiKey 的 in 映射 location；已是一元 oneof 形态则原样通过。未知 type 或必填内字段缺失判 REFUTED 且不写入坏项。w5 profile：原样拷贝。",
+      "clause": "a2a.proto v1.0.1: map<string, SecurityScheme> security_schemes = 8；SecurityScheme 为 five-key oneof（OpenAPI 3.2 判别联合）",
+      "notes": "mirror 未声明 securitySchemes。W5 示例卡用的是 v0.3 扁平 type/scheme 写法，严格按 official proto oneof 校验亦不合规。W5 profile 把 securitySchemes 列为必填，mirror 转换后仍缺该必填项。",
+      "profile_overrides": {
+        "w5": {
+          "operation": "copy",
+          "target_path": "securitySchemes"
+        }
+      }
+    },
+    {
+      "rule_id": "M-29",
+      "source_path": "security",
+      "operation": "security_requirements",
+      "target_path": "securityRequirements",
+      "value_type": "array<object>",
+      "cardinality": "0..n -> 0..n",
+      "required_in_target": false,
+      "status": "NOT_FOUND",
+      "lossless": true,
+      "conversion_rule": "official profile：将 [{'name': ['scope']}] 转为 [{'schemes': {'name': {'list': ['scope']}}}]，已是 {'schemes': ...} 形态原样通过；引用未在 securitySchemes 定义的名称判 REFUTED。w5 profile：原样拷贝到 security。",
+      "clause": "a2a.proto v1.0.1: repeated SecurityRequirement security_requirements = 9（字段 security 已改名）；message SecurityRequirement { map<string, StringList> schemes = 1 }",
+      "notes": "mirror 未声明 security/securityRequirements；其描述自称 credential-free JSON-RPC 端点，与实际鉴权配置是否一致未经在线核验（离线 UNVERIFIABLE 维度）。W5 profile 将 security 列为必填，mirror 转换后仍缺。",
+      "profile_overrides": {
+        "w5": {
+          "operation": "copy",
+          "target_path": "security"
+        }
+      }
+    },
+    {
+      "rule_id": "M-30",
+      "source_path": "signatures",
+      "operation": "signatures",
+      "target_path": "signatures",
+      "value_type": "array<AgentCardSignature>",
+      "cardinality": "0..n -> 0（不随迁旧签名）",
+      "required_in_target": false,
+      "status": "NOT_FOUND",
+      "lossless": false,
+      "conversion_rule": "默认不把源 signatures 写入候选卡：任何改变 JCS 字节的转换都会使原签名失效。源存在 signatures 时该规则判 REFUTED（指原样沿用被证伪）并提示持钥方重签；源签名本身密码学真伪在未获公钥与在线材料时另属 UNVERIFIABLE。mirror 无 signatures 记 NOT_FOUND。",
+      "clause": "a2a.proto v1.0.1: repeated AgentCardSignature signatures = 13（protected=1、signature=2 REQUIRED，header=3 可选）；签名排除 signatures 后按 RFC 8785 JCS",
+      "notes": "W5 口径签名核心额外排除 x-a2a-integrity（card - signatures - x-a2a-integrity），与官方仅排除 signatures 不同；两者对 x-a2a-integrity 存在时的 JCS 字节与摘要均不同。",
+      "profile_overrides": {
+        "w5": {
+          "operation": "signatures",
+          "target_path": "signatures"
+        }
+      }
+    },
+    {
+      "rule_id": "M-31",
+      "source_path": "x-*",
+      "operation": "x_extensions",
+      "target_path": "x-*",
+      "value_type": "任意 JSON（自定义扩展键）",
+      "cardinality": "0..n -> 0..n",
+      "required_in_target": false,
+      "status": "NOT_FOUND",
+      "lossless": true,
+      "conversion_rule": "默认将源卡所有 x- 前缀顶层键深拷贝保留到候选卡（可用 --drop-x-extensions 关闭）。非 x- 的未知自定义键默认不写入候选并列入 unmapped_root_fields（可用 --keep-unknown 强制保留）。",
+      "clause": "RFC 8785 对任意字符串键做 UTF-16 码元排序；A2A v1.0.1 proto 原生扩展走 capabilities.extensions / AgentExtension",
+      "notes": "mirror 根对象无任何 x-* 键，运行期对该源卡记 NOT_FOUND；规则基线 VERIFIED 指机制保留无损。注意严格 proto 未知字段校验器可能拒绝 x-* 键；official 签名单纯排除 signatures，故 x-* 会进入签名核心。"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+== pre_commit_gate.py selftest | W6/T-P2-02 ==
+UTC=2026-12-22T06:46:03Z | deps=stdlib-only | samples=in-memory(no temp files)
+R-4=只读复算不回写 | secret-output=masked(type+position only)
+--- 正例：合规治理件（口径 B） (EXPECT PASS) ---
+[PASS] 六要素署名: 六要素齐备（席位ID/执笔/UID/件号/时点/内容指纹）
+[PASS] UID格式: UID-HY4-20261222-07
+[PASS] 件号格式: DF-SEC-20261222-WORKBUDDY-02
+[PASS] 指纹口径识别: 自声明口径 B
+[PASS] R-4禁自哈希: 口径 B 未登记自身指纹，实测值由旁证台账登记
+[PASS] 凭据扫描: 未命中 sk-/ark-/pTyw/sctp/AKLT/私钥 模式
+[PASS] 许可分层冲突: 两许可分列或已声明不可合并，未构成单一授权
+[PASS] AV1/H265标签: 非 AV1/H265 媒体资产（扩展名 .md），标签检查不适用
+CASE RESULT: PASS (expected PASS)
+--- 负例1：凭据命中（合成 sk-/AKLT 模式） (EXPECT FAIL) ---
+[PASS] 六要素署名: 六要素齐备（席位ID/执笔/UID/件号/时点/内容指纹）
+[PASS] UID格式: UID-HY4-20261222-07
+[PASS] 件号格式: DF-SEC-20261222-WORKBUDDY-02
+[PASS] 指纹口径识别: 自声明口径 B
+[PASS] R-4禁自哈希: 口径 B 未登记自身指纹，实测值由旁证台账登记
+[FAIL] 凭据扫描: 命中 2 处（值已遮蔽，不输出原值）: 类型=sk-*@L18:C21; 类型=AKLT*@L19:C21
+[PASS] 许可分层冲突: 两许可分列或已声明不可合并，未构成单一授权
+[PASS] AV1/H265标签: 非 AV1/H265 媒体资产（扩展名 .md），标签检查不适用
+CASE RESULT: FAIL (expected FAIL) | 目标校验项=凭据扫描 -> FAIL (expected FAIL)
+--- 负例2：缺六要素署名 (EXPECT FAIL) ---
+[FAIL] 六要素署名: 缺要素: 席位ID/执笔/UID/件号/时点/内容指纹
+[INFO] 指纹口径识别: 未自声明 A/B/C（按旁证台账登记）
+[PASS] R-4禁自哈希: 无自声明指纹；门禁只读复算，不回写、不做写入时哈希
+[PASS] 凭据扫描: 未命中 sk-/ark-/pTyw/sctp/AKLT/私钥 模式
+[INFO] 许可分层冲突: 未同时出现两种许可，跳过
+[PASS] AV1/H265标签: 非 AV1/H265 媒体资产（扩展名 .md），标签检查不适用
+CASE RESULT: FAIL (expected FAIL) | 目标校验项=六要素署名 -> FAIL (expected FAIL)
+--- 负例3：口径 C 复算不符 (EXPECT FAIL) ---
+[PASS] 六要素署名: 六要素齐备（席位ID/执笔/UID/件号/时点/内容指纹）
+[PASS] UID格式: UID-HY4-20261222-07
+[PASS] 件号格式: DF-SEC-20261222-WORKBUDDY-02
+[PASS] 指纹口径识别: 自声明口径 C
+[FAIL] 口径C复算: 声明前12=000000000000… 复算=9bfb4e9bbc062c3e6f92341a8f14f03abb2731e9d28244e6ba040c5260633e4d（LF 行尾 + sha256 段零填充）
+[PASS] R-4禁自哈希: 口径 C 声明值由复算校验；门禁只读，不回写指纹
+[PASS] 凭据扫描: 未命中 sk-/ark-/pTyw/sctp/AKLT/私钥 模式
+[INFO] 许可分层冲突: 未同时出现两种许可，跳过
+[PASS] AV1/H265标签: 非 AV1/H265 媒体资产（扩展名 .md），标签检查不适用
+CASE RESULT: FAIL (expected FAIL) | 目标校验项=口径C复算 -> FAIL (expected FAIL)
+--- 负例4：许可合并告警（WARN 不失败） (EXPECT PASS) ---
+[PASS] 六要素署名: 六要素齐备（席位ID/执笔/UID/件号/时点/内容指纹）
+[PASS] UID格式: UID-HY4-20261222-07
+[PASS] 件号格式: DF-SEC-20261222-WORKBUDDY-02
+[PASS] 指纹口径识别: 自声明口径 B
+[PASS] R-4禁自哈希: 口径 B 未登记自身指纹，实测值由旁证台账登记
+[PASS] 凭据扫描: 未命中 sk-/ark-/pTyw/sctp/AKLT/私钥 模式
+[WARN] 许可分层冲突: 疑似把 AGPL-3.0 与 SSPL-1.0 作为单一授权（1 处）；两者许可族不同，须分层分列，不可合并
+[PASS] AV1/H265标签: 非 AV1/H265 媒体资产（扩展名 .md），标签检查不适用
+CASE RESULT: PASS (expected PASS) | 目标校验项=许可分层冲突 -> WARN (expected WARN)
+--- 负例5：AV1/H265 资产缺标签 (EXPECT FAIL) ---
+[INFO] 六要素署名: 非 .md 治理件，跳过署名检查
+[INFO] 指纹口径识别: 非 .md 治理件，跳过口径识别与复算
+[PASS] R-4禁自哈希: 非治理件；门禁只读复算，不回写指纹
+[PASS] 凭据扫描: 未命中 sk-/ark-/pTyw/sctp/AKLT/私钥 模式
+[INFO] 许可分层冲突: 未同时出现两种许可，跳过
+[FAIL] AV1/H265标签: AV1/H265 资产 raw.h265.mp4 标签不全: 缺 lic-{rf|licensed|pending} 授权声明标签; 缺 fb-{h264|vp9|none} 转码回退标签
+CASE RESULT: FAIL (expected FAIL) | 目标校验项=AV1/H265标签 -> FAIL (expected FAIL)
+========================================================
+SELFTEST_RESULT=PASS CASES=6 PASSED=6 FAILED=0
+== C:/Users/欧阳宏俊/WorkBuddy/2026-09-24-01-52-13/GOVERNANCE/MFA_GitHook_AV1_H265_AGP兼容性与发布门禁_DF-SEC-20261222-WORKBUDDY-02.md ==
+[PASS] 六要素署名: 六要素齐备（席位ID/执笔/UID/件号/时点/内容指纹）
+[PASS] UID格式: UID-HY4-20261222-07
+[PASS] 件号格式: DF-SEC-20261222-WORKBUDDY-02
+[PASS] 指纹口径识别: 自声明口径 B
+[PASS] R-4禁自哈希: 口径 B 未登记自身指纹，实测值由旁证台账登记
+[PASS] 凭据扫描: 未命中 sk-/ark-/pTyw/sctp/AKLT/私钥 模式
+[PASS] 许可分层冲突: 两许可分列或已声明不可合并，未构成单一授权
+[PASS] AV1/H265标签: 非 AV1/H265 媒体资产（扩展名 .md），标签检查不适用
+RESULT=PASS ITEMS=8 FAILS=0 WARNS=0
+== C:/Users/欧阳宏俊/WorkBuddy/2026-09-24-01-52-13/GOVERNANCE/release_gate/pre_commit_gate.py ==
+[INFO] 六要素署名: 非 .md 治理件，跳过署名检查
+[INFO] 指纹口径识别: 非 .md 治理件，跳过口径识别与复算
+[PASS] R-4禁自哈希: 非治理件；门禁只读复算，不回写指纹
+[PASS] 凭据扫描: 未命中 sk-/ark-/pTyw/sctp/AKLT/私钥 模式
+[WARN] 许可分层冲突: 疑似把 AGPL-3.0 与 SSPL-1.0 作为单一授权（1 处）；两者许可族不同，须分层分列，不可合并
+[PASS] AV1/H265标签: 非 AV1/H265 媒体资产（扩展名 .py），标签检查不适用
+RESULT=PASS ITEMS=6 FAILS=0 WARNS=1
+========================================================
+OVERALL=PASS

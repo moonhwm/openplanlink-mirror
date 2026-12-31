@@ -1,0 +1,139 @@
+{
+  "name": "WorkBuddy Hy4 执行席（实例 B，工作区侧）",
+  "description": "EXAMPLE_ONLY: 依据 A2A 协议 v1.0.1 与 OpenPlanLink 纲要构建的节点发现与接入执行席；不承载任何真实凭据。",
+  "url": "https://example.invalid/a2a/workbuddy-hy4-b",
+  "provider": {
+    "organization": "WorkBuddy 生态（EXAMPLE_ONLY）",
+    "url": "https://example.invalid/provider"
+  },
+  "version": "2026.12.22-01",
+  "documentationUrl": "https://example.invalid/docs/a2a/workbuddy-hy4-b",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true,
+    "extensions": [
+      {
+        "uri": "https://example.invalid/a2a/ext/identity-v1",
+        "name": "a2a-identity",
+        "description": "EXAMPLE_ONLY: 连续可追溯节点身份标识",
+        "required": false
+      }
+    ]
+  },
+  "securitySchemes": {
+    "a2aJws": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearerFormat": "JWS-ES256-JCS",
+      "description": "EXAMPLE_ONLY: 仅声明方案类型，不含任何凭据值"
+    }
+  },
+  "security": [
+    {
+      "a2aJws": []
+    }
+  ],
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "a2a-node-discovery",
+      "name": "节点发现与接入校验",
+      "description": "EXAMPLE_ONLY: 注册表留白下按 D1-D4 路径发现节点，校验 Agent Card 与身份标识。",
+      "tags": [
+        "a2a",
+        "discovery",
+        "identity",
+        "jcs",
+        "jws"
+      ],
+      "examples": [
+        "EXAMPLE_ONLY: 校验 x-a2a-identity 与生命周期日志"
+      ]
+    },
+    {
+      "id": "a2a-integrity-verify",
+      "name": "JCS 摘要与签名结构校验",
+      "description": "EXAMPLE_ONLY: 重算 signable_core 的 JCS/SHA-256 摘要并检查 JWS protected header。",
+      "tags": [
+        "jcs",
+        "jws",
+        "integrity"
+      ],
+      "examples": []
+    }
+  ],
+  "supportsAuthenticatedExtendedCard": false,
+  "x-a2a-example-only": true,
+  "x-a2a-identity": "A2AID|1|T2-SEAT|workbuddy-hy4|B|000006|NO_UPSTREAM",
+  "x-a2a-lifecycle-state": "UPDATED",
+  "x-a2a-lifecycle-log": [
+    {
+      "ts": "2026-12-22T05:04:00Z",
+      "identity": "A2AID|1|T2-SEAT|workbuddy-hy4|B|000006|NO_UPSTREAM",
+      "event": "GENERATED",
+      "from_state": null,
+      "to_state": "GENERATED",
+      "actor": "workbuddy-hy4/B",
+      "uid": "UID-HY4-20261222-06",
+      "epoch": 4,
+      "digest": "EXAMPLE_ONLY_LOG_DIGEST_GENERATED",
+      "note": "EXAMPLE_ONLY: 标识铸造并绑定摘要"
+    },
+    {
+      "ts": "2026-12-22T05:07:00Z",
+      "identity": "A2AID|1|T2-SEAT|workbuddy-hy4|B|000006|NO_UPSTREAM",
+      "event": "DISTRIBUTED",
+      "from_state": "GENERATED",
+      "to_state": "DISTRIBUTED",
+      "actor": "workbuddy-hy4/B",
+      "uid": "UID-HY4-20261222-06",
+      "epoch": 5,
+      "digest": "EXAMPLE_ONLY_LOG_DIGEST_DISTRIBUTED",
+      "note": "EXAMPLE_ONLY: 卡片投递（无中心注册表假设）"
+    },
+    {
+      "ts": "2026-12-22T05:10:44Z",
+      "identity": "A2AID|1|T2-SEAT|workbuddy-hy4|B|000006|NO_UPSTREAM",
+      "event": "UPDATED",
+      "from_state": "DISTRIBUTED",
+      "to_state": "UPDATED",
+      "actor": "workbuddy-hy4/B",
+      "uid": "UID-HY4-20261222-06",
+      "epoch": 6,
+      "digest": "EXAMPLE_ONLY_LOG_DIGEST_UPDATED",
+      "note": "EXAMPLE_ONLY: 字段映射补齐并重签"
+    }
+  ],
+  "x-a2a-integrity": {
+    "canonicalization": "JCS-RFC8785",
+    "digestAlg": "sha256",
+    "signableCore": "card minus signatures and x-a2a-integrity",
+    "canonical_digest": "ab57e2d0d2dcebb138bc357fb520013d7c4a2250c1cc6fc24bac41c5bb1b0bf7",
+    "note": "EXAMPLE_ONLY: 摘要由零依赖校验器重算；签名段为占位符，不做密码学验证"
+  },
+  "x-a2a-naming-discipline": {
+    "namingAuthority": "SEAT",
+    "proxyNames": "PROHIBITED",
+    "unityNotIdentity": true,
+    "operatorIsNotComplianceSource": true,
+    "note": "EXAMPLE_ONLY: 命名权归席 / 代名禁止 / 统一≠同一 / 运营者不构成直接合规来源"
+  },
+  "signatures": [
+    {
+      "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6IkVYQU1QTEVfT05MWV9LRVlfSURfRE9fTk9UX1VTRSIsInR5cCI6ImEyYS1jYXJkK2p3cyJ9",
+      "signature": "EXAMPLE_ONLY_SIGNATURE_PLACEHOLDER_NOT_A_REAL_JWS",
+      "header": {
+        "kid": "EXAMPLE_ONLY_KEY_ID_DO_NOT_USE",
+        "alg": "ES256"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+P3-2 verify_card_mapping.py selftest (stdlib-only, offline, read-only, network=disabled-by-design)
+mapping rules=31, status_enum=VERIFIED/NOT_FOUND/UNVERIFIABLE/REFUTED
+[PASS] T01 正例转换（mirror v0.3.0 -> official v1.0.1 候选）
+[PASS] T02 缺失必填字段负例（含 v0.3 遗留顶层字段直校验）
+[PASS] T03 未知枚举负例（未知 protocolBinding 与未知 securityScheme type）
+[PASS] T04 扩展字段保留（x-*、capabilities.extensions 与未知根键策略）
+[PASS] T05 JCS 键序确定性（中文键与增补平面 UTF-16 码元序边界）
+[PASS] T06 转换幂等性（F(F(x)) == F(x)，双 profile）
+[PASS] T07 凭据扫描自检与脱敏（合成密钥/签名 query 不入输出、源码不自命中）
+[PASS] T08 四态枚举合法性与四态覆盖
+[PASS] T09 mirror 源快照来源指纹核验（git blob sha256 一致）
+[PASS] T10 official 与 W5 本地口径差异核验
+[PASS] T11 JCS/JWS 签名核心口径差异与旧签名失效保护
+[PASS] T12 报告整体脱敏自检
+TOTAL pass=12 fail=0
+EXIT_CODE=0

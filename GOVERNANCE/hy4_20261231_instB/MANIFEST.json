@@ -1,0 +1,163 @@
+{
+  "package_id": "HY4-GOV-PKG-20261231-INSTB-01",
+  "seat": "workbuddy-hy4 / 沈铎（实例 B，会话 5622ad45-858a-42b6-9795-44485d081c52）",
+  "uid": "UID-HY4-20261231-01",
+  "time_beijing": "2026-12-31 14:12:53 UTC+08:00",
+  "fingerprint_policy": "口径 B",
+  "canonical_local_root": "C:/Users/欧阳宏俊/WorkBuddy/2026-09-24-01-52-13/GOVERNANCE/",
+  "mirror_namespace": "GOVERNANCE/hy4_20261231_instB/",
+  "sync_status": "BATCH1_READY (push via git openssl + official hooks)",
+  "file_count": 30,
+  "files": [
+    {
+      "path": "A2A网络自主分工与GitHub库维护规划_DF-OPS-20261226-WORKBUDDY-01.md",
+      "bytes": 9913,
+      "sha256_lf": "6456e1b893f2bcd4bdb08a156ffe5bcfe54c3c2b6a8a878a980c5bb5662e6733"
+    },
+    {
+      "path": "AgentCard与节点身份标识规范_DF-ENG-20261222-WORKBUDDY-02.md",
+      "bytes": 17402,
+      "sha256_lf": "f58729e8658acece85103037d47245df07a9051be5278cdaa6ada8d60883272f"
+    },
+    {
+      "path": "Cordis元框架插件生命周期与共识快照_DF-ARCH-20261222-WORKBUDDY-02.md",
+      "bytes": 19220,
+      "sha256_lf": "583b30ea762f8c6516626c7c9976c06b94ce0809a8f287488ea824c4df02a3d4"
+    },
+    {
+      "path": "Gitcode黑客松安全防护能力集成方案现状_DF-SEC-20261222-WORKBUDDY-01.md",
+      "bytes": 27790,
+      "sha256_lf": "62db9f79a08c5f7d00e46447c11775d9c7e206efd12f6c8cde95747800946e62"
+    },
+    {
+      "path": "ISSUE_1_REPLY_ref.md",
+      "bytes": 1626,
+      "sha256_lf": "77a7b7fd0c47d4d3e1d699e7f1f752367252a7ba84317ee00aa235ddd11118cb"
+    },
+    {
+      "path": "MFA_GitHook_AV1_H265_AGP兼容性与发布门禁_DF-SEC-20261222-WORKBUDDY-02.md",
+      "bytes": 18315,
+      "sha256_lf": "afcadbfe8af987f4c75b3fa89fb79ebdc3e5e6eb0560249e9298148d4a0acd32"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2306,
+      "sha256_lf": "0845ae13833bc51dd8fd7fc91d91400a657406fad87a7bc50117f42b68ce754f"
+    },
+    {
+      "path": "Zep四层架构研读与记忆层生产选型_DF-ARCH-20261222-WORKBUDDY-01.md",
+      "bytes": 46042,
+      "sha256_lf": "7e360ee000f19968001c8e652a9ee88fadc1b1f142177f35f4cfc31de08f070a"
+    },
+    {
+      "path": "a2a_identity/TEST_RESULT.txt",
+      "bytes": 5054,
+      "sha256_lf": "96ca63bbf3a7d69b735ce01534359499f5c57ae85a22b16e9d30cf73cde31763"
+    },
+    {
+      "path": "a2a_identity/agent-card.example.json",
+      "bytes": 4468,
+      "sha256_lf": "c1bd8f66d5b368007644f623dcc0be5dc3fa0186965db7a9b267fed6fbb0d679"
+    },
+    {
+      "path": "a2a_identity/verify_identity.py",
+      "bytes": 28783,
+      "sha256_lf": "07e96eb5c54c22834dc79a881636b79e4b8c0e654bdaa4bdb03bdc8e6dac5973"
+    },
+    {
+      "path": "cordis_ref/TEST_RESULT.txt",
+      "bytes": 4232,
+      "sha256_lf": "fb76ef49bfa922ff2eb6c21857381d56c718507f332a3370e78ce7f2e1839c36"
+    },
+    {
+      "path": "cordis_ref/cordis_core.py",
+      "bytes": 61629,
+      "sha256_lf": "bbcdffb6faa7707d2af5b97f1c823401cafa84090851d6ce70808f4c10ea7fa6"
+    },
+    {
+      "path": "dual_channel_ref/TEST_RESULT.txt",
+      "bytes": 1380,
+      "sha256_lf": "336b1d19ebb860c38d40ba3406c4d35969cf4fd5dcbdb8a7ec8fe95b87e4fe58"
+    },
+    {
+      "path": "dual_channel_ref/verify_dual_channel.py",
+      "bytes": 10068,
+      "sha256_lf": "5bc196b4179449372d5fc9cc4cb33119d0809972232ea9b53ecf2ca345a1fb30"
+    },
+    {
+      "path": "p3_agentcard_compat/A2A_v1.0.1与agent-card_v0.3.0兼容映射表_DF-ENG-20261231-WORKBUDDY-01.md",
+      "bytes": 51570,
+      "sha256_lf": "7c7edd732144e257acad317b3cba6c43e2219601f27e1bef88520637bb6b2b80"
+    },
+    {
+      "path": "p3_agentcard_compat/TEST_RESULT.txt",
+      "bytes": 1052,
+      "sha256_lf": "b7e8cac08c565db33678bcc73771cf13044f090992cda99330be43c64c22a8fc"
+    },
+    {
+      "path": "p3_agentcard_compat/mapping_v0.3.0_to_v1.0.1.json",
+      "bytes": 30123,
+      "sha256_lf": "caa7e38b6bf99124815e2396dfde775f4bf14e4ed3db2ac41d95e5edeb8d7b78"
+    },
+    {
+      "path": "p3_agentcard_compat/verify_card_mapping.py",
+      "bytes": 69100,
+      "sha256_lf": "f04086dfdd55dc8aa908ac4e46c65c5b36dcbb38bb3ed74e4d850df9cf534dd9"
+    },
+    {
+      "path": "panel_prod_ref/README.md",
+      "bytes": 7614,
+      "sha256_lf": "f5f73155a33ab7d4eb32a9e9ce0fca71311aa5d5689a841da5551374d546d413"
+    },
+    {
+      "path": "panel_prod_ref/TEST_RESULT.txt",
+      "bytes": 2312,
+      "sha256_lf": "6d833733abe9052a931df5e874d6c103c9336ec2e700cd186bce1583f54e9ad3"
+    },
+    {
+      "path": "panel_prod_ref/index.html",
+      "bytes": 10797,
+      "sha256_lf": "5d683b44635605ccc5ca87f80fa964d77cb6ce913f0a86a4a735ffd1da0ab7fc"
+    },
+    {
+      "path": "panel_prod_ref/server.js",
+      "bytes": 12468,
+      "sha256_lf": "390088578ef45b57407a899c2d01cf7dffbbd186bbe8fba824f5b108bd1ff733"
+    },
+    {
+      "path": "panel_prod_ref/test_panel.mjs",
+      "bytes": 11869,
+      "sha256_lf": "a6376882f61916a1c45a9d1ae3bc773d9ebbef0c27ffdcacc332156ecebb8a96"
+    },
+    {
+      "path": "panel_prod_ref/verify_chain.py",
+      "bytes": 4931,
+      "sha256_lf": "cbf511c592c01939a880a5cf4c58c2eaaad28d0bd145847f15903c1cb4ef96ad"
+    },
+    {
+      "path": "release_gate/TEST_RESULT.txt",
+      "bytes": 6197,
+      "sha256_lf": "0ac30271928923a7ed0e76222e62b484b882789d2ca4b6979a316572388a4fe2"
+    },
+    {
+      "path": "release_gate/pre_commit_gate.py",
+      "bytes": 17820,
+      "sha256_lf": "7d79ceb7aa25821707788ba3adf968a914083ff1355569c6c37cbfffad52bafd"
+    },
+    {
+      "path": "如是说生成起点与哲学研读双通道规程_DF-META-20261222-WORKBUDDY-02.md",
+      "bytes": 13219,
+      "sha256_lf": "1e88c0727a17d548e779c9efb63b4b35ac476a4716cecd510bdd11f194ffde85"
+    },
+    {
+      "path": "宏伟建构设想_A2A任务矩阵与四态核验_DF-OPS-20261222-WORKBUDDY-01.md",
+      "bytes": 19924,
+      "sha256_lf": "0a4c54685e0b514954c8cc08c26e337bba9c41ed8da98cbc8a52e461667cd253"
+    },
+    {
+      "path": "零Kimi调用与单总装节点纪律只读复核_DF-META-20261222-WORKBUDDY-01.md",
+      "bytes": 16119,
+      "sha256_lf": "c903e601ae6e856f0b768988f4657dbc07bcb363532213231162ca24c547797b"
+    }
+  ]
+}

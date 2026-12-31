@@ -1,0 +1,24 @@
+CORDIS CORE SELFTEST | W7 / T-P2-04 | CORDIS-REF-0.1
+python 3.13.14 | 零第三方依赖 / 无外网 / 无凭据
+------------------------------------------------------------------------------
+PASS  [01] 共识快照字段序与创世哈希复算 | 原因: 字段序固定、GENESIS 起链、payload_sha 与 hash 小写 64hex、独立复算 2/2 通过
+PASS  [02] 插件四态合法迁移主路径 | 原因: REGISTERED->ENABLED->DISABLED->UNREGISTERED 全链路合法，留痕 4 条且哈希链有效
+PASS  [03] 依赖顺序热插拔（启用） | 原因: 按拓扑序启用: plugin-base -> plugin-mid -> plugin-top
+PASS  [04] 依赖顺序热插拔（退出） | 原因: 按逆拓扑序退出: plugin-top -> plugin-mid -> plugin-base
+PASS  [05] 热插拔准入与原子替换正例 | 原因: 1.0.0 -> 2.0.0 原子替换成功，依赖保留，写入 PLUGIN_HOTSWAP
+PASS  [06] 热插拔失败回退正例 | 原因: 提交期依赖未启用失败后版本/状态/依赖图完整还原，写入 PLUGIN_HOTSWAP_ROLLBACK
+PASS  [07] 负例：非法状态迁移 | 原因: 按预期拒绝(ILLEGAL_TRANSITION): 非法状态迁移: REGISTERED -> DISABLED ; 按预期拒绝(ILLEGAL_TRANSITION): 非法状态迁移: ENABLED -> UNREGISTERED ; 按预期拒绝(ILLEGAL_TRANSITION): 非法状态迁移: UNREGISTERED -> ENABLED
+PASS  [08] 负例：依赖图环检测 | 原因: 按预期拒绝(DEPENDENCY_CYCLE): 热替换后依赖环: plugin-a -> plugin-b -> plugin-a ; 三节点间接环检出: p1 -> p2 -> p3 -> p1
+PASS  [09] 负例：依赖未启用与下游占用 | 原因: 按预期拒绝(DEP_NOT_ENABLED): 依赖未启用: plugin-b -> plugin-a ; 按预期拒绝(ACTIVE_DEPENDENTS): 存在已启用下游依赖者: plugin-b ; 按预期拒绝(ACTIVE_DEPENDENTS): 热替换准入拒绝：存在已启用下游依赖者
+PASS  [10] append-only 与操作席位权限边界 | 原因: 按预期拒绝(ACTOR_FORBIDDEN): 操作席位无权变更插件: seat-rogue ; ConsensusLog 无 delete/update/pop 接口
+PASS  [11] 负例：断链与篡改检测 | 原因: 检出 prev_hash 断链 / 大写 hash / payload_sha 不符 / 字段序错乱 共 4 类
+PASS  [12] 动态知识图谱只读查询与过滤 | 原因: 节点/边类型过滤有效，返回深拷贝，内部图谱不可经查询篡改
+PASS  [13] 负例：知识图谱 schema 约束 | 原因: 按预期拒绝(DANGLING_EDGE): 边端点不存在: a -> b ; 按预期拒绝(DANGLING_EDGE): 边端点不存在: a -> b ; 按预期拒绝(BAD_NODE_TYPE): 非法节点类型: UNKNOWN ; 按预期拒绝(BAD_EDGE_TYPE): 非法边类型过滤值: OWNED_BY
+PASS  [14] 类联合国会议机制全流程正例 | 原因: 提案->附议->表决->决议全部入链，链复算通过，核验边 4 条
+PASS  [15] 负例：越权附议与未附议先表决 | 原因: 按预期拒绝(SELF_SECOND_FORBIDDEN): 提案人不得自附议: seat-a ; 按预期拒绝(SEAT_ROLE_FORBIDDEN): 席位角色无议事权: seat-obs (OBSERVER) ; 按预期拒绝(SEAT_NOT_VERIFIED): 席位未通过核验: seat-unv (UNVERIFIABLE) ; 按预期拒绝(SEAT_NOT_VERIFIED): 席位未通过核验: seat-rev (REFUTED) ; 按预期拒绝(SEAT_NOT_VERIFIED): 席位未通过核验: seat-ghost (NOT_FOUND) ; 按预期拒绝(BAD_PROPOSAL_STATE): 提案须先附议后表决，当前 PROPOSED
+PASS  [16] 负例：一次仅验一席/代名禁止/自封合规来源 | 原因: 按预期拒绝(MULTI_SEAT_FORBIDDEN): 一次仅验一席：拒绝复合/批量席位参数 'seat-a,seat-b' ; 按预期拒绝(MULTI_SEAT_FORBIDDEN): 一次仅验一席：席位参数必须且只能是单个席位 ID ; 按预期拒绝(PROXY_FORBIDDEN): 代名禁止：不得以 on_behalf_of 代表他席行事 ; 按预期拒绝(SELF_DECLARED_COMPLIANCE): 禁止自封合规来源：检出 唯一合规来源
+PASS  [17] 负例：民主集中制法定人数与Observer边界 | 原因: 2 票未达 quorum=3 不终结；按预期拒绝(SEAT_ROLE_FORBIDDEN): 席位角色无议事权: seat-observer (OBSERVER)
+PASS  [18] 联合场景整链复算 | 原因: 插件与议事事件共 7 条，整链复算 PASS，图谱含 4 类节点/4 类边
+------------------------------------------------------------------------------
+TOTAL 18 | PASS 18 | FAIL 0
+RESULT: PASS

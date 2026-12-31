@@ -1,0 +1,62 @@
+== verify_identity.py selftest | W5/T-P1-07 ==
+JCS=UTF-16 key order | JWS=RFC7515 | identity=A2AID-v1 | deps=stdlib-only
+--- 正例：完整合法样例卡 (EXPECT PASS) ---
+[PASS] A2A必填字段: 10 项齐备
+[PASS] skills子字段: 2 项，各含 id/name/description/tags
+[PASS] 凭据扫描: 未发现明文 API Key / Token / 私钥 / sendkey 模式
+[PASS] 身份标识格式: 层级=T2-SEAT 节点=workbuddy-hy4 实例=B 纪元=000006 链路=NO_UPSTREAM
+[PASS] 生命周期状态: 当前 UPDATED
+[PASS] 命名纪律声明: 命名权归席 / 代名禁止 / 统一≠同一 / 运营者非合规来源 / EXAMPLE_ONLY
+[PASS] 生命周期日志字段: 3 条：字段齐备 / 四态迁移合法 / 纪元单调不减且末条匹配
+[PASS] 末态一致性: 日志末态与卡片状态一致（UPDATED）
+[PASS] JCS规范摘要: sha256:ab57e2d0d2dcebb138bc357fb520013d7c4a2250c1cc6fc24bac41c5bb1b0bf7（UTF-16 键序递归规范化）
+[PASS] 摘要元数据: JCS-RFC8785 + sha256
+[PASS] JWS结构: alg=ES256 typ=a2a-card+jws kid=EXAMPLE_ONLY_KEY_ID_DO_NOT_USE
+[INFO] JWS密码学验签: EXAMPLE_ONLY 占位签名：不伪造 PASS，判定 UNVERIFIABLE
+CASE RESULT: PASS (expected PASS)
+--- 负例1：缺必填字段 skills (EXPECT FAIL) ---
+[FAIL] A2A必填字段: 缺少 skills
+[FAIL] skills子字段: skills 必须为非空数组
+[PASS] 凭据扫描: 未发现明文 API Key / Token / 私钥 / sendkey 模式
+[PASS] 身份标识格式: 层级=T2-SEAT 节点=workbuddy-hy4 实例=B 纪元=000006 链路=NO_UPSTREAM
+[PASS] 生命周期状态: 当前 UPDATED
+[PASS] 命名纪律声明: 命名权归席 / 代名禁止 / 统一≠同一 / 运营者非合规来源 / EXAMPLE_ONLY
+[PASS] 生命周期日志字段: 3 条：字段齐备 / 四态迁移合法 / 纪元单调不减且末条匹配
+[PASS] 末态一致性: 日志末态与卡片状态一致（UPDATED）
+[FAIL] JCS规范摘要: 摘要不一致 声明=ab57e2d0d2dcebb138bc357fb520013d7c4a2250c1cc6fc24bac41c5bb1b0bf7 实测=d014821300acea63a77100be7a7b8889912b53cecb83441e51b304382fe3864b
+[PASS] 摘要元数据: JCS-RFC8785 + sha256
+[PASS] JWS结构: alg=ES256 typ=a2a-card+jws kid=EXAMPLE_ONLY_KEY_ID_DO_NOT_USE
+[INFO] JWS密码学验签: EXAMPLE_ONLY 占位签名：不伪造 PASS，判定 UNVERIFIABLE
+CASE RESULT: FAIL (expected FAIL) | 目标校验项=A2A必填字段 -> FAIL
+--- 负例2：非法身份标识（层级小写/节点大写） (EXPECT FAIL) ---
+[PASS] A2A必填字段: 10 项齐备
+[PASS] skills子字段: 2 项，各含 id/name/description/tags
+[PASS] 凭据扫描: 未发现明文 API Key / Token / 私钥 / sendkey 模式
+[FAIL] 身份标识格式: 不符合 A2AID 语法: 'A2AID|1|seat|WORKBUDDY-HY4|B|000006|NO_UPSTREAM'
+[PASS] 命名纪律声明: 命名权归席 / 代名禁止 / 统一≠同一 / 运营者非合规来源 / EXAMPLE_ONLY
+[FAIL] 生命周期日志字段: [0]identity 与卡片标识不一致; [1]identity 与卡片标识不一致; [2]identity 与卡片标识不一致
+[PASS] 末态一致性: 日志末态与卡片状态一致（UPDATED）
+[FAIL] JCS规范摘要: 摘要不一致 声明=ab57e2d0d2dcebb138bc357fb520013d7c4a2250c1cc6fc24bac41c5bb1b0bf7 实测=0c10489e5d52f33cc72cd188eb24cb85bbfc650ffb3dc2462fc39162a0eb830a
+[PASS] 摘要元数据: JCS-RFC8785 + sha256
+[PASS] JWS结构: alg=ES256 typ=a2a-card+jws kid=EXAMPLE_ONLY_KEY_ID_DO_NOT_USE
+[INFO] JWS密码学验签: EXAMPLE_ONLY 占位签名：不伪造 PASS，判定 UNVERIFIABLE
+CASE RESULT: FAIL (expected FAIL) | 目标校验项=身份标识格式 -> FAIL
+--- 负例3：非法状态迁移 REVOKED -> DISTRIBUTED (EXPECT FAIL) ---
+[PASS] A2A必填字段: 10 项齐备
+[PASS] skills子字段: 2 项，各含 id/name/description/tags
+[PASS] 凭据扫描: 未发现明文 API Key / Token / 私钥 / sendkey 模式
+[PASS] 身份标识格式: 层级=T2-SEAT 节点=workbuddy-hy4 实例=B 纪元=000006 链路=NO_UPSTREAM
+[PASS] 生命周期状态: 当前 UPDATED
+[PASS] 命名纪律声明: 命名权归席 / 代名禁止 / 统一≠同一 / 运营者非合规来源 / EXAMPLE_ONLY
+[FAIL] 生命周期日志字段: [3]from_state 与上一条 to_state 不连续（'REVOKED' != 'UPDATED'）; [3]非法状态迁移 REVOKED -> DISTRIBUTED
+[FAIL] 末态一致性: 末条 to_state='DISTRIBUTED' 与卡片状态 'UPDATED' 不一致
+[FAIL] JCS规范摘要: 摘要不一致 声明=ab57e2d0d2dcebb138bc357fb520013d7c4a2250c1cc6fc24bac41c5bb1b0bf7 实测=5d86755233295b1c44596f4ab0a9d1d7cdacb85206ed26334a2c6de92ccb3182
+[PASS] 摘要元数据: JCS-RFC8785 + sha256
+[PASS] JWS结构: alg=ES256 typ=a2a-card+jws kid=EXAMPLE_ONLY_KEY_ID_DO_NOT_USE
+[INFO] JWS密码学验签: EXAMPLE_ONLY 占位签名：不伪造 PASS，判定 UNVERIFIABLE
+CASE RESULT: FAIL (expected FAIL) | 目标校验项=生命周期日志字段 -> FAIL
+--- JCS UTF-16 键序向量 (EXPECT PASS) ---
+vector: {U+FB33:1, U+1F600:2} -> UTF-16 序（非码点序）
+JCS_UTF16_VECTOR: PASS
+========================================================
+SELFTEST_RESULT=PASS CASES=5 PASSED=5 FAILED=0

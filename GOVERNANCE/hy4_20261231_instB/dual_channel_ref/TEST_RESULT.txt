@@ -1,0 +1,62 @@
+{
+  "tool": "verify_dual_channel.py",
+  "work_order": "W8 / T-P2-03",
+  "algo": "SHA3-512 (FIPS 202, hashlib.sha3_512)",
+  "domain_separation": {
+    "LEAF_PREFIX": "0x00",
+    "NODE_PREFIX": "0x01"
+  },
+  "odd_node_policy": "promote",
+  "empty_tree_root": "None",
+  "keccak512_mixed": false,
+  "leaf_identity": "relative_path, sorted before tree build",
+  "generated_utc": "2026-12-22 06:40:25 UTC",
+  "cases": {
+    "positive": {
+      "status": "MATCH",
+      "consistent": [
+        "a.txt",
+        "b.txt",
+        "c.txt"
+      ],
+      "differ": [],
+      "missing_in_a": [],
+      "missing_in_b": [],
+      "roots_equal": true,
+      "PASS": true
+    },
+    "content_tamper": {
+      "status": "MISMATCH",
+      "differ": [
+        "b.txt"
+      ],
+      "roots_equal": false,
+      "PASS": true
+    },
+    "file_missing": {
+      "status": "MISMATCH",
+      "missing_in_b": [
+        "c.txt"
+      ],
+      "roots_equal": false,
+      "PASS": true
+    },
+    "empty_tree": {
+      "status": "MATCH",
+      "root_a": null,
+      "root_b": null,
+      "levels_a": [],
+      "root_is_none": true,
+      "PASS": true
+    }
+  },
+  "invariants": {
+    "domain_separation_effective": true,
+    "odd_node_promoted": true,
+    "single_leaf_root_eq_leaf": true,
+    "leaf_delimiter_bound": true,
+    "keccak_never_mixed": true,
+    "sha3_512_only": true
+  },
+  "ALL_PASS": true
+}
