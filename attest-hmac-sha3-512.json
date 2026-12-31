@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-10-11T01:59:58.490Z",
+  "generated_at": "2026-12-31T05:57:14.800Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 931,
-  "merkle_root_sha3_512": "76af33e0173bf0f8283f593e1420f9f917af8eaed5450643758af822eb8c6b62b292d138e4dd449b94587daca4c6d2ee9d0d62ec80c543473ba00a2db9780922",
-  "hmac_sha3_512": "c6afa0c3a4a4ff3dffba98b1b50af6ef57074bf0ddbc0cc0dc7f9dca25c90466f166dfce05b9dce6f6aa224a4b365919a17f077b8245240f27257481d0891e46",
+  "file_count": 932,
+  "merkle_root_sha3_512": "c046a50677fb95c3308b636e637270b2e7faeb886f78ef63dad0f03cffd0fc0b9594ab3588d56dafd272a260003a5a81b44b5985bc5111374c47ee39287aecbd",
+  "hmac_sha3_512": "59f389db5ba6066b1078042fb1b58165d894084d19c7ef4ca07b19794052a7e9c11d8a0af4edfe32ea6e51bc5874f59e38b176f74fd367bd20c74937fb263f11",
   "files": [
     {
       "path": ".gitattributes",
@@ -5004,6 +5004,12 @@
       "leaf_sha3_512": "30cb09881bc329af7649e09c326e12361c0033bd8a475ff495a9a8d15f318afa8c11a54f294fd71bb7394070b581801a2923d4c5a86222f349e0cff83225b7fa"
     },
     {
+      "path": "tests/test_task_state.py",
+      "size": 7246,
+      "content_sha3_512": "3178ae3f40a7b4be2646284cb5ee5d0ac8ea6187b501be6e9e1a2dfdc3931975f700c71dbfe2de8b9fa840eb09b25f0e3cea04e19c40b4da0cc827c664a35b84",
+      "leaf_sha3_512": "6b2495a30e65637218c4389ca5b1050513bbf19532ef3988961f7e9f90e649f2deb6d9f5e86a217d1b05ce47acff70f29286ec565bfdb867122ae6068d38c688"
+    },
+    {
       "path": "tests/test_upload_orchestration.py",
       "size": 20363,
       "content_sha3_512": "95020769b7fb749a1617a6fc425e01fc357c62038591ce14946d166731346da46f27702618a4e4f61d315f251e4c8c71ec1761f320223885c581720e420b6ab6",
@@ -5449,9 +5455,9 @@
     },
     {
       "path": "tools/spec/spec-task_state.md",
-      "size": 215,
-      "content_sha3_512": "4f2b5ea8ae6b9bbe1503a01dc2d2fbb1e68a9213b2d25de96a5db8ba613ccc92cac9068d9c12db5e7fd0456cafb23d70af6b4098cd905594f05b7ae8ac0a6f64",
-      "leaf_sha3_512": "1efb31f1c2daa4ecae1d198670818706ab39a5e216482d87f914df3afbbb6ae8c779d96df9cebcb4ff7f9c70009bebbde9f7c46e279b04f1102ae290beed9f5e"
+      "size": 1258,
+      "content_sha3_512": "d8b56cfec2140f1e91209136e8ae44afa2c16194c9cf10829cecd4de492fb3378984d2571b8289a0ac91326c535b8e8570300c4b216035bcb570a15b0de4d1f3",
+      "leaf_sha3_512": "ca5896ccc828674a5095ec258f94b3fd9624f83ccd621fde4a4906cf87c7f4c3af32ffe628bb76bcbc17610b5abdeee916cf3ecf434200fd7bc4840a5ee8a0ff"
     },
     {
       "path": "tools/spec/spec-topology.md",
@@ -5491,9 +5497,9 @@
     },
     {
       "path": "tools/task_state.py",
-      "size": 2494,
-      "content_sha3_512": "fca372b0498bebe72a53f1317b50922045f7057fc0f4bd833956c1cf2564e1f1e60695aa945ede71d093b76e2a8c17d49d86d128cc6420479dd3e53a6063a9f8",
-      "leaf_sha3_512": "8684863e07eda5cd081ae6b00748ff4390dac481ccd7b3178281c4505004c326da49fea3a427d82b2d8737ffc09a4a7841cfe5c4b82323755dd6236fe3ba03ee"
+      "size": 9693,
+      "content_sha3_512": "72d8e801f25655ab63ce10b19ef553a483ce9b783030aa6125c98fa69a516f7e6ba0c4ced53b911561db39fc3d21928a99b26addc3315f610af9742b3956e99c",
+      "leaf_sha3_512": "2c85e868004ae3c775cc0837a81139d4df266cb9727d3cce31d588cfe5a8a12a617fcb4a4bbaabd36853ae21c33afabd22a44525a8f5cca867c3c97ca53ae544"
     },
     {
       "path": "tools/test_a2a_hmac.py",
