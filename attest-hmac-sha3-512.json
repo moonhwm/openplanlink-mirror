@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-31T06:14:18.680Z",
+  "generated_at": "2026-12-31T06:25:33.212Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5318,
-  "merkle_root_sha3_512": "006a4f95a53395a18caa1096e4a428dbec67994b4f451e31e1d9a0458ff0cf1507a09716b033cf74446e0ce0f312cdaef7f94a8d8e66ece26252e7154ad4d1da",
-  "hmac_sha3_512": "1dff00c45ce29e382c9f231805f1909a25445e24ca43f7344af1a6497ab7b0ae99045a77f5bd6251b55adc3d2a54ec75bef8424050470539e800ca0c9945d49b",
+  "file_count": 5340,
+  "merkle_root_sha3_512": "7498a81381d6b187fcfd139a1342737523814645b78ddf110a37dc7cc27df9cedb66c50ec3968334fcb4582ae9af504eff160f17973ff43f650d1ee6cb8b5453",
+  "hmac_sha3_512": "571ba60fddd2770c4725ab112dd029bac9b30ce4ee0e364d3083da9e0ca4329493c34188d6c72803118994e8ef7b62c935a3dee6dbee1c6b6fc80c7b338cc20e",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -31186,6 +31186,138 @@
       "size": 1445,
       "content_sha3_512": "140f9e7a493907d84116ace5178b70b984b74a08016de269af2f8d4edae017a4245017dcf73b671ec0652f766915d1d101d159a34f59cc03c826000620fb1c4e",
       "leaf_sha3_512": "9fc63cb4d3bb966ed877cf42079ca63003517628568779dd4b59ce21f6d6d6b14e472f8d04a44122847b940ee6abebbe803b508de021f959991a0893ca39eaf0"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/README.md",
+      "size": 12993,
+      "content_sha3_512": "278b9264710bd88545c60a5ec78ffe36a023af39dc83a9a65b756147a875e72d854fdbf9443b22a22494b07d435af44b99e5f13e1ccfe8f1e22a128ccd8efb15",
+      "leaf_sha3_512": "1fea6664ebcbaceb89c2b55dd2b9fbe04ad86f918c19ad6c26394352e4470ebab6b47cff3260efc25de84c77e34a55665021006220dc001944aca0d412d9d5d0"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/__init__.py",
+      "size": 110,
+      "content_sha3_512": "770da1ef8ebed87c63d82618015110ea6f13d126952fc95ae473ec09f0750402731340e3c0791d49726191cc8680a59c82c0396cf2a613b3e6ace03c20ca1137",
+      "leaf_sha3_512": "2f8c097da5348568490d4e8509c98bb274a0def8cc5a432801d54ae3de655d1efd74a3ad9f394b81e1336a672104cb84d9b7d2d2d2964487b4c625888b24460f"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/adapter_health.py",
+      "size": 6617,
+      "content_sha3_512": "44371690ba8a5089e53f7c26a75e523dd9ab1472652a64ab2dd7f276816415153edae06b8126315d1485ea9af1fa00f850c447a869ad632adf815d317c8cf47a",
+      "leaf_sha3_512": "78eb91d8ae12ff06332f9e6944597b82228560602b271298faa6870c8bc6bed93edb9411da24c8f11d13933e0860d96065dfef0c5c84747f0544335ba00118b5"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/docs/blueprint_mapping_20261231.md",
+      "size": 17890,
+      "content_sha3_512": "7050de62b32881aae6e8e4424cfdc8b09f0e1bbd390431d6c180266f93122d03e757907e9a896b55b52759e156ad69ffdd8c5ed846e72a0ce76bfcf53bac6bc3",
+      "leaf_sha3_512": "5dec476e3b6e09c6f813f9810f7128703bd33bf781f2dd5037342a4aee4f3b444b9ef47c0e1d787472d2aa742ee069141973208397a0a07be3d604d5d999718a"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/liveness_audit.py",
+      "size": 15005,
+      "content_sha3_512": "7994ecc15c45380058f6324fba0803b4535ff138eb68f70826d1893e55a1ad723db3f6fa4695f4a1be96d8c6ba9d0b3fd5866ac4aba792735030497c609232a3",
+      "leaf_sha3_512": "15db66e07211c5999fafe2be79c0d3335455bbb469737063dfd012a85445bf7192407a7752088b731c2fa73090d3cc03bb285d7ae928ee9929ab997d60872db6"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/outbox_relay.py",
+      "size": 13945,
+      "content_sha3_512": "28e7a36537ca0aff544a278e2dcf6425cdc4d2d59d6fecd14855851cc047ee742b89e967d6a5cf7af75db8b9bbb1a322379451ee3fa934c6ab0f4f6b9b1a6c0e",
+      "leaf_sha3_512": "ab563737161dba3b9f8642d86b4c6fbb688899cf951e0b6bb0cae491b4b7dac8e37895306eb6068c94e059e207945824a1891a18793bf5a49565a9001e3189ee"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/panel/__init__.py",
+      "size": 87,
+      "content_sha3_512": "c588adfdc048c9404228abc21b672ecf665088e0b6ce5cf6ff21de8a09a74e66186a8480661d32a42932e57f45fabf9c37f5dd1719336e2742f0e5b45b695b5c",
+      "leaf_sha3_512": "04ebcaeb71fff5e832ba8c45bd95f45c142a30791ca2fd53e1514e71e83cdb6c4629a7547d6f1cca3890f457af82a6c0e1ffef2e3ebd9b2b17b8a89a2ca3c7f9"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/panel/build_panel.py",
+      "size": 35417,
+      "content_sha3_512": "636f09bf417243ce4645939b43a4554fa890d2efd79518c0cbbf195065a0b285ada1b978eb78cf7cbbe2b73b7b28f5663eb7f7b636705cb170f2aed9c418089a",
+      "leaf_sha3_512": "50b20313eb8a46df4ccf5560af235c5a38ddf3b853568a0f79ad8864832088402c2d6de99d52ae4bc464adfe93f7a27e26f2afab51fa6f1a5c6c73f06f148a64"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/panel/dist/index.html",
+      "size": 26066,
+      "content_sha3_512": "568bd74b90a1a8cc72a32228a25ea9f9c7de27d0ad84e5d006492981baa939b14c22a973456693c427bc37524453f2fd5890a7f8273b362d143c1b8b8f809c33",
+      "leaf_sha3_512": "7ddcdfbaa208a60c894c57a39b9a4c279e04a3fcad0d9a2643dff183ab9122c27320f9773bc2c59abc0d6f5d2095e50a3815583e129b0d567be29780a3d3e48e"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/secret_guard.py",
+      "size": 12056,
+      "content_sha3_512": "12abcb54590a5ca0ee0bed7f1165e28e87f218b77056bb6a1f88986eb07e7a61f53b8b7706382e396a6366efd8d9f6243b885a932abfac50ceab8a97a48297a8",
+      "leaf_sha3_512": "dc7ae4ef0896dd2a1e886d7de16442195b26b8be746e4645a24af6ab05a21c869d09968474545091afc917e92153656c33ce5f678ef4063f6f4c233aa1d77120"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/spec/spec-adapter_health.md",
+      "size": 2516,
+      "content_sha3_512": "8d0e84836cc89c01de0bdf39acc2319a67a1ed087bf4a3c99af02782217da1a5e97ca2f106d7c88f36bd41bfaafc3da310343b2f340e4dce7e3bdb1e90348d7d",
+      "leaf_sha3_512": "845b8673b3fa8037545f54ff39c82460618c8a85c1a804007ea1ee97e5660eabeb6244bcc0cc9a9d9c527de237385acb9c0959b1d2184c89a0852141930ad7b6"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/spec/spec-build_panel.md",
+      "size": 4263,
+      "content_sha3_512": "3773a161bbd3754482c1d843b0375415537abf016ce662b3e5bc32bbfc707820da4625946e49de42900fa078e899f86cec56545cd4437ba35dd16d335f1d3bdb",
+      "leaf_sha3_512": "c187415e4576e65ed9e352c420219686585eace78efb566de970cd17d43831479df737b124aa82ecfa1271c489ad6c262f4c51a24426b7adaca64bb4ad64bb46"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/spec/spec-liveness_audit.md",
+      "size": 2800,
+      "content_sha3_512": "9d65614be7456f5507b1ab39d51cb6724aa11ef5b654955313b1b1762429f383d322e9020d82b35d20c32bd8ce9be6af8f92c741e72df2ca94db9bc60f5dfc54",
+      "leaf_sha3_512": "6d6a6370bde118ea8870f7ba8b86014578b27efe6551c9fa724ee75dd9b0556deed6b59b31934b9fc58cac3ed665cca73d65fddae55dfa5e2b53c179ee7d601e"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/spec/spec-outbox_relay.md",
+      "size": 1998,
+      "content_sha3_512": "35850574b8131799c0b4ceb703d09cd5a6df6ad63dbe38ebc5efa4e9f0240705db1b378a5f036e58ff581b0abe3a9a6a1199f26c420fca9c04f2050f133c8802",
+      "leaf_sha3_512": "dcf30e892bea8781a7ddd299136ac4698c45e83b1d2e4eb7573ef266de326adc1fb2dfcd6af2eec4b9a1d30217947caeed9eb7ff111f864fac5e0b8ef5bbd2ce"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/spec/spec-secret_guard.md",
+      "size": 5224,
+      "content_sha3_512": "232d118a54eed394792d6d92318bca5698eca83894928f9589c10b82cae29108d539d779dc79d9a4d2c3aac7e28e546fba2882028d070ed446f6db653a61772c",
+      "leaf_sha3_512": "b3690c45267901cad326ac4a0202cdbcf4d6b4d6b471d9a94d77a5cabd42cb48f2feef7ce560a1d6ca2d8ea5b6c9156d6431ac37dc55657b93dd487d279ad2e4"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/spec/spec-stream_tree.md",
+      "size": 3829,
+      "content_sha3_512": "5baf5f9a39a3736c0e76f5b151fd48670cba5bbb17abad18061ea70e18b9d79f58c42b8aefb98a3f1c44c15c53b1a697e3a2b0ce0a1ac7458dbc84231aa954ba",
+      "leaf_sha3_512": "b64198e91c0250c595c6eb10233b98f78796dd3addfffe40efaca78214214d05370aefb69f30a92c95223e952763f8f7a8f9aaa1508bd07eda931a7b5835e6a2"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/stream_tree.py",
+      "size": 14003,
+      "content_sha3_512": "b910028812c7309e5c299ffcd07ff5f5773d746557456a36739dd718bdf92c2b7b5eeee5956d959a078ac3ce1291522c17ca217f5528395b73fb4318a29e8e34",
+      "leaf_sha3_512": "8fc481908c190b9c7ef6d1acfc2756fd6e95ca49495b8a7ceefd312e85d9fa190b097ac19caeb64e78220ca46719fca884401eecd9634c05f3c8d643afc7aec9"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/tests/test_build_panel.py",
+      "size": 9269,
+      "content_sha3_512": "8c3814707c6a13f146dbd3daea036fc15c5b364506d6a7041dbbac3342047eae6ad75c57e194914947560f033a803f0008d2c1d60b352fc55d15b865244569cc",
+      "leaf_sha3_512": "8b03f40ea1cfd5dec349b316f6f593ab6b8a1937b8a617d456817f6b10cd6182162219bfdec3f65db529c63b28c370d0e63ad53778bb96e9a36bcc75aff3e0b7"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/tests/test_liveness_adapters.py",
+      "size": 11987,
+      "content_sha3_512": "27eb9e23a4886a6df80170ae535d12fa68d0f741339f05797f00ea81168a3543a07420283e59bb6ad69255a2208e54439671de599636f3bcbec7738ab5568228",
+      "leaf_sha3_512": "3f32556adeafa53554063744d59736d0f2f76c1f817436b054b19f9430e7faf3768a5f950a077372720434a2c2857e8c549b3f26b29540365291387a8bd02230"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/tests/test_outbox_relay.py",
+      "size": 3927,
+      "content_sha3_512": "241ded2d7a0fd3c09e0b454a947749dd9bdd82546bf48d967e57f6695607025dbab0b44c31b892ad876d014c8ac6d164dba26f5279f8534f991aea7911d13cb5",
+      "leaf_sha3_512": "4569c5772fab06bd0eb26b4431ff5664c57a29900e365a207b3cedc946a844fbe424e6d349b6d75f9442c76d6988785987031fa5623d207cbef706e7ad1d5060"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/tests/test_secret_guard.py",
+      "size": 8450,
+      "content_sha3_512": "a29ea505e21e04ee1bb6bd150dc66e32ec4fe3f5f57b64d7ac60a998989b20333fcda6e3c5f137375536a9970787024729c96b9a2405d2973b0f9d8198e993d3",
+      "leaf_sha3_512": "e7ac0250265b01387e7e14e7878847e7dec0341f693036687232db209bc914363b6a66a1ff62c7538edd649ce33fc5c587c04ce334168a5f270eef9dab71088a"
+    },
+    {
+      "path": "tools/a2a_bridge_hy4/tests/test_stream_tree.py",
+      "size": 9777,
+      "content_sha3_512": "f395ad09c891b87eb37646942862cce2ad399d969cc50510fba86c8dc0ec60a9e287271bf8bb036f38b0654738ef38d11a7eed1098c5e0a3c74da7d79955a1dd",
+      "leaf_sha3_512": "8b3147ff44de22679d930125a740b677c137fc9e8295cecd1e6959d814de0414aa1bdfcd12c2c14f30b7cbf2759938b672f3717e57b3f17558fd4a9f86dc41bf"
     },
     {
       "path": "tools/a2a_client.py",
