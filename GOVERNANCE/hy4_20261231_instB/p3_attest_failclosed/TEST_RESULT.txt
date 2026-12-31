@@ -1,0 +1,18 @@
+test_failclosed.py run at (UTC+8): 2026-12-31T14:23:46.030+08:00
+Python: 3.13.14 | verifier LF sha256: ce1a75168fea54d8d38d0156521487ceaf607574cf05fb6d517dbee1268fc1d7
+Fixture HMAC keys: per-fixture secrets.token_bytes(64) generated in-memory only (never written to repo or logged).
+[PASS-CASE] T01 合法签名样本通过 -> exit=0 VERDICT=ACCEPT (3 files incl. UTF-8 non-ASCII path & odd leaf duplication)
+[PASS-CASE] T02 单字节篡改拒绝 -> exit=9 (1-bit/1-byte flip detected as E_HASH_MISMATCH)
+[PASS-CASE] T03 缺失声明文件拒绝 -> exit=8 (declared file deleted -> E_FILE_SET NOT_FOUND)
+[PASS-CASE] T04 多余受管文件拒绝与显式 scope 排除 -> default extra exit=8 (E_FILE_SET); explicit --exclude-glob scope exit=0
+[PASS-CASE] T05 root/prev 字段缺失或自环拒绝 -> missing root exit=5, missing prev exit=5, prev self-loop exit=5
+[PASS-CASE] T06 未知算法/schema 跨域拒绝 -> tree_algorithm=sha256->exit 4, tree_algorithm=sha3-256->exit 4, mac_algorithm=hmac-sha256->exit 4, schema=opl-attest/1->exit 4
+[PASS-CASE] T07 损坏 JSON/重复键/BOM 拒绝 -> syntax exit=3, duplicate JSON key exit=3, BOM exit=3
+[PASS-CASE] T08 空声明与全 skip/无密钥拒绝 -> empty_tree exit=5, null_MAC exit=11 (also null_key_id exit=4), MAC_but_no_key exit=11
+[PASS-CASE] T09 大小写与缺前导零编码畸形拒绝 -> uppercase exit=6, 126-char stripped leading-00 content digest exit=6 (nonce=90), 126-char root exit=6
+[PASS-CASE] T10 原仓库真实导出样本只读核验 -> attest.json schema guard exit=4; CRLF-archive snapshot exit=9 (no CRLF rescue); exact git-blob snapshot (5283 files, 3 gitlinks skipped, declared root f90673ca2a9c97c4...): no-key exit=11 [tree/root stage OK, HMAC unverified], wrong-key exit=10 [tree/root stage OK, HMAC mismatch]
+[PASS-CASE] T11 路径越界/反斜杠/乱序/重复拒绝 -> traversal exit=7, backslash exit=7, unsorted exit=7, duplicate_path exit=7
+[PASS-CASE] T12 MAC 篡改/错密钥/畸形密钥环境变量拒绝 -> MAC tamper exit=10, wrong key exit=10, malformed key env exit=11 (no silent downgrade)
+[PASS-CASE] T13 失败输出防子串误判自检 -> exit=8, failure output free of PASS/VERIFIED tokens
+TOTAL pass=13 fail=0
+OVERALL=PASS

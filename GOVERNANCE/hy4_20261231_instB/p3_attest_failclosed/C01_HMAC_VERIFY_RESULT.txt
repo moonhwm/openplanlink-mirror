@@ -1,0 +1,10 @@
+STAGE manifest_load = OK (attest-hmac-sha3-512.json, 2233987 bytes)
+STAGE schema_alg_structure_encoding = OK (opl-hmac-sha3-512-tree/1)
+STAGE scope_files_leaves_root = OK (5283 files, root=f90673ca2a9c97c4...)
+STAGE hmac_sha3_512 = OK (64-byte key via explicit source, compare_digest matched)
+VERDICT=ACCEPT
+ROOT=f90673ca2a9c97c4d0b7f0173ff53f0df6b6a5ccf3a9d117954eb70caa2ad0d0d12bf1d1e29cc4ad3dae2bf84cbb80393bbda138103bfbb4824adc4f31b96fda
+COUNT=5283 HMAC=VERIFIED_BY_HMAC_SHA3_512
+JSON_RESULT={"code_name": "ACCEPT", "exit_code": 0, "info": {"file_count": 5283, "hmac_verified": true, "manifest": "attest-hmac-sha3-512.json", "merkle_root_sha3_512": "f90673ca2a9c97c4d0b7f0173ff53f0df6b6a5ccf3a9d117954eb70caa2ad0d0d12bf1d1e29cc4ad3dae2bf84cbb80393bbda138103bfbb4824adc4f31b96fda", "schema": "opl-hmac-sha3-512-tree/1", "scope_exclusions": ["attest-hmac-sha3-512.json"]}, "reason": "all checks passed", "verdict": "ACCEPT"}
+
+EXIT_CODE=0

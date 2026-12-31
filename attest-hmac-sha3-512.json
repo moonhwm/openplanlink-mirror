@@ -1,15 +1,15 @@
 {
   "schema": "opl-hmac-sha3-512-tree/1",
-  "generated_at": "2026-12-31T06:25:33.212Z",
+  "generated_at": "2026-12-31T06:49:42.048Z",
   "tree_algorithm": "sha3-512",
   "mac_algorithm": "hmac-sha3-512",
   "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
   "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node",
   "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
   "key_id": "opl-a2a-2026q4",
-  "file_count": 5340,
-  "merkle_root_sha3_512": "7498a81381d6b187fcfd139a1342737523814645b78ddf110a37dc7cc27df9cedb66c50ec3968334fcb4582ae9af504eff160f17973ff43f650d1ee6cb8b5453",
-  "hmac_sha3_512": "571ba60fddd2770c4725ab112dd029bac9b30ce4ee0e364d3083da9e0ca4329493c34188d6c72803118994e8ef7b62c935a3dee6dbee1c6b6fc80c7b338cc20e",
+  "file_count": 5353,
+  "merkle_root_sha3_512": "30193b0907a95b9852fe0d572890c966f627f4615454a03c9fa6f3a3a1e8cfb5c08957b4fa2351fdc2f64f44fea26329452bec5672db4c5ca3a6372749b84994",
+  "hmac_sha3_512": "3c3a6c412ba1f343818eeab0486e5e1b6c5b76001948f9cef75a3c9df4c1e4d2c01219291555d250f7000c1c602973683d8cac1735ace54dd66a40162b6fa822",
   "files": [
     {
       "path": ".codeartsdoer/.codebase/artifacts/repos/harmony-app/scan/Python/evidence_package.json",
@@ -4495,9 +4495,9 @@
     },
     {
       "path": "GOVERNANCE/hy4_20261231_instB/MANIFEST.json",
-      "size": 6089,
-      "content_sha3_512": "1310d4b894fadb6848a066659780bbb6eaf3c7d70a3c5e67cd8736821a46ba71d2ef9e3958d37b8c4f99d18197a8b776f3ebd03d1d95b2427e7f1c474709ffc1",
-      "leaf_sha3_512": "7c85a052a65c7babac49ee60b53643e769c6620cb712d8b7df58beb7fee3f92b0544c8d08bff9acf0b1fb153399725252887ff16d6bb69db66dd18157356ec35"
+      "size": 8447,
+      "content_sha3_512": "68b9e0588ee56fde81e782ab48905c2f41c191ee089642c4e90511518de77be820c34030ca637f8e35021715c53e16889c7c071bd3addc94c335ba7ebf39289e",
+      "leaf_sha3_512": "1bb83219c2b5ba84219f310f22e9811d59e2425d3b558af4162765d78d6f57ca24a74eba25a098e9362ae20689860196e72215221272ea2464ad5fbe3378b30a"
     },
     {
       "path": "GOVERNANCE/hy4_20261231_instB/MFA_GitHook_AV1_H265_AGP兼容性与发布门禁_DF-SEC-20261222-WORKBUDDY-02.md",
@@ -4507,9 +4507,9 @@
     },
     {
       "path": "GOVERNANCE/hy4_20261231_instB/README.md",
-      "size": 2306,
-      "content_sha3_512": "85160e132275220e21d6d0493cb33d2c2a606a26a6198279e3252b6a4b99717e57ce2cbaaad479f918df567d9f5c0b79644261b0955002caf718f7c10f61953e",
-      "leaf_sha3_512": "09e28ac3184b765f9ac634caae8cfc120eac0f9a41d1acaf773431a21ed4c1ca61371264a29389e7c88e0ddef2bb147fdc649d26bb4e27fff071f0eacc065630"
+      "size": 6318,
+      "content_sha3_512": "32ba4efb6e7a3a151e00e48e37a3bb07a0f64593937ef45de78a14e6845a3486fba09c9fe910c024e7f976b2f076f4de03a51e654620f6ea8a228d3729996df8",
+      "leaf_sha3_512": "cbf23cb0e370a124c98dfabf5744e105a8e167bb776f043ddb83bcb8dd2c9f18b7697ad6630435d58a5b6e7b13310910675a1d53c58c2eb9856b5bbf29630fd0"
     },
     {
       "path": "GOVERNANCE/hy4_20261231_instB/Zep四层架构研读与记忆层生产选型_DF-ARCH-20261222-WORKBUDDY-01.md",
@@ -4566,6 +4566,18 @@
       "leaf_sha3_512": "5b155ad4de71537d91afa5ef4c8ac35e37814a1eb743386f64423c606060fcf2b9857a4470927466bee1576f4fff702c5d7cf70b31614a54572b45fdc0226d38"
     },
     {
+      "path": "GOVERNANCE/hy4_20261231_instB/p3_agentcard_compat/ERRATA_W5_JCS_FLOAT_DF-ENG-20261231-WORKBUDDY-03.md",
+      "size": 3403,
+      "content_sha3_512": "5cb60fc422827c79075a1a49417f846083c16210867b30d61159d8b82e20bdc13de4b97ce7f2ff49b64e14292eb5892b8e6f9b89dfb4ae699c8df0eb41a8fd13",
+      "leaf_sha3_512": "96de9cac436814e1c3a2a4b6f44c561467ef060013655c088f10b25287c1cbed6769d92bc6a1b3407f28ba963add25856e03303ba77d126c0c96b1cea6794f1d"
+    },
+    {
+      "path": "GOVERNANCE/hy4_20261231_instB/p3_agentcard_compat/JCS_ERRATA_TEST_RESULT.txt",
+      "size": 1535,
+      "content_sha3_512": "d03016d4b0c7dd6ccd487682077fca012131147927e640bbc00d196240da3a768259ee4e95b345735fc4ff9b096475c305d8d7dfabd1b5f32eefc262634037f8",
+      "leaf_sha3_512": "295d70a46ac75e2e50e6b731ee0d997d76eb1cd098189ef9c79ad9c5cd443a1fa6acc923a0687ea8f3faf208b63762db8a37c04db83c364c7556d8281be08afd"
+    },
+    {
       "path": "GOVERNANCE/hy4_20261231_instB/p3_agentcard_compat/TEST_RESULT.txt",
       "size": 1052,
       "content_sha3_512": "61c1eb2db9b392e0326088da6bd161f728199ddb6d86b1c4da5a7d99752fe6485f6a0e2ca22a78ecde8354b6e05b8e41223579795804a48b1afa6ff18958389d",
@@ -4578,10 +4590,70 @@
       "leaf_sha3_512": "067516a00185bc20caf8ce3cb4870c610e88c6c906f7c706437fc14852952d53c8c81eedb5c20614a91f5f011eefa0e43d5342f64afe24a419be8721c8d0d454"
     },
     {
+      "path": "GOVERNANCE/hy4_20261231_instB/p3_agentcard_compat/test_jcs_float_errata.py",
+      "size": 2525,
+      "content_sha3_512": "e2eef399a6afa8dcd04afc182ea099ab4d97cbb0484c105909b480bbb618dc09ec0f938a2781bf2dc6eb9e5dbf74c89ae70a8b6848e120bf39108a8e431823af",
+      "leaf_sha3_512": "64feda7574fb15bc2c0cc589b47be4146a9bd2bd03b0cbd8fd132c19cacb1b7d64062bf1f8ed32b3e6dc69eba61326935a83035d9e701971754b61da70668298"
+    },
+    {
       "path": "GOVERNANCE/hy4_20261231_instB/p3_agentcard_compat/verify_card_mapping.py",
       "size": 69100,
       "content_sha3_512": "3c59acd51414960a6d9a7b2afc7f5111a3b0505603b110ba6f3c9d7e658cd5aa3430b38f8e9d47d6eff8e2a9e04e7c24ba90e2f50a2b2b4226a14d5666ed0ecc",
       "leaf_sha3_512": "422c2db862d1ad55e8e2551edf6925d89e13a004d6c02d3721cfeaaf561a73e798535c15f15cc5868e4a11b7036bde37886cf2c3c6a00fb124bc3abf6784ab08"
+    },
+    {
+      "path": "GOVERNANCE/hy4_20261231_instB/p3_attest_failclosed/C01_HMAC_VERIFY_RESULT.txt",
+      "size": 940,
+      "content_sha3_512": "3307544d45d4eaaf1e8e5ffd8d84742a8078f17239951e29e74806808a08fd552b8f5754e6a4767e312e838975b0120bf43a636ab24e5ca21b7d0d6e412e7484",
+      "leaf_sha3_512": "19d13f3fe47751881eb73a821483796d0296c88115e57a88a8f2eb786abe1a8f12bfc46789f3446e2b04aea3fb46d5173b48de0fb9f0af24d698c0b6b2a4878b"
+    },
+    {
+      "path": "GOVERNANCE/hy4_20261231_instB/p3_attest_failclosed/TEST_RESULT.txt",
+      "size": 2227,
+      "content_sha3_512": "af9e10768139e5abbc2fa9170a72a531d57f2bcc4be1dcf1e4694d705bf02840e6c88870d5afc0158d589fc812ff5c742dc3d10c0cf9ca3060ac0ce1a7045055",
+      "leaf_sha3_512": "1e05c287c9ca501e400eeead324233b1ff8ed81b1240a35187e94e22c4d84d0140296c3380ee90fecd228758027a37244ff048a600d949524e9878988f5826e7"
+    },
+    {
+      "path": "GOVERNANCE/hy4_20261231_instB/p3_attest_failclosed/test_failclosed.py",
+      "size": 24192,
+      "content_sha3_512": "c00eb7a35e4639ab1779abaef57f25fa32f08963fd15f0e2af5c600db8c899af44f9e98717540d18941ff762935c618aa369790eae706935e8b971e997487043",
+      "leaf_sha3_512": "06ee4855b73267512879193192087b7e1b4617a5c722a35c741739a686220c915dffe1cc43b77825e8893bf0c4dd017194b4bd0c31974c3b9bf16fccb5a25db9"
+    },
+    {
+      "path": "GOVERNANCE/hy4_20261231_instB/p3_attest_failclosed/verify_attest_failclosed.py",
+      "size": 22235,
+      "content_sha3_512": "27911e8e7b40f4021d1ef76d263a66b0551f54c9fadc5d0306af0564fbe5420b423dde312eac1bed38337c7a1c1e1e9fcdf4db4361b55347484f4d2f40b440a0",
+      "leaf_sha3_512": "0121629500f89c3ba763cc75954b944ba8d0770c45e95253471dc87e029799856b0b45960a677c692c1c3ec82c09d046e303c71394b67229ba7eadc98f7771b4"
+    },
+    {
+      "path": "GOVERNANCE/hy4_20261231_instB/p3_attest_failclosed/历史attest失效点fail-closed只读复核_DF-SEC-20261231-WORKBUDDY-01.md",
+      "size": 58234,
+      "content_sha3_512": "7b8a8526afbd08947913a3385c13b3173a7ea23ab8b1691d40f457fbb304f63c9a9d0c6ba5ca090a06c49030ac0e73bc750f0bd221e973c64d54d381c2977325",
+      "leaf_sha3_512": "cdf9f229407018904bf0850e9ce68555c7e47bd26fac0cfd4f2fd7d8386555e4b534b6554fdf64e76ac8798546568e0c8fc27f39fca47be3f589511758b5f4b4"
+    },
+    {
+      "path": "GOVERNANCE/hy4_20261231_instB/p3_auth_alignment/TEST_RESULT.txt",
+      "size": 1992,
+      "content_sha3_512": "36bc172538e332d4597cbd030fe354496bc3ec925a16a41579a52da43b96e8eff9d1a3be62ec0b0e6bfff3fd8539c89bf8841d512fd7fda7340b4252444d0030",
+      "leaf_sha3_512": "3aedb7946e19e3d04a9a4d16f14164547332208c91e603604d96360f764abf899d67762d09b07f7c57a3f30c47a24ea92aeacb88033b61119991cb01b4dbbc9f"
+    },
+    {
+      "path": "GOVERNANCE/hy4_20261231_instB/p3_auth_alignment/auth_alignment_matrix.json",
+      "size": 259324,
+      "content_sha3_512": "65f46552d8f23b8a098923af0de60104e387aa53b4430918717aa31f3a18129d49b00503234d1c2661d6b722047cdedc5f281d33579a2fe4943479654de78f39",
+      "leaf_sha3_512": "d0df3b19567b5f3d949854b533d72b977ef80603f148a9979f373ced48adcf87a8bf85cd6468cb8519ddc4236e969d1c9198de35ab56e3a790c57f611aea538a"
+    },
+    {
+      "path": "GOVERNANCE/hy4_20261231_instB/p3_auth_alignment/verify_auth_alignment.py",
+      "size": 59879,
+      "content_sha3_512": "d0ad3b783ee1e231a957f93f2ed1996bebad2533f26ac4426464e38ff0daad7ec86891d5c78f9836b0b5a95d45064ad31d73228e0bf480b86441fd0876fdfbd4",
+      "leaf_sha3_512": "85d3c4bdfbf8d0b68f012cb966f5dcbec84c7fa000d902321bc30ce988313e7fcb6c6b53b92858b72ad90c50fa72fef0b51e196ac1f13a95c4116f4ac5b2158e"
+    },
+    {
+      "path": "GOVERNANCE/hy4_20261231_instB/p3_auth_alignment/四档鉴权L0-L3与Panel及发布门禁接口对齐表_DF-ENG-20261231-WORKBUDDY-02.md",
+      "size": 151556,
+      "content_sha3_512": "96927dcfd966944a5f2c7e4c20794db3ff928c2c10adf6b4a100838dc871951b38b977e7515c31ac22210d7079b7246d9d6c51e33e4c1541c22781a6844ef69e",
+      "leaf_sha3_512": "ea26c565f29c7dc9665c6739bf55e7a9d87d9ce1fd8e652440c5d511c371f27008fd87c922bbd6c37c77dfe273c37be4151c83b1bddf63295baab70c4c053d34"
     },
     {
       "path": "GOVERNANCE/hy4_20261231_instB/panel_prod_ref/README.md",
@@ -4639,9 +4711,9 @@
     },
     {
       "path": "GOVERNANCE/hy4_20261231_instB/宏伟建构设想_A2A任务矩阵与四态核验_DF-OPS-20261222-WORKBUDDY-01.md",
-      "size": 19924,
-      "content_sha3_512": "9cfbef07e663b6f28f9240d9fc81f4fd3dc956fd188a4211c3b09585b82f8893876a06e6f7469703085070d49610670910811228aecc8a382a481a6ce63a6b21",
-      "leaf_sha3_512": "e97d16cae546b23196d030cee85af7c7ce4a9cd124fae820bdec8496485697b866974ccd5384345eca150ece01243560061a41ec6090cadfe62e1305277eccbc"
+      "size": 45258,
+      "content_sha3_512": "989714ee024b1569dfcaa10a403f550984ebacd8eade05940c5555b936d5a81d1bd6ad3181c90a7176cb41dbb2627308bce68a8e4ad21b4ddef773949501070c",
+      "leaf_sha3_512": "57f17d79c77461f31496ad3153d3b6d07eac805a68058b71d62c4aae68b76aaee0a59c4579bd309fe5a85ef0f1526241fecd3c56b29cd62ba8a069daab4ca1fd"
     },
     {
       "path": "GOVERNANCE/hy4_20261231_instB/零Kimi调用与单总装节点纪律只读复核_DF-META-20261222-WORKBUDDY-01.md",
@@ -6442,6 +6514,12 @@
       "size": 11771,
       "content_sha3_512": "01e80d6ea9e8d623188ac7f6a8ea69ae351d693bce6fa1bcf3f0068a6617b42ac827ec63801bfb3933e0d38779efcf650e6a8d703c0ab15ae809623deaf5ff78",
       "leaf_sha3_512": "eec949d11da130a4f61473c4ca04b4a0792bc3394deb5672eaee9fa9f1c68d2dbd420411a27bad1b3fcbbf783fdcd51c0d0dbc8dfe488d84cb837a1ffe3d3988"
+    },
+    {
+      "path": "GOVERNANCE/skills/governance/mirror-git-push-openssl-hmac.md",
+      "size": 7834,
+      "content_sha3_512": "46f88d87748907760cb91278a7b69c78f0df25b25883a464fe1d31c9080a6800085d74b17a641dc1171c2bdb45d03d89f1f594a09a85c2e69bc90ff38fbdc74e",
+      "leaf_sha3_512": "1715cd2e955d464d117a9bc1b120b500f2f92301270be6bec05b303475525bc8be167eb18f9ab032dc3167fc39056b56ab6a961c515da126883ab1134d5d114c"
     },
     {
       "path": "GOVERNANCE/skills/governance/persona-iteration-loop-ops.md",

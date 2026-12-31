@@ -1,0 +1,16 @@
+W5 file LF sha256=07e96eb5c54c22834dc79a881636b79e4b8c0e654bdaa4bdb03bdc8e6dac5973
+P3-2 file LF sha256=f04086dfdd55dc8aa908ac4e46c65c5b36dcbb38bb3ed74e4d850df9cf534dd9
+v=1.0      expected='1'                        legacy='1.0'                    MISMATCH | p32='1'                      OK
+v=100.0    expected='100'                      legacy='100.0'                  MISMATCH | p32='100'                    OK
+v=42.0     expected='42'                       legacy='42.0'                   MISMATCH | p32='42'                     OK
+v=-2.0     expected='-2'                       legacy='-2.0'                   MISMATCH | p32='-2'                     OK
+v=0.0      expected='0'                        legacy='0'                      OK | p32='0'                      OK
+v=1.5      expected='1.5'                      legacy='1.5'                    OK | p32='1.5'                    OK
+v=0.1      expected='0.1'                      legacy='0.1'                    OK | p32='0.1'                    OK
+v=1e-06    expected='0.000001'                 legacy='0.000001'               OK | p32='0.000001'               OK
+v=1e-07    expected='1e-7'                     legacy='1e-7'                   OK | p32='1e-7'                   OK
+v=1e+20    expected='100000000000000000000'    legacy='100000000000000000000'  OK | p32='100000000000000000000'  OK
+v=1e+21    expected='1e+21'                    legacy='1e+21'                  OK | p32='1e+21'                  OK
+LEGACY_FAILS=4 (expected 4) | P32_FAILS=0
+OVERALL=PASS
+EXIT_CODE=0

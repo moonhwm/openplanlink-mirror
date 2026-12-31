@@ -1,13 +1,13 @@
 {
-  "package_id": "HY4-GOV-PKG-20261231-INSTB-01",
+  "package_id": "HY4-GOV-PKG-20261231-INSTB-02",
   "seat": "workbuddy-hy4 / 沈铎（实例 B，会话 5622ad45-858a-42b6-9795-44485d081c52）",
   "uid": "UID-HY4-20261231-01",
-  "time_beijing": "2026-12-31 14:12:53 UTC+08:00",
-  "fingerprint_policy": "口径 B",
+  "time_beijing": "2026-12-31 14:43:44 (UTC+8)",
+  "fingerprint_policy": "口径 B；主件自身口径 C",
   "canonical_local_root": "C:/Users/欧阳宏俊/WorkBuddy/2026-09-24-01-52-13/GOVERNANCE/",
   "mirror_namespace": "GOVERNANCE/hy4_20261231_instB/",
-  "sync_status": "BATCH1_READY (push via git openssl + official hooks)",
-  "file_count": 30,
+  "sync_status": "BATCH2_READY (git openssl + official pre-commit/pre-push hooks, non-force)",
+  "file_count": 42,
   "files": [
     {
       "path": "A2A网络自主分工与GitHub库维护规划_DF-OPS-20261226-WORKBUDDY-01.md",
@@ -41,8 +41,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2306,
-      "sha256_lf": "0845ae13833bc51dd8fd7fc91d91400a657406fad87a7bc50117f42b68ce754f"
+      "bytes": 6318,
+      "sha256_lf": "e0ed651e5922979d4312a4248af2f6cd477045eb40d9c62f097e18d3691de510"
     },
     {
       "path": "Zep四层架构研读与记忆层生产选型_DF-ARCH-20261222-WORKBUDDY-01.md",
@@ -90,6 +90,16 @@
       "sha256_lf": "7c7edd732144e257acad317b3cba6c43e2219601f27e1bef88520637bb6b2b80"
     },
     {
+      "path": "p3_agentcard_compat/ERRATA_W5_JCS_FLOAT_DF-ENG-20261231-WORKBUDDY-03.md",
+      "bytes": 3403,
+      "sha256_lf": "a64f7ae62c72b4b01ed01982d7650ac2fd060b51d0a8dd7692849c8daea9a129"
+    },
+    {
+      "path": "p3_agentcard_compat/JCS_ERRATA_TEST_RESULT.txt",
+      "bytes": 1535,
+      "sha256_lf": "e7afec0a001353e13a80781f1d5604979e09678be148db22e3c605d3bad4b2f9"
+    },
+    {
       "path": "p3_agentcard_compat/TEST_RESULT.txt",
       "bytes": 1052,
       "sha256_lf": "b7e8cac08c565db33678bcc73771cf13044f090992cda99330be43c64c22a8fc"
@@ -100,9 +110,59 @@
       "sha256_lf": "caa7e38b6bf99124815e2396dfde775f4bf14e4ed3db2ac41d95e5edeb8d7b78"
     },
     {
+      "path": "p3_agentcard_compat/test_jcs_float_errata.py",
+      "bytes": 2525,
+      "sha256_lf": "8a1ff9e2e04ade29bad892ef72975d25d76da4671efde984ac7d87a50aac4f94"
+    },
+    {
       "path": "p3_agentcard_compat/verify_card_mapping.py",
       "bytes": 69100,
       "sha256_lf": "f04086dfdd55dc8aa908ac4e46c65c5b36dcbb38bb3ed74e4d850df9cf534dd9"
+    },
+    {
+      "path": "p3_attest_failclosed/C01_HMAC_VERIFY_RESULT.txt",
+      "bytes": 940,
+      "sha256_lf": "ae1c7911bc8e26437f98655d4aab185de7ef79ec094dff4af659369f552e06a7"
+    },
+    {
+      "path": "p3_attest_failclosed/TEST_RESULT.txt",
+      "bytes": 2227,
+      "sha256_lf": "682a53b7cf81d145ef24d69eb1d40a46cc82412a24ff1d69cb94ab3030880df7"
+    },
+    {
+      "path": "p3_attest_failclosed/test_failclosed.py",
+      "bytes": 24192,
+      "sha256_lf": "8185befa4105777bdf204aaeefa14d8729c4c1a5ef6b901ead5597039f3e4917"
+    },
+    {
+      "path": "p3_attest_failclosed/verify_attest_failclosed.py",
+      "bytes": 22235,
+      "sha256_lf": "ce1a75168fea54d8d38d0156521487ceaf607574cf05fb6d517dbee1268fc1d7"
+    },
+    {
+      "path": "p3_attest_failclosed/历史attest失效点fail-closed只读复核_DF-SEC-20261231-WORKBUDDY-01.md",
+      "bytes": 58234,
+      "sha256_lf": "50bf5846fd011ba95b6133d6965c1cbac440520167a233a72b931d38a7d6a698"
+    },
+    {
+      "path": "p3_auth_alignment/TEST_RESULT.txt",
+      "bytes": 1992,
+      "sha256_lf": "b120ccb1e7fc25d1f892e1820023f55b60a103a7f89566c50a3a74b36ef6e795"
+    },
+    {
+      "path": "p3_auth_alignment/auth_alignment_matrix.json",
+      "bytes": 259324,
+      "sha256_lf": "99410f8a5d628fe5f9fcd6c00f2399f955f4364f004c8180033d097867b6cc17"
+    },
+    {
+      "path": "p3_auth_alignment/verify_auth_alignment.py",
+      "bytes": 59879,
+      "sha256_lf": "73b2a26a9ed1e77c83d43985abf8632e36285e6908ab9b0228b0311c381531ff"
+    },
+    {
+      "path": "p3_auth_alignment/四档鉴权L0-L3与Panel及发布门禁接口对齐表_DF-ENG-20261231-WORKBUDDY-02.md",
+      "bytes": 151556,
+      "sha256_lf": "1cb8086718053de4de7660815ce194fe7697d6d92a893591fc446b60f664a4a5"
     },
     {
       "path": "panel_prod_ref/README.md",
@@ -151,8 +211,8 @@
     },
     {
       "path": "宏伟建构设想_A2A任务矩阵与四态核验_DF-OPS-20261222-WORKBUDDY-01.md",
-      "bytes": 19924,
-      "sha256_lf": "0a4c54685e0b514954c8cc08c26e337bba9c41ed8da98cbc8a52e461667cd253"
+      "bytes": 45258,
+      "sha256_lf": "37a6dcdd62ede8f8fc6dd7aa40efd98382ad3cf16b35d11d707eec2b99a7def8"
     },
     {
       "path": "零Kimi调用与单总装节点纪律只读复核_DF-META-20261222-WORKBUDDY-01.md",

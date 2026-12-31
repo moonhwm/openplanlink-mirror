@@ -1,0 +1,26 @@
+== P3-4 verify_auth_alignment offline suite ==
+stdlib-only, network=disabled-by-design (no socket/urllib/subprocess imported), ws_root=C:\Users\欧阳宏俊\WorkBuddy\2026-09-24-01-52-13
+[PASS] T01 矩阵顶层 schema / 六要素元数据 / 口径B / 全量治理校验
+[PASS] T02 4档×3机制×10维度=120格完备且含四类来源
+[PASS] T03 全部证据锚点文件存在、行号在界内、expect子串吻合
+[PASS] T04 自指治理负例：提案或候选档位标 VERIFIED 必被拒
+[PASS] T05 自指治理负例：候选分层冒充 CANONICAL_TEXT 必被拒
+[PASS] T06 自指治理负例：文件不存在/越界/子串不符/路径穿越锚点必被拒
+[PASS] T07 镜像 git blob SHA-1 完整性及 MIRROR_CODE 来源锚点约束
+[PASS] T08 红线清单完备性与适配提案字段序/错误码同步
+[PASS] T09 主文档 LF/六要素/口径B 且通过 W6 pre_commit_gate 实测
+[PASS] T10 现场重算正本 L0–L3 检索 0 命中及四级权限术语非正本核验
+[PASS] T11 候选判定器 L0/L1/L2/L3 正例基线放行
+[PASS] T12 不变量①：缓存命中且要求 MFA 必拒（含受保护写缓存拒）
+[PASS] T13 不变量②：越权 scope 与非线性权限序一律拒
+[PASS] T14 不变量③：时钟偏差超窗一律拒（含边界与非法值）
+[PASS] T15 不变量④：nonce 重放一律拒且缺失格式 fail-closed
+[PASS] T16 不变量⑤：L0 匿名只读上下文（含伪造 scope）过不了写策略
+[PASS] T17 不变量⑥：缺字段/未知枚举/sms/非严格布尔一律 fail-closed
+[PASS] T18 不变量⑦：HMAC 与 MFA 因子双向不可互相替代
+[PASS] T19 不变量⑧：结果仅布尔+固定原因码、零回显金丝雀、纯函数确定性
+[PASS] T20 策略扩展：step-up 新鲜度/源站禁直连/CF 强制/审批链引用
+    secret_pattern_hits=0 (regex+literal+pem, prefixes split-constructed)
+[PASS] T21 交付目录凭据模式（五前缀拆分构造）正则与裸子串命中均为 0
+TOTAL pass=21 fail=0
+OVERALL=PASS
